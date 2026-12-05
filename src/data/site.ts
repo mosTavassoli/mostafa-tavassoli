@@ -24,7 +24,6 @@ export const experiences = [
 export const education = [
   { degree: "MSc in Computer Engineering", school: "Politecnico di Torino", year: "2023", detail: "Thesis: State-Aware Migration in Edge Mobile Applications (Kubernetes, cloud/edge computing, distributed systems)." },
   { degree: "MSc in Mechatronics Engineering", school: "Azad University", year: "2012" },
-  { degree: "BSc in Computer Software", school: "Ghisoldin Jamshid Kashani Institute", year: "2008" },
 ];
 
 export const certifications = [{ name: "AWS Certified Cloud Practitioner", year: "2024" }];
