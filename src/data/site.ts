@@ -35,7 +35,7 @@ export const teaching = [
 ];
 
 export const skills = ["Java", "Kotlin", ".NET", "Apache Kafka", "Kubernetes", "PostgreSQL", "REST APIs", "OAuth2", "Integration testing"];
-export const siteUrl = "https://mostafa-tavassoli.vercel.app";
+export const siteUrl = "https://mostafatavassoli.com";
 export const siteName = "Mostafa Tavassoli";
 export const siteTitle = "Systems, tested and explained.";
 export const siteDescription = "I’m Mostafa, a backend engineer. I find out how real systems behave, from Kafka and Kubernetes to Java and databases, and write it down so you don’t have to learn it the hard way.";

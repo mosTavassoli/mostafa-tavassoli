@@ -5,6 +5,13 @@ const nextConfig: NextConfig = {
   agentRules: false,
   async redirects() {
     return [
+      // The old Vercel address keeps working: every path moves to the same path on the own domain.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "mostafa-tavassoli.vercel.app" }],
+        destination: "https://mostafatavassoli.com/:path*",
+        permanent: true,
+      },
       ...["/about", "/work"].map((source) => ({
         source, destination: "/", permanent: true,
       })),
