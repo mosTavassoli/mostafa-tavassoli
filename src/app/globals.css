@@ -143,3 +143,16 @@ thead th:first-child { width: 39%; }
 .site-footer { margin-top: 4rem; border-top: 1px solid var(--line); }
 .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .8rem 1.5rem; padding-block: 1.4rem 2rem; }
 @media print { .site-footer { display: none; } }
+
+/* One divider between sections: the last row or list item doesn't add its own line. */
+tbody tr:last-child > th, tbody tr:last-child > td { border-bottom: 0; }
+.note-list > li:last-child { border-bottom: 0; }
+
+/* The footer supports the page; it shouldn't compete with it. */
+.site-footer .profile-links { font-size: .88rem; }
+.site-footer .metadata { font-size: .8rem; }
+.site-footer .profile-links { gap: .3rem 1rem; }
+.site-footer .profile-links a { color: var(--muted); }
+.site-footer .profile-links a:hover, .site-footer .profile-links a:focus-visible { color: var(--text); }
+.site-footer .icon { width: 14px; height: 14px; }
+@media (max-width: 47.99rem) { .site-footer .profile-links { font-size: .82rem; } .footer-row { padding-block: 1.1rem 1.6rem; } }

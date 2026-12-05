@@ -1,5 +1,6 @@
 main.column:has(> .lab-dashboard),
-body:has(.lab-dashboard) .header-row {
+body:has(.lab-dashboard) .header-row,
+body:has(.lab-dashboard) .footer-row {
   width: min(74rem, 100% - 2.5rem);
 }
 
