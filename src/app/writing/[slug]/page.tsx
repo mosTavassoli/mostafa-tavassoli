@@ -16,6 +16,7 @@ export async function generateMetadata({ params }: PageProps<"/writing/[slug]">)
   const { title, summary, date, slug, tags } = post;
   return {
     title, description: summary,
+    alternates: { canonical: `/writing/${slug}` },
     openGraph: {
       type: "article", title, description: summary, publishedTime: date,
       siteName, url: new URL(`/writing/${slug}`, siteUrl), tags,
@@ -28,9 +29,20 @@ export default async function PostPage({ params }: PageProps<"/writing/[slug]">)
   if (!post) notFound();
   const body = await renderMarkdown(post.content);
   const project = post.project && getProjects().find(({ slug }) => slug === post.project);
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    headline: post.title,
+    description: post.summary,
+    datePublished: post.date,
+    url: new URL(`/writing/${post.slug}`, siteUrl).toString(),
+    keywords: post.tags.join(", "),
+    author: { "@id": `${siteUrl}/#person` },
+  };
 
   return (
     <article className="entry">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
       <header className="entry-header">
         <p className="back-link"><a href="/writing">← Writing</a></p>
         <div className="entry-meta">

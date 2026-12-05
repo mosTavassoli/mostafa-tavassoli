@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/header";
-import { siteDescription, siteName, siteTitle, siteUrl } from "@/data/site";
+import { profiles, siteDescription, siteName, siteTitle, siteUrl } from "@/data/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -10,14 +10,30 @@ export const metadata: Metadata = {
     template: `%s — ${siteName}`,
   },
   description: siteDescription,
-  alternates: { types: { "application/rss+xml": "/feed.xml" } },
+  authors: [{ name: siteName, url: siteUrl }],
+  alternates: { canonical: "./", types: { "application/rss+xml": "/feed.xml" } },
   openGraph: { type: "website", title: siteTitle, siteName, description: siteDescription, url: siteUrl },
+};
+
+// Tells search engines and AI assistants who this site is about, and which profiles are the same person.
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": `${siteUrl}/#person`,
+  name: siteName,
+  url: siteUrl,
+  jobTitle: "Software Engineer",
+  description: siteDescription,
+  knowsAbout: ["Apache Kafka", "Distributed systems", "Kubernetes", "Java", "Spring", "Quarkus", "PostgreSQL", "Software architecture"],
+  alumniOf: { "@type": "CollegeOrUniversity", name: "Politecnico di Torino" },
+  sameAs: [profiles.github, profiles.linkedin, profiles.dev],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en">
       <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
         <Header />
         <main className="column">{children}</main>
       </body>
