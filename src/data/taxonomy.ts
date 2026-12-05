@@ -9,8 +9,8 @@ export const formatLabels = {
 };
 
 export const verdictLabels = {
-  "failure-found": "Failure found",
-  held: "Held",
+  "failure-found": "Failure observed",
+  held: "Held under test",
   inconclusive: "Inconclusive",
 };
 
