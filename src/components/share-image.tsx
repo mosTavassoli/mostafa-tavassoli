@@ -47,7 +47,7 @@ export async function shareImage(post?: PostSummary) {
         )}
       </div>
       <div style={{ borderTop: `2px solid ${colors.line}`, paddingTop: 17, fontSize: 24, color: colors.muted }}>
-        mostafa-tavassoli · Systems, tested and explained
+        Mostafa Tavassoli · Systems, tested and explained
       </div>
     </div>,
     { ...shareSize, fonts: [
