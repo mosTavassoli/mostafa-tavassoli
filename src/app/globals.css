@@ -135,3 +135,11 @@ thead th:first-child { width: 39%; }
   .cv-roles > li { break-inside: avoid; }
   .cv-roles > li + li { margin-top: .2rem; }
 }
+
+/* Profile links with icons (footer on every page). */
+.icon { flex: none; }
+.profile-links { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; list-style: none; padding: 0; margin: 0; }
+.profile-links a { display: inline-flex; align-items: center; gap: .4rem; }
+.site-footer { margin-top: 4rem; border-top: 1px solid var(--line); }
+.footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .8rem 1.5rem; padding-block: 1.4rem 2rem; }
+@media print { .site-footer { display: none; } }

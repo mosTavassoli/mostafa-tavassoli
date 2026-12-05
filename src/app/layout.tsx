@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/header";
+import { ProfileLinks } from "@/components/profile-links";
 import { profiles, siteDescription, siteName, siteTitle, siteUrl } from "@/data/site";
 import "./globals.css";
 
@@ -37,6 +38,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
         <Header />
         <main className="column">{children}</main>
+        <footer className="site-footer">
+          <div className="column footer-row">
+            <span className="metadata">{siteName} · {siteTitle}</span>
+            <ProfileLinks label="Elsewhere" />
+          </div>
+        </footer>
       </body>
     </html>
   );

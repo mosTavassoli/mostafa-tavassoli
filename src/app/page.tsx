@@ -1,7 +1,7 @@
 import { TheStream } from "@/components/evidence-strip";
 import { CaseFile, FindingsLedger, LabGrid, Scoreboard } from "@/components/lab-dashboard";
 import { PostList } from "@/components/post-list";
-import { experiences, profiles, siteDescription, siteName, siteTitle } from "@/data/site";
+import { experiences, siteDescription, siteName, siteTitle } from "@/data/site";
 import { upstream } from "@/data/upstream";
 import { readNow } from "@/lib/content-source.mjs";
 import { getAllPosts, getProjects, renderMarkdown, type Finding } from "@/lib/posts";
@@ -79,15 +79,6 @@ export default async function Home() {
         <p className="section-link"><a href="/cv">Full CV →</a></p>
       </section>
 
-      <section className="home-section bio">
-        <h2>Links</h2>
-        <ul className="links evidence-links" aria-label="Profiles and feed">
-          <li><a href={profiles.github}>GitHub</a></li>
-          <li><a href={profiles.linkedin}>LinkedIn</a></li>
-          <li><a href={profiles.dev}>DEV</a></li>
-          <li><a href="/feed.xml">RSS</a></li>
-        </ul>
-      </section>
     </div>
   );
 }
