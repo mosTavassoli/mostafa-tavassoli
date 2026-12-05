@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   },
   description: siteDescription,
   authors: [{ name: siteName, url: siteUrl }],
+  verification: { google: "5cni-Ro-ltQ48GDl0wtp01c7DVLP2H_YBZ6Wrv87ngQ" },
   alternates: { canonical: "./", types: { "application/rss+xml": "/feed.xml" } },
   openGraph: { type: "website", title: siteTitle, siteName, description: siteDescription, url: siteUrl },
 };
