@@ -1,9 +1,9 @@
 ---
-title: "Why read-only is not a complete security boundary for infrastructure agents"
-description: "An agent can be unable to mutate a cluster and still expose sensitive information or be manipulated by untrusted operational data."
+title: "Is read-only access a complete security boundary for infrastructure agents?"
+summary: "An agent can be unable to mutate a cluster and still expose sensitive information or be manipulated by untrusted operational data."
 date: "2026-11-10"
-category: "Security"
-readingTime: "4 min read"
+kind: essay
+links: []
 ---
 
 Giving an AI infrastructure agent read-only Kubernetes permissions is a good starting point. It limits direct damage. It does not make the system automatically safe.

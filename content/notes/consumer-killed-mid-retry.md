@@ -1,0 +1,36 @@
+---
+title: "What does a Kafka consumer lose when it's killed mid-retry?"
+date: "2026-12-04"
+kind: finding
+summary: "In a concurrent SmallRye delayed-retry run, one unfinished record never came back after restart."
+outcome: reproduced
+limits: "Tested: Quarkus 4.0.1 · SmallRye 5.0.0 · Kafka 4.2.1 · one partition · one forced-kill schedule"
+featured: true
+failureLine: "One record vanished."
+links:
+  - { label: "streamjack", url: "https://github.com/mosTavassoli/streamjack" }
+  - { label: "Results", url: "https://github.com/mosTavassoli/streamjack/blob/main/docs/loss-fuzzer.md" }
+  - { label: "Issue #3655", url: "https://github.com/smallrye/smallrye-reactive-messaging/issues/3655" }
+  - { label: "PR #3656", url: "https://github.com/smallrye/smallrye-reactive-messaging/pull/3656" }
+  - { label: "Reproducer", url: "https://github.com/mosTavassoli/smallrye-delayed-retry-commit-repro" }
+---
+
+## Question
+
+Does a delayed retry survive a forced restart if a later record finishes first?
+
+## What I saw
+
+With SmallRye Reactive Messaging and `failure-strategy=delayed-retry-topic`, I sent four records, forcibly killed the consumer about four seconds later, and restarted it in the same groups. The sequential control processed all four. With `@Blocking(ordered=false)`, only three completed. `fail-slow` had no completion, no redelivery after restart, and no record on the dead-letter topic. The retry group had committed offset 2 while the retry at offset 0 was unfinished.
+
+## What it means for your design
+
+Check that the committed retry offset does not advance past unfinished work. Also test duplicate processing: trading a loss for a duplicate is consistent with at-least-once delivery, but side effects still need to tolerate replay.
+
+## Limits
+
+Tested with Quarkus 4.0.1, SmallRye 5.0.0, Kafka 4.2.1, one partition, and one forced-kill schedule.
+
+## Evidence
+
+I reported issue #3655; it is awaiting a maintainer. ChiradeepDhar proposed PR #3656; it is not merged. I verified the proposed fix on a real broker: `fail-slow` completed after the kill in all three runs. The loss fuzzer processed all four records, but one already-finished retried record ran twice.

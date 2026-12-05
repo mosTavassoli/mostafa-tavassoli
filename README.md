@@ -1,6 +1,6 @@
 # Mostafa Tavassoli — Personal website
 
-A content-first personal website for professional experience, technical writing, and open-source work.
+A field notebook for Kafka failures, with findings, upstream reports, and backend engineering essays.
 
 ## Stack
 
@@ -21,14 +21,17 @@ Open [http://localhost:3000](http://localhost:3000).
 ## Content
 
 - Pages: `src/app`
-- Professional data and project listings: `src/data/site.ts`
-- Writing: `content/writing/*.md`
+- Day-job highlights and profiles: `src/data/site.ts`
+- Upstream reports: `src/data/upstream.ts`
+- Field notes: `content/notes/*.md` (see the [content guide](docs/content-guide.md))
+- Legacy `/writing` URLs redirect permanently to `/notes`; `/about`, `/work`, and `/projects` redirect home.
 - Agent guidance: `AGENTS.md`
 - Architecture and content guidance: `docs`
 
 ## Quality checks
 
 ```bash
+npm run validate # also runs as part of lint in CI
 npm run lint
 npm run build
 ```

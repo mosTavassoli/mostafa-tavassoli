@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "npm run validate && eslint",
+    "validate": "node scripts/validate-notes.mjs"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",

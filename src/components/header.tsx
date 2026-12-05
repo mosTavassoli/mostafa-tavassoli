@@ -1,27 +1,14 @@
-import Link from "next/link";
-
-const links = [
-  { href: "/about", label: "About" },
-  { href: "/work", label: "Work" },
-  { href: "/writing", label: "Writing" },
-  { href: "/projects", label: "Projects" },
-];
+import { profiles } from "@/data/site";
 
 export function Header() {
   return (
     <header className="site-header">
-      <div className="nav-wrap">
-        <Link className="brand" href="/" aria-label="Mostafa Tavassoli, home">
-          <span className="brand-mark">MT</span>
-          <span>Mostafa Tavassoli</span>
-        </Link>
-        <nav className="site-nav" aria-label="Main navigation">
-          {links.map((link) => (
-            <Link href={link.href} key={link.href}>{link.label}</Link>
-          ))}
-          <a className="nav-external" href="https://github.com/mosTavassoli" target="_blank" rel="noreferrer">
-            GitHub ↗
-          </a>
+      <div className="column header-row">
+        <a className="brand" href="/">Field notebook</a>
+        <nav className="site-nav links" aria-label="Main navigation">
+          <a href="/notes">Notes</a>
+          <a href={profiles.github}>GitHub <span aria-hidden="true">↗</span></a>
+          <a href={profiles.linkedin}>LinkedIn <span aria-hidden="true">↗</span></a>
         </nav>
       </div>
     </header>

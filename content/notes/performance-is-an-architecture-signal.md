@@ -1,9 +1,9 @@
 ---
-title: "Performance problems are often architecture signals"
-description: "What a slow database operation can reveal about the boundary between application loops and set-based work."
+title: "When is a performance problem an architecture signal?"
+summary: "A slow database operation can reveal that set-based work belongs in the database rather than in an application loop."
 date: "2026-11-05"
-category: "Backend"
-readingTime: "3 min read"
+kind: essay
+links: []
 ---
 
 When a backend operation is unexpectedly slow, the first temptation is often to optimize the loop: reduce allocations, parallelize work, or add caching. Sometimes the more important question is whether the loop belongs in the application at all.

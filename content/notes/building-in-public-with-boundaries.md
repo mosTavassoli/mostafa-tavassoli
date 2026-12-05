@@ -1,9 +1,9 @@
 ---
-title: "Building in public without turning a project into a technology checklist"
-description: "Why my first serious open-source project starts with a narrow problem, explicit non-goals, and replaceable boundaries."
+title: "How do you build in public without turning a project into a technology checklist?"
+summary: "My first serious open-source project starts with a narrow problem, explicit non-goals, and replaceable boundaries."
 date: "2026-11-15"
-category: "Architecture"
-readingTime: "5 min read"
+kind: essay
+links: []
 ---
 
 I’m starting an open-source project around the reliability and security of AI infrastructure agents. The interesting part is not how many technologies can appear in its architecture diagram. The interesting part is whether it helps someone answer a difficult question:

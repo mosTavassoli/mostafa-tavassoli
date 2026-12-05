@@ -5,8 +5,10 @@ The website is a content-first Next.js application.
 ## Current decisions
 
 - The App Router provides pages and metadata.
-- Markdown files are the source of truth for writing.
-- Professional history is a small typed data module.
+- `/`, `/notes`, and `/notes/[slug]` are prerendered from Markdown notes and
+  typed data for upstream threads and professional highlights.
+- The site uses server components, plain links, and system fonts. The
+  event-stream motifs are static HTML and CSS.
 - The website deploys as a conventional Next.js application without a database.
 - No analytics or tracking is enabled initially.
 
@@ -14,7 +16,6 @@ The website is a content-first Next.js application.
 
 - A CMS can replace Markdown later if editing workflow becomes a real problem.
 - Newsletter, services, and product pages can be added without restructuring existing content.
-- The project page can link to separate open-source repositories.
 - Hosting is intentionally undecided; providers should be evaluated before deployment.
 
 ## Content safety
