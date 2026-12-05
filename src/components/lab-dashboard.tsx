@@ -99,10 +99,10 @@ export function FindingsLedger({ findings }: { findings: Finding[] }) {
               return (
                 <tr key={finding.slug}>
                   <th scope="row">{finding.system ?? "—"}</th>
-                  <td>{finding.summary}</td>
-                  <td><VerdictBadge verdict={finding.verdict} /></td>
-                  <td>{issue ? <a href={issue.url}>{issue.label}</a> : "—"}</td>
-                  <td><a href={`/writing/${finding.slug}`} aria-label={`Read finding: ${finding.title}`}>Read finding</a></td>
+                  <td data-label="Tested">{finding.summary}</td>
+                  <td data-label="Verdict"><VerdictBadge verdict={finding.verdict} /></td>
+                  <td data-label="Upstream">{issue ? <a href={issue.url}>{issue.label}</a> : "—"}</td>
+                  <td data-label=""><a href={`/writing/${finding.slug}`} aria-label={`Read finding: ${finding.title}`}>Read finding</a></td>
                 </tr>
               );
             })}

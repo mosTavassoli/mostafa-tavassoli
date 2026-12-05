@@ -58,6 +58,19 @@ body:has(.lab-dashboard) .header-row {
 .lab-ledger thead th { width: auto; }
 .lab-ledger thead th:nth-child(2) { width: 42%; }
 .lab-ledger td:nth-child(3), .lab-ledger td:nth-child(4), .lab-ledger td:nth-child(5) { white-space: nowrap; }
+/* Phones: each ledger row becomes a card, so the verdict is visible without sideways scrolling. */
+@media (max-width: 47.99rem) {
+  .lab-table-scroll { overflow-x: visible; }
+  .lab-ledger table { min-width: 0; }
+  .lab-ledger thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .lab-ledger table, .lab-ledger caption, .lab-ledger tbody, .lab-ledger tr, .lab-ledger th, .lab-ledger td { display: block; width: auto; }
+  .lab-ledger tbody tr { padding: .75rem .85rem; margin-bottom: .7rem; background: var(--panel); border: 1px solid var(--line); border-radius: .4rem; }
+  .lab-ledger tbody th { padding: 0 0 .3rem; border: 0; font-size: 1rem; }
+  .lab-ledger tbody td { padding: .15rem 0; border: 0; white-space: normal; }
+  .lab-ledger td[data-label]:not([data-label=""])::before { content: attr(data-label) ": "; color: var(--muted); font-family: var(--mono); font-size: .8rem; }
+  .lab-ledger td:nth-child(3), .lab-ledger td:nth-child(4), .lab-ledger td:nth-child(5) { white-space: normal; }
+}
+
 .lab-projects { display: grid; gap: .8rem; }
 .lab-projects li { padding: .8rem; background: var(--panel); border: 1px solid var(--line); border-radius: .4rem; }
 .lab-projects a { font-weight: 650; }
