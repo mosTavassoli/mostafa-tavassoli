@@ -8,6 +8,7 @@ type UpstreamItem = {
   state: "reported" | "confirmed" | "fixed" | "merged";
   fixVerified?: boolean;
   fixUrl?: string;
+  fixLabel?: string;
 };
 
 export const upstream: UpstreamItem[] = [
@@ -28,25 +29,27 @@ export const upstream: UpstreamItem[] = [
     kind: "issue",
     state: "reported",
     fixVerified: true,
-    status: "Reported; fix proposed (PR #3656), verified on a real broker",
+    status: "Reported; proposed fix verified on a real broker",
     fixUrl: "https://github.com/smallrye/smallrye-reactive-messaging/pull/3656",
+    fixLabel: "PR #3656",
   },
   {
-    project: "Spring Kafka",
+    project: "Spring for Apache Kafka",
     issue: "#5012",
     url: "https://github.com/spring-projects/spring-kafka/issues/5012",
     problem: "Silent sync ack failures",
     kind: "issue",
     state: "reported",
     fixVerified: true,
-    status: "Reported; fix proposed (PR #5017), verified",
+    status: "Reported; proposed fix verified on a real broker",
     fixUrl: "https://github.com/spring-projects/spring-kafka/pull/5017",
+    fixLabel: "PR #5017",
   },
   {
-    project: "quarkus-workshop-langchain4j",
+    project: "Quarkus LangChain4j workshop",
     issue: "PR #479",
     url: "https://github.com/quarkusio/quarkus-workshop-langchain4j/pull/479",
-    problem: "Workshop pull request",
+    problem: "Configurable endpoint for OpenAI-compatible models",
     kind: "pr",
     state: "merged",
     status: "Merged",

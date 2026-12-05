@@ -38,8 +38,8 @@ export default function CVPage() {
         <h2>Selected open source</h2>
         <ul>
           {streamjack && <li><a href={streamjack.repo}>{streamjack.title}</a> — {streamjack.summary}</li>}
-          {upstream.map(({ project, issue, url, problem, status }) => (
-            <li key={url}><a href={url}>{project} {issue}</a> — {problem}. {status}.</li>
+          {upstream.map(({ project, issue, url, problem, status, fixUrl, fixLabel }) => (
+            <li key={url}><a href={url}>{project} {issue}</a> — {problem}. {status}{fixUrl && <> (<a href={fixUrl}>{fixLabel ?? "proposed fix"}</a>)</>}.</li>
           ))}
         </ul>
       </section>

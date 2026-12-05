@@ -57,11 +57,11 @@ export default async function Home() {
         <table aria-labelledby="upstream">
           <thead><tr><th scope="col">Project / thread</th><th scope="col">Problem / status</th></tr></thead>
           <tbody>
-            {upstream.map(({ project, issue, url, problem, status, fixUrl }) => (
+            {upstream.map(({ project, issue, url, problem, status, fixUrl, fixLabel }) => (
               <tr key={url}>
                 <th scope="row">{project}<br /><a className="metadata" href={url}>{issue}</a></th>
                 <td>{problem}<br /><span className="muted">{status}</span>
-                  {fixUrl && <> · <a href={fixUrl}>Proposed fix</a></>}
+                  {fixUrl && <span className="muted"> · <a className="nowrap" href={fixUrl}>{fixLabel ?? "Proposed fix"}</a></span>}
                 </td>
               </tr>
             ))}
@@ -73,7 +73,7 @@ export default async function Home() {
         <h2>Career</h2>
         <ul className="career-list">
           {experiences.map(({ company, role, period }) => (
-            <li key={company}>{role}, <strong>{company}</strong> <span className="metadata">{period}</span></li>
+            <li key={company}><span>{role}, <strong>{company}</strong></span> <span className="metadata">{period}</span></li>
           ))}
         </ul>
         <p className="section-link"><a href="/cv">Full CV →</a></p>
