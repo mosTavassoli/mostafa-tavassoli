@@ -10,6 +10,8 @@ outcome: reproduced
 verdict: failure-found
 limits: "Tested: plain Kafka client and SmallRye share groups · slow scripted handler"
 featured: true
+shortName: "Share-group lock"
+system: "Kafka share groups"
 links:
   - { label: "DEV", url: "https://dev.to/mostavassoli/what-happens-when-a-40-second-llm-call-outlives-kafkas-30-second-lock-2ain" }
   - { label: "Results", url: "https://github.com/mosTavassoli/streamjack/blob/main/docs/share-group-redelivery.md" }

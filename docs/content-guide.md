@@ -31,8 +31,13 @@ links:
 - Use optional `featured: true` to feature a post, `series` to name a series,
   and `project` to reference an existing project slug. `failureLine` is only
   for `failure-found`; it appears in red under the title.
+- Findings may set `shortName` for The Stream and `system` for the findings
+  ledger. The first featured finding may set `caseFile` with three single-line
+  strings: `before`, `after`, and `reproduce`. Use only recorded results and
+  a reproduction command that belongs to the finding.
 - Track upstream threads in `src/data/upstream.ts`; distinguish proposed,
-  independently verified, merged, and released fixes.
+  independently verified, merged, and released fixes. Keep the public status
+  text and the dashboard's `kind`, `state`, and `fixVerified` fields in sync.
 
 ## Writing rules
 

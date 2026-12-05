@@ -1,49 +1,55 @@
 import { TheStream } from "@/components/evidence-strip";
-import { FindingCard } from "@/components/finding-card";
+import { CaseFile, FindingsLedger, LabGrid, Scoreboard } from "@/components/lab-dashboard";
 import { PostList } from "@/components/post-list";
-import { experiences, profiles, siteDescription, siteTitle } from "@/data/site";
+import { experiences, profiles, siteDescription, siteName, siteTitle } from "@/data/site";
 import { upstream } from "@/data/upstream";
 import { readNow } from "@/lib/content-source.mjs";
-import { getAllPosts, renderMarkdown, type Finding } from "@/lib/posts";
+import { getAllPosts, getProjects, renderMarkdown, type Finding } from "@/lib/posts";
+import "./lab.css";
 
 export default async function Home() {
   const posts = getAllPosts();
   const findings = posts.filter((post): post is Finding => post.format === "finding");
-  const featured = posts.filter((post) => post.featured);
+  const featured = findings.find((finding) => finding.featured);
+  const projects = getProjects();
   const now = await renderMarkdown(readNow().firstParagraph);
 
   return (
-    <>
-      <section className="hero">
-        <h1>{siteTitle}</h1>
-        <p className="lede">{siteDescription}</p>
-        <div className="now-preview">
-          <a href="/now">Now:</a>
-          <div dangerouslySetInnerHTML={{ __html: now }} />
+    <div className="lab-dashboard">
+      <section className="hero lab-hero">
+        <LabGrid />
+        <div className="lab-hero-copy">
+          <p className="lab-label">{siteName}</p>
+          <h1>{siteTitle}</h1>
+          <p className="lede">{siteDescription}</p>
+          <div className="now-preview">
+            <a href="/now">Now:</a>
+            <div dangerouslySetInnerHTML={{ __html: now }} />
+          </div>
         </div>
-      </section>
-
-      <section className="home-section">
-        <h2>The Stream</h2>
         <TheStream findings={findings.toReversed()} />
       </section>
 
-      <section className="home-section">
-        <h2>Featured posts</h2>
-        <div className="findings">
-          {featured.map((post) => post.format === "finding"
-            ? <FindingCard key={post.slug} post={post} />
-            : <article className="finding-card" key={post.slug}>
-                <h3><a href={`/writing/${post.slug}`}>{post.title}</a></h3>
-                <p>{post.summary}</p>
-              </article>)}
-        </div>
-      </section>
+      <Scoreboard findings={findings} />
+      {featured && <CaseFile finding={featured} />}
+      <FindingsLedger findings={findings} />
 
       <section className="home-section">
         <h2>Latest posts</h2>
         <PostList posts={posts.slice(0, 5)} compact />
         <p className="section-link"><a href="/writing">All writing →</a></p>
+      </section>
+
+      <section className="home-section">
+        <h2>Projects</h2>
+        <ul className="lab-projects">
+          {projects.map(({ slug, title, status, summary }) => (
+            <li key={slug}>
+              <a href={`/projects/${slug}`}>{title}</a> <span className="badge kind">{status}</span>
+              <p>{summary}</p>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="home-section">
@@ -82,6 +88,6 @@ export default async function Home() {
           <li><a href="/feed.xml">RSS</a></li>
         </ul>
       </section>
-    </>
+    </div>
   );
 }

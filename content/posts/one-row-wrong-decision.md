@@ -10,6 +10,8 @@ outcome: reproduced
 verdict: failure-found
 limits: "Tested: Kafka 4.2.1 · PostgreSQL 17 · plain Kafka client · scripted model · forced timing"
 featured: true
+shortName: "Stale decision"
+system: "Kafka 4.2.1 + PostgreSQL 17"
 failureLine: "One row. Wrong decision."
 links:
   - { label: "DEV", url: "https://dev.to/mostavassoli/two-kafka-workers-made-different-decisions-my-test-saw-one-row-el" }

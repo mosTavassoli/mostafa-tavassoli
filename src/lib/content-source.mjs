@@ -10,16 +10,22 @@ import { formats, tags, verdictLabels } from "../data/taxonomy.ts";
 /** @typedef {typeof formats[number]} Format */
 /** @typedef {typeof tags[number]} Tag */
 /** @typedef {{title: string, date: string, summary: string, links: EvidenceLink[], tags: Tag[], series?: string, project?: string, featured?: boolean}} Common */
-/** @typedef {Common & ({format: Exclude<Format, "finding">} | {format: "finding", outcome: Outcome, verdict: Verdict, limits: string, failureLine?: string})} PostData */
+/** @typedef {{before: string, after: string, reproduce: string}} CaseFile */
+/** @typedef {Common & ({format: Exclude<Format, "finding">} | {format: "finding", outcome: Outcome, verdict: Verdict, limits: string, failureLine?: string, shortName?: string, system?: string, caseFile?: CaseFile})} PostData */
 /** @typedef {{title: string, summary: string, status: "active" | "paused" | "archived", repo: string, tags: Tag[], order: number}} ProjectData */
 
 const root = join(process.cwd(), "content");
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const postFields = ["title", "date", "format", "summary", "tags", "series", "project", "featured", "links", "outcome", "verdict", "limits", "failureLine"];
+const dashboardFields = ["shortName", "system", "caseFile"];
+const postFields = ["title", "date", "format", "summary", "tags", "series", "project", "featured", "links", "outcome", "verdict", "limits", "failureLine", ...dashboardFields];
 const projectFields = ["title", "summary", "status", "repo", "tags", "order"];
 
 function hasText(value) {
   return typeof value === "string" && value.trim().length > 0 && !/[\r\n]/.test(value.trim());
+}
+
+function isSingleLine(value) {
+  return hasText(value) && value === value.trim();
 }
 
 function isHttpUrl(value) {
@@ -98,8 +104,19 @@ export function readPostFile(file) {
     if ("failureLine" in data && (data.verdict !== "failure-found" || !hasText(data.failureLine))) {
       fail("failureLine must be nonempty and describe a failure-found verdict");
     }
-  } else if (["outcome", "verdict", "limits", "failureLine"].some((key) => key in data)) {
-    fail("outcome, verdict, limits, and failureLine are only for findings");
+    for (const key of ["shortName", "system"]) {
+      if (key in data && !isSingleLine(data[key])) fail(`${key} must be a nonempty single line`);
+    }
+    if ("caseFile" in data) {
+      const { caseFile } = data;
+      if (!caseFile || typeof caseFile !== "object" || Array.isArray(caseFile)
+          || Object.keys(caseFile).length !== 3
+          || !["before", "after", "reproduce"].every((key) => Object.hasOwn(caseFile, key) && isSingleLine(caseFile[key]))) {
+        fail("caseFile must contain only before, after, and reproduce, each a nonempty single line");
+      }
+    }
+  } else if (["outcome", "verdict", "limits", "failureLine", ...dashboardFields].some((key) => key in data)) {
+    fail("outcome, verdict, limits, failureLine, and dashboard fields are only for findings");
   }
   if (!content.trim()) fail("Markdown body is required");
   return { slug, content, metadata: /** @type {PostData} */ (data) };

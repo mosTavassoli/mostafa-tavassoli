@@ -8,6 +8,8 @@ project: streamjack
 summary: "Kafka redelivered the same record after a post-commit crash, but a unique key prevented a second database row."
 outcome: reproduced
 verdict: held
+shortName: "PostgreSQL replay"
+system: "PostgreSQL + Kafka"
 limits: "Tested: two JVMs · PostgreSQL · Kafka · scripted model · named crash points"
 links:
   - { label: "DEV", url: "https://dev.to/mostavassoli/how-i-proved-a-kafka-consumer-replayed-the-same-offset-after-a-postgresql-commit-5cgo" }

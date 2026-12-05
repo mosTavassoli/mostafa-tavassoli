@@ -42,10 +42,6 @@ h3 { font-size: 1.22rem; }
 [data-verdict="held"] { --verdict-color: var(--teal); }
 [data-verdict="inconclusive"] { --verdict-color: var(--muted); }
 .event-stream span[data-verdict] { background: var(--verdict-color); }
-.stream { display: flex; flex-wrap: wrap; gap: .25rem .4rem; margin-bottom: .35rem; }
-.stream a { position: relative; display: block; min-width: clamp(26px, 8vw, 50px); height: 26px; border-radius: 4px; }
-.stream a::before { content: ""; position: absolute; inset: 9px 0; border-radius: 99px; background: var(--verdict-color); }
-.stream a:hover::before, .stream a:focus-visible::before { inset-block: 7px; }
 .stream-legend { display: block; font-size: .88rem; }
 
 .home-section { padding-block: 1.85rem; border-top: 1px solid var(--line); }

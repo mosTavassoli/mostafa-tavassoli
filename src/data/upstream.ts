@@ -4,6 +4,9 @@ type UpstreamItem = {
   url: string;
   problem: string;
   status: string;
+  kind: "issue" | "pr";
+  state: "reported" | "confirmed" | "fixed" | "merged";
+  fixVerified?: boolean;
   fixUrl?: string;
 };
 
@@ -13,6 +16,8 @@ export const upstream: UpstreamItem[] = [
     issue: "#3636",
     url: "https://github.com/smallrye/smallrye-reactive-messaging/issues/3636",
     problem: "Share-group lock renewal",
+    kind: "issue",
+    state: "confirmed",
     status: "Confirmed by a maintainer; fix not yet released",
   },
   {
@@ -20,6 +25,9 @@ export const upstream: UpstreamItem[] = [
     issue: "#3655",
     url: "https://github.com/smallrye/smallrye-reactive-messaging/issues/3655",
     problem: "Delayed retry commit",
+    kind: "issue",
+    state: "reported",
+    fixVerified: true,
     status: "Reported; fix proposed (PR #3656), verified on a real broker",
     fixUrl: "https://github.com/smallrye/smallrye-reactive-messaging/pull/3656",
   },
@@ -28,6 +36,9 @@ export const upstream: UpstreamItem[] = [
     issue: "#5012",
     url: "https://github.com/spring-projects/spring-kafka/issues/5012",
     problem: "Silent sync ack failures",
+    kind: "issue",
+    state: "reported",
+    fixVerified: true,
     status: "Reported; fix proposed (PR #5017), verified",
     fixUrl: "https://github.com/spring-projects/spring-kafka/pull/5017",
   },
@@ -36,6 +47,8 @@ export const upstream: UpstreamItem[] = [
     issue: "PR #479",
     url: "https://github.com/quarkusio/quarkus-workshop-langchain4j/pull/479",
     problem: "Workshop pull request",
+    kind: "pr",
+    state: "merged",
     status: "Merged",
   },
 ];

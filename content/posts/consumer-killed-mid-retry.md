@@ -10,6 +10,12 @@ outcome: reproduced
 verdict: failure-found
 limits: "Tested: Quarkus 4.0.1 · SmallRye 5.0.0 · Kafka 4.2.1 · one partition · one forced-kill schedule"
 featured: true
+shortName: "Retry commit"
+system: "SmallRye Reactive Messaging 5.0.0"
+caseFile:
+  before: "3/4 processed (fail-slow lost)"
+  after: "4/4 processed with the proposed fix (one duplicate)"
+  reproduce: "mvn -pl loss-fuzzer verify"
 failureLine: "One record vanished."
 links:
   - { label: "streamjack", url: "https://github.com/mosTavassoli/streamjack" }

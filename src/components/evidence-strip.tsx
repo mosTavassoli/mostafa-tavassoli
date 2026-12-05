@@ -1,31 +1,43 @@
 import { verdictLabels } from "@/data/taxonomy";
 import type { Finding } from "@/lib/posts";
 
+export function getVerdictCounts(findings: Finding[]) {
+  const counts = { "failure-found": 0, held: 0, inconclusive: 0 };
+  for (const { verdict } of findings) counts[verdict]++;
+  return counts;
+}
+
 export function TheStream({ findings }: { findings: Finding[] }) {
-  // The same information as the colors, in words.
-  const count = (verdict: Finding["verdict"]) => findings.filter((finding) => finding.verdict === verdict).length;
-  const observed = count("failure-found");
-  const held = count("held");
-  const inconclusive = count("inconclusive");
+  const { "failure-found": observed, held, inconclusive } = getVerdictCounts(findings);
   const summary = [
     observed ? `${observed} ${observed === 1 ? "failure" : "failures"} observed` : null,
     held ? `${held} held under test` : null,
     inconclusive ? `${inconclusive} inconclusive` : null,
   ].filter(Boolean).join(" · ");
   return (
-    <figure>
-      <ol className="stream">
-        {findings.map(({ slug, title, verdict }) => {
-          const label = `${title} — ${verdictLabels[verdict]}`;
-          return (
-            <li key={slug}>
-              <a href={`/writing/${slug}`} data-verdict={verdict} aria-label={label} title={label} />
-            </li>
-          );
-        })}
-      </ol>
+    <figure className="lab-stream">
+      <h2 className="lab-label">The Stream</h2>
+      <div className="lab-stream-track">
+        <div className="lab-kill-line" aria-hidden="true"><span>kill -9</span></div>
+        <ol className="lab-stream-list" aria-label="Findings, oldest to newest">
+          {findings.map(({ slug, title, shortName, verdict }) => {
+            const label = shortName ?? title;
+            const verdictText = verdictLabels[verdict];
+            return (
+              <li key={slug}>
+                <a href={`/writing/${slug}`} data-verdict={verdict} title={title}
+                   aria-label={`${label} — ${verdictText}${shortName ? `: ${title}` : ""}`}>
+                  <span className="lab-stream-bar" aria-hidden="true" />
+                  <span>{label}</span>
+                  <span className="lab-verdict">{verdictText}</span>
+                </a>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
       <figcaption className="muted">
-        Every bar is a tested finding: {summary}.
+        {summary ? `Every bar is a tested finding: ${summary}.` : "Every bar is a tested finding."}
         <span className="stream-legend">Red: failure observed · teal: held under test · grey: inconclusive. Each result is bounded by the limits stated in its post.</span>
       </figcaption>
     </figure>
