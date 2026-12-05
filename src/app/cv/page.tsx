@@ -36,10 +36,23 @@ export default function CVPage() {
       </section>
       <section>
         <h2>Selected open source</h2>
-        <ul>
-          {streamjack && <li><a href={streamjack.repo}>{streamjack.title}</a> — {streamjack.summary}</li>}
+        <ul className="cv-oss">
+          {streamjack && (
+            <li>
+              <strong>{streamjack.title}</strong>: Kafka consumer crash testing
+              <p className="muted">{streamjack.summary}</p>
+              <p className="metadata"><a href={streamjack.repo}>GitHub</a></p>
+            </li>
+          )}
           {upstream.map(({ project, issue, url, problem, status, fixUrl, fixLabel }) => (
-            <li key={url}><a href={url}>{project} {issue}</a> — {problem}. {status}{fixUrl && <> (<a href={fixUrl}>{fixLabel ?? "proposed fix"}</a>)</>}.</li>
+            <li key={url}>
+              <strong>{project}</strong>: {problem}
+              <p className="muted">{status}</p>
+              <p className="metadata">
+                <a href={url}>{issue}</a>
+                {fixUrl && <> · <a href={fixUrl}>{fixLabel ?? "Proposed fix"}</a></>}
+              </p>
+            </li>
           ))}
         </ul>
       </section>
