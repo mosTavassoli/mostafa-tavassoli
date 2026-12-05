@@ -9,14 +9,14 @@ This repository contains Mostafa Tavassoli's personal website. It presents profe
 - Next.js App Router
 - TypeScript
 - Tailwind CSS v4 plus custom global styles
-- Markdown notes in `content/notes`
+- Markdown posts and projects in `content/posts` and `content/projects`
 - Static server-rendered content where possible
 
 ## Commands
 
 - `npm install` — install dependencies
 - `npm run dev` — start local development
-- `npm run lint` — validate notes and run ESLint
+- `npm run lint` - validate content and run ESLint
 - `npm run build` — create a production build
 
 ## Architecture
@@ -25,7 +25,7 @@ This repository contains Mostafa Tavassoli's personal website. It presents profe
 - Shared visual components live in `src/components`.
 - Professional data lives in `src/data/site.ts`.
 - Markdown parsing lives in `src/lib/posts.ts`.
-- Notes are authored as Markdown in `content/notes`.
+- `content/now.md` supplies the homepage's current focus and the Now page.
 - Product and content guidance lives in `docs`.
 
 ## Rules

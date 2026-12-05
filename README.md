@@ -1,6 +1,6 @@
 # Mostafa Tavassoli — Personal website
 
-A field notebook for Kafka failures, with findings, upstream reports, and backend engineering essays.
+Systems, tested and explained. Mostafa Tavassoli’s writing, experiments, projects, and CV. Kafka is the current focus.
 
 ## Stack
 
@@ -12,19 +12,21 @@ A field notebook for Kafka failures, with findings, upstream reports, and backen
 ## Development
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Use Node.js 22.18+ and open [http://localhost:3000](http://localhost:3000).
 
 ## Content
 
 - Pages: `src/app`
-- Day-job highlights and profiles: `src/data/site.ts`
+- Career, profiles, and canonical site URL: `src/data/site.ts`
 - Upstream reports: `src/data/upstream.ts`
-- Field notes: `content/notes/*.md` (see the [content guide](docs/content-guide.md))
-- Legacy `/writing` URLs redirect permanently to `/notes`; `/about`, `/work`, and `/projects` redirect home.
+- Writing and logs: `content/posts/*.md`; projects: `content/projects/*.md`; current focus: `content/now.md`
+- See the [content guide](docs/content-guide.md) for all content and taxonomy changes.
+- `/writing` has static format and topic filters, `/feed.xml` is the RSS feed, and `/cv` has a one-page print layout.
+- `/notes` and `/notes/<slug>` redirect permanently to their `/writing` equivalents; `/about` and `/work` redirect home.
 - Agent guidance: `AGENTS.md`
 - Architecture and content guidance: `docs`
 

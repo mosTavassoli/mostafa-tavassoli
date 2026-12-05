@@ -1,4 +1,5 @@
-import type { Finding, NoteSummary } from "@/lib/posts";
+import { verdictLabels } from "@/data/taxonomy";
+import type { Finding, PostSummary } from "@/lib/posts";
 
 const outcomeLabels = {
   reproduced: "Reproduced",
@@ -6,11 +7,15 @@ const outcomeLabels = {
   inconclusive: "Inconclusive",
 };
 
-export function OutcomeBadge({ outcome }: { outcome?: Finding["outcome"] }) {
-  return <span className="badge" data-outcome={outcome}>{outcome ? outcomeLabels[outcome] : "No test outcome"}</span>;
+export function OutcomeBadge({ outcome }: { outcome: Finding["outcome"] }) {
+  return <span className="badge" data-outcome={outcome}>{outcomeLabels[outcome]}</span>;
 }
 
-export function EvidenceLinks({ links }: { links: NoteSummary["links"] }) {
+export function VerdictBadge({ verdict }: { verdict: Finding["verdict"] }) {
+  return <span className="badge verdict" data-verdict={verdict}>{verdictLabels[verdict]}</span>;
+}
+
+export function EvidenceLinks({ links }: { links: PostSummary["links"] }) {
   if (!links.length) return null;
   return (
     <ul className="links evidence-links" aria-label="Evidence links">
@@ -19,14 +24,17 @@ export function EvidenceLinks({ links }: { links: NoteSummary["links"] }) {
   );
 }
 
-export function FindingCard({ note }: { note: Finding }) {
+export function FindingCard({ post }: { post: Finding }) {
   return (
     <article className="finding-card">
-      <h3><a href={`/notes/${note.slug}`}>{note.title}</a></h3>
-      <p>{note.summary}</p>
-      <OutcomeBadge outcome={note.outcome} />
-      <p className="limits">{note.limits}</p>
-      <EvidenceLinks links={note.links} />
+      <h3><a href={`/writing/${post.slug}`}>{post.title}</a></h3>
+      <p>{post.summary}</p>
+      <div className="entry-meta">
+        <OutcomeBadge outcome={post.outcome} />
+        <VerdictBadge verdict={post.verdict} />
+      </div>
+      <p className="limits">{post.limits}</p>
+      <EvidenceLinks links={post.links} />
     </article>
   );
 }

@@ -1,0 +1,111 @@
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+import matter from "gray-matter";
+import { formats, tags, verdictLabels } from "../data/taxonomy.ts";
+
+/** @typedef {{label: string, url: string}} EvidenceLink */
+/** @typedef {"reproduced" | "not-reproduced" | "inconclusive"} Outcome */
+/** @typedef {keyof typeof verdictLabels} Verdict */
+/** @typedef {typeof formats[number]} Format */
+/** @typedef {typeof tags[number]} Tag */
+/** @typedef {{title: string, date: string, summary: string, links: EvidenceLink[], tags: Tag[], series?: string, project?: string, featured?: boolean}} Common */
+/** @typedef {Common & ({format: Exclude<Format, "finding">} | {format: "finding", outcome: Outcome, verdict: Verdict, limits: string, failureLine?: string})} PostData */
+/** @typedef {{title: string, summary: string, status: "active" | "paused" | "archived", repo: string, tags: Tag[], order: number}} ProjectData */
+
+const root = join(process.cwd(), "content");
+const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const postFields = ["title", "date", "format", "summary", "tags", "series", "project", "featured", "links", "outcome", "verdict", "limits", "failureLine"];
+const projectFields = ["title", "summary", "status", "repo", "tags", "order"];
+
+function hasText(value) {
+  return typeof value === "string" && value.trim().length > 0 && !/[\r\n]/.test(value.trim());
+}
+
+function isHttpUrl(value) {
+  if (!hasText(value) || !/^https?:\/\//i.test(value)) return false;
+  try {
+    const url = new URL(value);
+    return !!url.hostname && !url.username && !url.password;
+  } catch {
+    return false;
+  }
+}
+
+function isDate(value) {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const parsed = new Date(value);
+  return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
+}
+
+function validTags(value) {
+  return Array.isArray(value) && value.length > 0 && new Set(value).size === value.length
+    && value.every((tag) => tags.includes(tag));
+}
+
+function listFiles(directory) {
+  return readdirSync(join(root, directory)).filter((file) => file.endsWith(".md"));
+}
+
+export const listPostFiles = () => listFiles("posts");
+export const listProjectFiles = () => listFiles("projects");
+
+function readDocument(directory, file, fields) {
+  const slug = file.slice(0, -3);
+  const fail = (message) => { throw new Error(`${directory}/${file}: ${message}`); };
+  if (!file.endsWith(".md") || !slugPattern.test(slug)) fail("expected a lowercase kebab-case Markdown filename");
+  const { data, content } = matter(readFileSync(join(root, directory, file), "utf8"));
+  for (const key of Object.keys(data)) {
+    if (!fields.includes(key)) fail(`unknown field ${key}`);
+  }
+  if (!hasText(data.title)) fail("title is required");
+  if (!hasText(data.summary)) fail("summary is required");
+  if (!validTags(data.tags)) fail("tags must be a nonempty list of unique taxonomy tags");
+  return { slug, data, content, fail };
+}
+
+export function readProjectFile(file) {
+  const { slug, data, content, fail } = readDocument("projects", file, projectFields);
+  if (!["active", "paused", "archived"].includes(data.status)) fail("status must be active, paused, or archived");
+  if (!isHttpUrl(data.repo)) fail("repo must be an absolute HTTP(S) URL");
+  if (!Number.isInteger(data.order) || data.order < 1) fail("order must be a positive integer");
+  return { slug, content, metadata: /** @type {ProjectData} */ (data) };
+}
+
+export function readPostFile(file) {
+  const { slug, data, content, fail } = readDocument("posts", file, postFields);
+  if (!formats.includes(data.format)) fail("unknown post format");
+  if (!isDate(data.date)) fail("date must be a valid quoted YYYY-MM-DD");
+  // Ignore periods inside versions, but require one complete sentence.
+  if (!/[.!?]$/.test(data.summary.trim()) || /[.!?]\s+/.test(data.summary.trim())) fail("summary must be one sentence");
+  if (!Array.isArray(data.links) || !data.links.every((link) =>
+    link && typeof link === "object" && Object.keys(link).length === 2
+    && hasText(link.label) && isHttpUrl(link.url))) {
+    fail("links must be a list of {label, url} with absolute HTTP(S) URLs");
+  }
+  if ("series" in data && !hasText(data.series)) fail("series must be a nonempty string");
+  if ("featured" in data && typeof data.featured !== "boolean") fail("featured must be a boolean");
+  if ("project" in data && (!hasText(data.project) || !slugPattern.test(data.project)
+    || !listProjectFiles().includes(`${data.project}.md`))) fail("project must reference an existing project slug");
+  if (data.format === "finding") {
+    if (!["reproduced", "not-reproduced", "inconclusive"].includes(data.outcome)) fail("finding requires a valid outcome");
+    if (!Object.hasOwn(verdictLabels, data.verdict)) fail("finding requires a valid verdict");
+    if (!hasText(data.limits)) fail("limits are required for findings");
+    if ("failureLine" in data && (data.verdict !== "failure-found" || !hasText(data.failureLine))) {
+      fail("failureLine must be nonempty and describe a failure-found verdict");
+    }
+  } else if (["outcome", "verdict", "limits", "failureLine"].some((key) => key in data)) {
+    fail("outcome, verdict, limits, and failureLine are only for findings");
+  }
+  if (!content.trim()) fail("Markdown body is required");
+  return { slug, content, metadata: /** @type {PostData} */ (data) };
+}
+
+export function readNow() {
+  const content = readFileSync(join(root, "now.md"), "utf8").trim();
+  const [firstParagraph] = content.split(/\r?\n[ \t]*\r?\n/);
+  const updated = content.match(/^Updated: (\d{4}-\d{2}-\d{2})\s*$/m)?.[1];
+  if (!firstParagraph || firstParagraph.startsWith("Updated:") || !isDate(updated)) {
+    throw new Error("now.md: expected a first paragraph and an Updated: YYYY-MM-DD line");
+  }
+  return { content, firstParagraph };
+}

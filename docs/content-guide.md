@@ -1,33 +1,64 @@
 # Content guide
 
-## Add a field note
+## Add a post
 
-Add one Markdown file in `content/notes/` per note. The lowercase kebab-case
-filename is its slug at `/notes/<slug>`; keep it stable after publication.
+Add one Markdown file in `content/posts/` per post. Its lowercase kebab-case
+filename is its slug at `/writing/<slug>`; keep it stable after publication.
+The file updates the writing index, filters, RSS, and share image automatically.
 
 ```yaml
 ---
 title: "What happened at the failure boundary?"
 date: "2026-12-01"
-kind: finding
+format: finding
 summary: "Describe the observation in one sentence."
+tags: [distributed-systems, testing]
 outcome: inconclusive
+verdict: inconclusive
 limits: "Tested: versions, topology, and timing"
 links:
   - { label: "Results", url: "https://example.com/results" }
 ---
 ```
 
-- Every note needs a question title, quoted `YYYY-MM-DD` date, `finding` or
-  `essay` kind, one-sentence summary, and a `links` list (`[]` if none).
-- Findings need `outcome` (`reproduced`, `not-reproduced`, or `inconclusive`)
-  and `limits`. Use Question, What I saw, What it means for your design, Limits,
-  and Evidence in that order. Credit the fix author separately from the verifier.
-- Set `featured: true` to put a finding on the home page. Use `failureLine`
-  only for a reproduced failure; it is rendered in red under the question.
-- Run `npm run validate` to check the front matter. CI also runs it via lint.
+- Every post needs a title, quoted `YYYY-MM-DD` date, one-sentence summary,
+  at least one taxonomy tag, a body, a `links` list (`[]` if none), and a
+  `format`: `finding`, `deep-dive`, `decision`, `note`, or `log`.
+- Findings also need `outcome` (`reproduced`, `not-reproduced`, or `inconclusive`),
+  `verdict` (`failure-found`, `held`, or `inconclusive`), and `limits`. The
+  verdict describes what the result means and sets the bar color in The Stream.
+  Use Question, What I saw, What it means for your design, Limits, and Evidence.
+  Credit the fix author separately from the verifier.
+- Use optional `featured: true` to feature a post, `series` to name a series,
+  and `project` to reference an existing project slug. `failureLine` is only
+  for `failure-found`; it appears in red under the title.
 - Track upstream threads in `src/data/upstream.ts`; distinguish proposed,
   independently verified, merged, and released fixes.
+
+## Add a log
+
+Use the same post schema with `format: log`. A brief factual body and one
+sentence of summary are enough. Link the release, PR, or other primary source.
+
+## Add a project
+
+Add a kebab-case Markdown file in `content/projects/` with `title`, `summary`,
+`status` (`active`, `paused`, or `archived`), an absolute HTTP(S) `repo` URL,
+`tags`, and a positive integer `order` (lower numbers come first). Assign the
+slug to a post’s `project` field to list it automatically on the project page.
+
+## Add a tag
+
+Add the slug to `tags` and its display name to `tagLabels` in
+`src/data/taxonomy.ts`. Unknown or duplicate tags fail validation. A static
+filter page is generated for every tag, even before a post uses it.
+
+## Update Now
+
+Edit `content/now.md`. The first Markdown paragraph appears on the homepage;
+`/now` shows the entire file. Include an `Updated: YYYY-MM-DD` line.
+
+Run `npm run validate` before publishing. CI also validates as part of lint.
 
 ## Main audiences
 

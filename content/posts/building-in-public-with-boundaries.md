@@ -2,7 +2,8 @@
 title: "How do you build in public without turning a project into a technology checklist?"
 summary: "My first serious open-source project starts with a narrow problem, explicit non-goals, and replaceable boundaries."
 date: "2026-11-15"
-kind: essay
+format: note
+tags: [architecture, ai-systems, security]
 links: []
 ---
 

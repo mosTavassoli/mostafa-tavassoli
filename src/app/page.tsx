@@ -1,30 +1,53 @@
-import { EventStream } from "@/components/evidence-strip";
+import { TheStream } from "@/components/evidence-strip";
 import { FindingCard } from "@/components/finding-card";
-import { dayJob, profiles } from "@/data/site";
+import { PostList } from "@/components/post-list";
+import { experiences, profiles, siteDescription, siteTitle } from "@/data/site";
 import { upstream } from "@/data/upstream";
-import { getAllPosts, type Finding } from "@/lib/posts";
+import { readNow } from "@/lib/content-source.mjs";
+import { getAllPosts, renderMarkdown, type Finding } from "@/lib/posts";
 
-export default function Home() {
-  const featured = getAllPosts().filter((note): note is Finding => note.kind === "finding" && note.featured === true);
+export default async function Home() {
+  const posts = getAllPosts();
+  const findings = posts.filter((post): post is Finding => post.format === "finding");
+  const featured = posts.filter((post) => post.featured);
+  const now = await renderMarkdown(readNow().firstParagraph);
 
   return (
     <>
       <section className="hero">
-        <p className="metadata">A field notebook for Kafka failures</p>
-        <h1>Mostafa Tavassoli</h1>
-        <p className="tagline">I kill Kafka consumers mid-flight to see what gets lost.</p>
-        <p className="lede">I’m a backend engineer in Milan with a Java and Kotlin background, now working on .NET healthcare SaaS at Doctolib.</p>
-        <EventStream />
+        <h1>{siteTitle}</h1>
+        <p className="lede">{siteDescription}</p>
+        <div className="now-preview">
+          <a href="/now">Now:</a>
+          <div dangerouslySetInnerHTML={{ __html: now }} />
+        </div>
       </section>
 
       <section className="home-section">
-        <h2>Featured findings</h2>
-        <div className="findings">{featured.map((note) => <FindingCard key={note.slug} note={note} />)}</div>
-        <p className="section-link"><a href="/notes">All field notes →</a></p>
+        <h2>The Stream</h2>
+        <TheStream findings={findings.toReversed()} />
       </section>
 
       <section className="home-section">
-        <h2 id="upstream">Upstream</h2>
+        <h2>Featured posts</h2>
+        <div className="findings">
+          {featured.map((post) => post.format === "finding"
+            ? <FindingCard key={post.slug} post={post} />
+            : <article className="finding-card" key={post.slug}>
+                <h3><a href={`/writing/${post.slug}`}>{post.title}</a></h3>
+                <p>{post.summary}</p>
+              </article>)}
+        </div>
+      </section>
+
+      <section className="home-section">
+        <h2>Latest posts</h2>
+        <PostList posts={posts.slice(0, 5)} compact />
+        <p className="section-link"><a href="/writing">All writing →</a></p>
+      </section>
+
+      <section className="home-section">
+        <h2 id="upstream">Upstream ledger</h2>
         <table aria-labelledby="upstream">
           <thead><tr><th scope="col">Project / thread</th><th scope="col">Problem / status</th></tr></thead>
           <tbody>
@@ -41,18 +64,22 @@ export default function Home() {
       </section>
 
       <section className="home-section">
-        <h2>Decisions from my day job</h2>
-        <ul className="impact">{dayJob.impact.map((item) => <li key={item}>{item}</li>)}</ul>
-        <p className="muted">{dayJob.confidentiality}</p>
+        <h2>Career</h2>
+        <ul className="career-list">
+          {experiences.map(({ company, role, period }) => (
+            <li key={company}>{role}, <strong>{company}</strong> <span className="metadata">{period}</span></li>
+          ))}
+        </ul>
+        <p className="section-link"><a href="/cv">Full CV →</a></p>
       </section>
 
       <section className="home-section bio">
-        <h2>About me</h2>
-        <p>I write about what happens when backend systems are interrupted and what those failures mean for design. I’m open to conversations about backend reliability and open-source work.</p>
-        <ul className="links evidence-links" aria-label="Profiles">
+        <h2>Links</h2>
+        <ul className="links evidence-links" aria-label="Profiles and feed">
           <li><a href={profiles.github}>GitHub</a></li>
           <li><a href={profiles.linkedin}>LinkedIn</a></li>
           <li><a href={profiles.dev}>DEV</a></li>
+          <li><a href="/feed.xml">RSS</a></li>
         </ul>
       </section>
     </>

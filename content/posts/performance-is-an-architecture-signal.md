@@ -2,7 +2,8 @@
 title: "When is a performance problem an architecture signal?"
 summary: "A slow database operation can reveal that set-based work belongs in the database rather than in an application loop."
 date: "2026-11-05"
-kind: essay
+format: note
+tags: [architecture, databases]
 links: []
 ---
 

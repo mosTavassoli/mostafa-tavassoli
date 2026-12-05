@@ -5,11 +5,11 @@ const nextConfig: NextConfig = {
   agentRules: false,
   async redirects() {
     return [
-      ...["/about", "/work", "/projects"].map((source) => ({
+      ...["/about", "/work"].map((source) => ({
         source, destination: "/", permanent: true,
       })),
-      { source: "/writing", destination: "/notes", permanent: true },
-      { source: "/writing/:slug", destination: "/notes/:slug", permanent: true },
+      { source: "/notes", destination: "/writing", permanent: true },
+      { source: "/notes/:slug", destination: "/writing/:slug", permanent: true },
     ];
   },
   turbopack: {

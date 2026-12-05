@@ -2,7 +2,8 @@
 title: "Is read-only access a complete security boundary for infrastructure agents?"
 summary: "An agent can be unable to mutate a cluster and still expose sensitive information or be manipulated by untrusted operational data."
 date: "2026-11-10"
-kind: essay
+format: note
+tags: [security, ai-systems, kubernetes]
 links: []
 ---
 

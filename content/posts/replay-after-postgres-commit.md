@@ -1,9 +1,13 @@
 ---
 title: "Does Kafka replay a record after your database already committed?"
 date: "2026-12-01"
-kind: finding
+format: finding
+tags: [kafka, distributed-systems, testing, databases, java]
+series: "Kafka under failure"
+project: streamjack
 summary: "Kafka redelivered the same record after a post-commit crash, but a unique key prevented a second database row."
 outcome: reproduced
+verdict: held
 limits: "Tested: two JVMs · PostgreSQL · Kafka · scripted model · named crash points"
 links:
   - { label: "DEV", url: "https://dev.to/mostavassoli/how-i-proved-a-kafka-consumer-replayed-the-same-offset-after-a-postgresql-commit-5cgo" }

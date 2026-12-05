@@ -1,9 +1,13 @@
 ---
 title: "What does a Kafka consumer lose when it's killed mid-retry?"
 date: "2026-12-04"
-kind: finding
+format: finding
+tags: [kafka, distributed-systems, testing, java, quarkus]
+series: "Kafka under failure"
+project: streamjack
 summary: "In a concurrent SmallRye delayed-retry run, one unfinished record never came back after restart."
 outcome: reproduced
+verdict: failure-found
 limits: "Tested: Quarkus 4.0.1 · SmallRye 5.0.0 · Kafka 4.2.1 · one partition · one forced-kill schedule"
 featured: true
 failureLine: "One record vanished."

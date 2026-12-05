@@ -5,10 +5,16 @@ The website is a content-first Next.js application.
 ## Current decisions
 
 - The App Router provides pages and metadata.
-- `/`, `/notes`, and `/notes/[slug]` are prerendered from Markdown notes and
-  typed data for upstream threads and professional highlights.
+- The homepage, writing index, static format/tag filters, and project pages
+  are prerendered from Markdown and typed data. The same validated post source
+  feeds The Stream, the writing pages, and `/feed.xml`.
+- The homepage and `/now` share one Markdown file; the printable `/cv` uses
+  shared career, project, and upstream data.
 - The site uses server components, plain links, and system fonts. The
   event-stream motifs are static HTML and CSS.
+- `next/og` prerenders the site and post share cards. Their bundled
+  [Fragment Mono](https://github.com/google/fonts/tree/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/fragmentmono)
+  asset and its license live in `src/assets`; image generation makes no font requests.
 - The website deploys as a conventional Next.js application without a database.
 - No analytics or tracking is enabled initially.
 

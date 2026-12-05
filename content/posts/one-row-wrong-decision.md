@@ -1,9 +1,13 @@
 ---
 title: "Can a 'no duplicates' check pass while the stored decision is wrong?"
 date: "2026-12-02"
-kind: finding
+format: finding
+tags: [kafka, distributed-systems, testing, databases, ai-systems, java]
+series: "Kafka under failure"
+project: streamjack
 summary: "Every tested case left one row, but only an epoch-checked write preserved the newer decision in both write orders."
 outcome: reproduced
+verdict: failure-found
 limits: "Tested: Kafka 4.2.1 · PostgreSQL 17 · plain Kafka client · scripted model · forced timing"
 featured: true
 failureLine: "One row. Wrong decision."

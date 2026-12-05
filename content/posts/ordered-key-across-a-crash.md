@@ -1,9 +1,13 @@
 ---
 title: "Does SmallRye's ordered-by-key processing survive a crash?"
 date: "2026-12-01"
-kind: finding
+format: finding
+tags: [kafka, distributed-systems, testing, java, quarkus]
+series: "Kafka under failure"
+project: streamjack
 summary: "The replacement received the unfinished record in every scheduled attempt, and the next record for the same key never started early."
 outcome: not-reproduced
+verdict: held
 limits: "Tested: Quarkus 4.0.0.CR1 · SmallRye 5.0.0-RC2 · one partition · one crash point"
 links:
   - { label: "Results", url: "https://github.com/mosTavassoli/streamjack/blob/main/docs/ordered-key-crash-results.md" }

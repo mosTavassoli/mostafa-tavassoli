@@ -1,9 +1,13 @@
 ---
 title: "What happens when a 40-second LLM call outlives Kafka's 30-second lock?"
 date: "2026-11-25"
-kind: finding
+format: finding
+tags: [kafka, distributed-systems, testing, ai-systems, java]
+series: "Kafka under failure"
+project: streamjack
 summary: "A blocked consumer thread let one record reach its five-delivery limit even though deduplication prevented repeated side effects."
 outcome: reproduced
+verdict: failure-found
 limits: "Tested: plain Kafka client and SmallRye share groups · slow scripted handler"
 featured: true
 links:

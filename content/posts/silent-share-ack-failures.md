@@ -1,9 +1,12 @@
 ---
 title: "Does your Kafka share consumer tell you when an acknowledgement fails?"
 date: "2026-12-01"
-kind: finding
+format: finding
+tags: [kafka, distributed-systems, testing, java, spring]
+series: "Kafka under failure"
 summary: "Spring Kafka's default synchronous share-container path logged nothing when a commit returned a per-partition failure."
 outcome: reproduced
+verdict: failure-found
 limits: "Tested: Spring Kafka 4.2.0 · Kafka 4.4.0 · one record · 3 s lock · 5 s listener"
 links:
   - { label: "Issue #5012", url: "https://github.com/spring-projects/spring-kafka/issues/5012" }
