@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { dayJob, experiences, profiles, siteName, siteUrl, skills } from "@/data/site";
+import { certifications, dayJob, education, experiences, profiles, siteName, siteUrl, skills, teaching } from "@/data/site";
 import { upstream } from "@/data/upstream";
 import { getProjects } from "@/lib/posts";
 
@@ -44,8 +44,25 @@ export default function CVPage() {
         </ul>
       </section>
       <section>
-        <h2>Skills</h2>
+        <h2>Education</h2>
+        <ul className="cv-roles">
+          {education.map(({ degree, school, year, detail }) => (
+            <li key={degree}>
+              <h3>{degree} · {school}</h3>
+              <p className="metadata">{year}</p>
+              {detail && <p>{detail}</p>}
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section>
+        <h2>Teaching and publications</h2>
+        <ul>{teaching.map((item) => <li key={item}>{item}</li>)}</ul>
+      </section>
+      <section>
+        <h2>Skills and certification</h2>
         <p>{skills.join(" · ")}</p>
+        <p>{certifications.map(({ name, year }) => `${name} (${year})`).join(" · ")}</p>
       </section>
     </article>
   );

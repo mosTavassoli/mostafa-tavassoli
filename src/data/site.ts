@@ -21,6 +21,20 @@ export const experiences = [
   { company: "illimity", role: "Frontend Developer", period: "2021 — 2022", summary: "Internal dashboards, Java backend contributions, MySQL changes, and Azure AD authentication." },
 ];
 
+export const education = [
+  { degree: "MSc in Computer Engineering", school: "Politecnico di Torino", year: "2023", detail: "Thesis: State-Aware Migration in Edge Mobile Applications (Kubernetes, cloud/edge computing, distributed systems)." },
+  { degree: "MSc in Mechatronics Engineering", school: "Azad University", year: "2012" },
+  { degree: "BSc in Computer Software", school: "Ghisoldin Jamshid Kashani Institute", year: "2008" },
+];
+
+export const certifications = [{ name: "AWS Certified Cloud Practitioner", year: "2024" }];
+
+export const teaching = [
+  "Lecturer in IT and web programming for BSc students, University of Applied Science and Technology (2012 — 2017).",
+  "Author of two books: Application of Information and Communication Technology (2015) and Blogging (2017).",
+  "Co-author of four peer-reviewed papers on RFID-based control systems and robotics (2011 — 2012).",
+];
+
 export const skills = ["Java", "Kotlin", ".NET", "Apache Kafka", "Kubernetes", "PostgreSQL", "REST APIs", "OAuth2", "Integration testing"];
 export const siteUrl = "https://mostafa-tavassoli.vercel.app";
 export const siteName = "Mostafa Tavassoli";
