@@ -1,3 +1,4 @@
+import { Icon } from "@/components/icons";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PostList, TagLinks } from "@/components/post-list";
@@ -26,7 +27,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         <p className="lede">{project.summary}</p>
         <div className="entry-meta entry-detail">
           <span className="badge kind">{project.status}</span>
-          <a href={project.repo}>Repository</a>
+          <a className="meta-link" href={project.repo}><Icon name="github" />GitHub</a>
         </div>
         <TagLinks tags={project.tags} />
       </header>

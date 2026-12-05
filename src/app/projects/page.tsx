@@ -1,3 +1,4 @@
+import { Icon } from "@/components/icons";
 import type { Metadata } from "next";
 import { TagLinks } from "@/components/post-list";
 import { getProjects } from "@/lib/posts";
@@ -15,7 +16,7 @@ export default function ProjectsPage() {
             <p>{summary}</p>
             <div className="entry-meta">
               <span className="badge kind">{status}</span>
-              <a href={repo}>Repository</a>
+              <a className="meta-link" href={repo}><Icon name="github" />GitHub</a>
             </div>
             <TagLinks tags={tags} />
           </li>

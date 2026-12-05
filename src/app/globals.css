@@ -168,3 +168,19 @@ tbody tr:last-child > th, tbody tr:last-child > td { border-bottom: 0; }
 .cv-oss p { margin: .1rem 0 0; }
 .cv-oss .metadata a { white-space: nowrap; }
 @media print { .cv-oss > li + li { margin-top: .3rem; } .cv-oss p { margin: 0; } }
+
+/* Less noise: underlines only for links inside running text. */
+h1 a, h2 a, h3 a, .post-title, .site-nav a, .brand, .meta-link, .tag-links a, .writing-filters .links a, .entry-meta a, .career-list a { text-decoration: none; }
+h1 a:hover, h2 a:hover, h3 a:hover, .post-title:hover, .site-nav a:hover, .meta-link:hover, .entry-meta a:hover { text-decoration: underline; }
+.meta-link { display: inline-flex; align-items: center; gap: .35rem; font-size: .88rem; color: var(--muted); }
+.meta-link .icon { width: 14px; height: 14px; }
+
+/* Tags and filters as quiet chips. */
+.tag-links, .writing-filters .links { gap: .35rem .4rem; }
+.tag-links a, .writing-filters .links a { display: inline-block; padding: .05rem .55rem; border: 1px solid var(--line); border-radius: 99px; font-size: .8rem; color: var(--muted); }
+.tag-links a:hover, .writing-filters .links a:hover { color: var(--text); border-color: var(--teal); }
+
+/* Lists: separate items with space, not lines. Lines are kept for major sections only. */
+.note-list, .note-list > li { border: 0; }
+.note-list { margin-top: .6rem; }
+.note-list > li { padding-block: .85rem; }
