@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import matter from "gray-matter";
+import { remark } from "remark";
 import { formats, tags, verdictLabels } from "../data/taxonomy.ts";
 
 /** @typedef {{label: string, url: string}} EvidenceLink */
@@ -90,6 +91,10 @@ export function readPostFile(file) {
     if (!["reproduced", "not-reproduced", "inconclusive"].includes(data.outcome)) fail("finding requires a valid outcome");
     if (!Object.hasOwn(verdictLabels, data.verdict)) fail("finding requires a valid verdict");
     if (!hasText(data.limits)) fail("limits are required for findings");
+    const hasActionHeading = remark().parse(content).children.some((node) =>
+      node.type === "heading" && node.depth === 2 && node.children.length === 1
+      && node.children[0].type === "text" && node.children[0].value === "What to do");
+    if (!hasActionHeading) fail('finding requires a "## What to do" heading');
     if ("failureLine" in data && (data.verdict !== "failure-found" || !hasText(data.failureLine))) {
       fail("failureLine must be nonempty and describe a failure-found verdict");
     }

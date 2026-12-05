@@ -13,17 +13,24 @@ links:
   - { label: "Results", url: "https://github.com/mosTavassoli/streamjack/blob/main/docs/ordered-key-crash-results.md" }
 ---
 
+Yes, in all 40 scheduled attempts: a replacement received the unfinished record, and a second record for the same key never started early.
+
 ## Question
 
 Can a later acknowledgement for another key move the committed offset past a record that was still in progress at the time of a crash?
 
+## What I did
+
+With experimental `ordered=key` processing, I forced a kill while one key's record was still in progress and a later record for another key had been acknowledged.
+
 ## What I saw
 
-With experimental `ordered=key` processing, one key's record was still in progress when a later record for another key was acknowledged. The committed offset stopped at the unfinished record. After a forced kill, the offset held and a replacement received that record. A second record for the same key never started early. I saw no problem in 40 of 40 scheduled attempts on Windows and Linux.
+The committed offset, the saved restart position, stopped at the unfinished record. After the kill, the offset held and a replacement received that record. A second record for the same key never started early. I saw no problem in 40 of 40 scheduled attempts on Windows and Linux.
 
-## What it means for your design
+## What to do
 
-A later acknowledgement for a different key did not skip unfinished work in this test. Check both recovery after a crash and whether same-key work starts early; a final count alone would not demonstrate either property.
+- Check that the replacement gets the unfinished record even after a later acknowledgement for a different key.
+- Check whether same-key work starts early; don't rely on a final count to check either property.
 
 ## Limits
 

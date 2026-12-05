@@ -27,7 +27,6 @@ links:
 - Findings also need `outcome` (`reproduced`, `not-reproduced`, or `inconclusive`),
   `verdict` (`failure-found`, `held`, or `inconclusive`), and `limits`. The
   verdict describes what the result means and sets the bar color in The Stream.
-  Use Question, What I saw, What it means for your design, Limits, and Evidence.
   Credit the fix author separately from the verifier.
 - Use optional `featured: true` to feature a post, `series` to name a series,
   and `project` to reference an existing project slug. `failureLine` is only
@@ -35,10 +34,32 @@ links:
 - Track upstream threads in `src/data/upstream.ts`; distinguish proposed,
   independently verified, merged, and released fixes.
 
-## Add a log
+## Writing rules
 
-Use the same post schema with `format: log`. A brief factual body and one
-sentence of summary are enough. Link the release, PR, or other primary source.
+1. One post, one point. State that point in a one-sentence summary.
+2. Answer the title's question in the first two lines of the body.
+3. Give every finding a `## What to do` section with two to four concrete,
+   imperative bullets that follow from evidence already in the post.
+4. State the limits of every finding. Mark opinions with `My view:`.
+5. Cut filler. Aim for 300–600 words for findings, with 600 as the ceiling;
+   don't pad a shorter finding. Keep notes at 900 words or fewer and logs at
+   100 or fewer.
+6. Use plain words. Explain jargon once, at first use.
+7. During an audit, preserve facts, numbers, versions, statuses, names, and
+   links. Don't add claims to fill out a format.
+
+## Shapes by format
+
+- **Finding:** Question → Answer → What I did → What I saw → What to do →
+  Limits → Evidence. The title can carry the question; lead the body with the answer.
+- **Decision:** Context → Options → What I chose and why → What it cost →
+  When I'd decide differently.
+- **Deep dive:** Question → Mechanism (one diagram) → The trap → How to check
+  your system.
+- **Note:** Answer → Explanation or example → Takeaway.
+- **Log:** Three to five factual sentences when there's that much to report.
+  Link the release, PR, or other primary source.
+
 
 ## Add a project
 

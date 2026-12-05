@@ -14,17 +14,24 @@ links:
   - { label: "Results", url: "https://github.com/mosTavassoli/streamjack/blob/main/docs/follow-up-crash-results.md" }
 ---
 
+Yes. Kafka redelivered the same record after the database committed, but a unique key prevented a second row.
+
 ## Question
 
 What happens if the database commits before the Kafka consumer gets a chance to acknowledge the record?
 
+## What I did
+
+I ran two real agent JVMs (Java virtual machines) and tested crashes inside the transaction and after the PostgreSQL row committed but before the consumer could acknowledge the record.
+
 ## What I saw
 
-I ran two real agent JVMs. The consumer was killed after the PostgreSQL row committed but before the acknowledgement. Kafka redelivered the same record to the replacement, which added no second row because of the unique key. A crash inside the transaction left no row; the replay then created one. The in-memory baseline repeated the side effect after restart.
+After the commit, Kafka redelivered the same record to the replacement, which added no second row because of the unique key. A crash inside the transaction left no row; the replay then created one. The in-memory baseline repeated the side effect after restart. Under these failures the database held one row per customer message, not exactly-once execution.
 
-## What it means for your design
+## What to do
 
-Distinguish between rerunning the handler and duplicating its durable result. Under these failures the database held one row per customer message, not exactly-once execution. Test both sides of the database commit, since a crash before it and one after it leave different work for the replacement.
+- Check separately whether the handler ran again and whether it added a second row.
+- Test a crash inside the transaction and one after commit but before acknowledgement; they leave different work for the replacement.
 
 ## Limits
 

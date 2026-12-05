@@ -16,17 +16,25 @@ links:
   - { label: "Results", url: "https://github.com/mosTavassoli/streamjack/blob/main/docs/stale-decision.md" }
 ---
 
+Yes. The stale decision could survive even though every tested case left exactly one row.
+
 ## Question
 
 If two deliveries produce different decisions, does storing exactly one row tell you which decision survived?
 
+## What I did
+
+I forced the timing so that a slow worker lost its share-group lock and finished after the record went to a second worker, which decided differently. I compared the stored decision in both write orders.
+
 ## What I saw
 
-A slow worker lost its share-group lock. The record went to a second worker, which decided differently. The first worker finished anyway. Every tested case ended with one row. A last-write-wins upsert kept the stale decision when the stale worker wrote last. Insert-if-absent kept the stale decision when that worker wrote first. Only the epoch-checked write preserved the second delivery's decision in both write orders; that delivery held the newer database claim.
+Every tested case ended with one row. A write that inserts or overwrites the row (a last-write-wins upsert) kept the stale decision when the stale worker wrote last. Insert-if-absent kept the stale decision when that worker wrote first. Only the epoch-checked write, which checks that the worker still holds the latest database claim, preserved the second delivery's decision in both orders. The stale worker's acknowledgement, sent after the other worker's, returned no error.
 
-## What it means for your design
+## What to do
 
-Check the decision stored in the row, not just the row count. The stale worker's acknowledgement, sent after the other worker's, returned no error. In these tests the database claim provided the fence, not the acknowledgement.
+- Check the decision stored in the row, not just the row count.
+- Test both write orders.
+- Use the database claim to block stale writes; don't rely on the acknowledgement to do it.
 
 ## Limits
 

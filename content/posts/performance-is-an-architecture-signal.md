@@ -7,9 +7,11 @@ tags: [architecture, databases]
 links: []
 ---
 
-When a backend operation is unexpectedly slow, the first temptation is often to optimize the loop: reduce allocations, parallelize work, or add caching. Sometimes the more important question is whether the loop belongs in the application at all.
+A performance problem is an architecture signal when the database can handle a batch the application is processing one row at a time.
 
 Relational databases are designed to operate on sets. Moving data across the application boundary one row at a time can add repeated network calls, transaction overhead, and unnecessary coordination.
+
+My view: check where the loop belongs before trying to reduce allocations, parallelize it, or add caching.
 
 ## Measure the shape of the work
 
@@ -23,6 +25,6 @@ Before changing code, identify:
 
 ## Set-based does not mean careless
 
-A set-based query can be dramatically faster, but it still needs clear semantics, appropriate indexes, predictable locking, and tests against realistic data. The objective is not merely to make a benchmark green. It is to make production behavior easier to reason about.
+A set-based query, which works on rows together, can be much faster, but it still needs clear behavior, appropriate indexes, predictable locking, and tests against realistic data.
 
-Performance work is valuable when it improves both speed and architecture. A large reduction in runtime is useful; discovering a better ownership boundary for the operation is useful for every future change.
+My view: aim for faster code and a clear place for the work to happen, not just a passing benchmark.

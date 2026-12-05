@@ -19,17 +19,25 @@ links:
   - { label: "Reproducer", url: "https://github.com/mosTavassoli/smallrye-delayed-retry-commit-repro" }
 ---
 
+One unfinished record, `fail-slow`, never came back after the concurrent consumer restarted.
+
 ## Question
 
 Does a delayed retry survive a forced restart if a later record finishes first?
 
+## What I did
+
+With SmallRye Reactive Messaging and `failure-strategy=delayed-retry-topic`, I sent four records, forcibly killed the consumer about four seconds later, and restarted it in the same groups.
+
 ## What I saw
 
-With SmallRye Reactive Messaging and `failure-strategy=delayed-retry-topic`, I sent four records, forcibly killed the consumer about four seconds later, and restarted it in the same groups. The sequential control processed all four. With `@Blocking(ordered=false)`, only three completed. `fail-slow` had no completion, no redelivery after restart, and no record on the dead-letter topic. The retry group had committed offset 2 while the retry at offset 0 was unfinished.
+The sequential control processed all four. With `@Blocking(ordered=false)`, only three completed. `fail-slow` had no completion, no redelivery after restart, and no record on the dead-letter topic, where failed records are sent. The retry group had saved offset 2 as its restart position while the retry at offset 0 was unfinished.
 
-## What it means for your design
+## What to do
 
-Check that the committed retry offset does not advance past unfinished work. Also test duplicate processing: trading a loss for a duplicate is consistent with at-least-once delivery, but side effects still need to tolerate replay.
+- Check that the saved retry offset does not advance past unfinished work.
+- Test duplicate processing: at-least-once delivery allows a record to run again rather than be lost.
+- Make sure side effects tolerate replay.
 
 ## Limits
 

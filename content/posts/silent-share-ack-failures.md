@@ -14,17 +14,24 @@ links:
   - { label: "Reproducer", url: "https://github.com/mosTavassoli/spring-kafka-share-silent-ack-repro" }
 ---
 
+Not on Spring Kafka's default synchronous path: the commit returned a failure for the partition, but the container logged nothing.
+
 ## Question
 
 Can the default synchronous commit path miss a failed share-consumer acknowledgement even when Kafka reports it?
 
+## What I did
+
+I compared default synchronous commits, asynchronous commits, and a configured callback (code that receives the result) in the Spring for Apache Kafka 4.2.0 share container.
+
 ## What I saw
 
-In the Spring for Apache Kafka 4.2.0 share container, `commitSync` returned failures by partition instead of throwing an exception. With the default synchronous commit behavior, nothing was logged. Asynchronous commits did log those failures, and a configured callback received them.
+`commitSync` returned failures by partition instead of throwing an exception. With the default synchronous commit behavior, nothing was logged. Asynchronous commits did log those failures, and a configured callback received them.
 
-## What it means for your design
+## What to do
 
-An exception isn't the only way a commit can report failure. Test whether the commit path you actually use surfaces a per-partition failure, and make sure you're looking at the logs or callback that receives it.
+- Test whether the commit path you use reports a per-partition failure even when no exception is thrown.
+- Check the logs or the callback that receives the result.
 
 ## Limits
 
