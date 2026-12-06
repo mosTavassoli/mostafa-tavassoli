@@ -302,3 +302,12 @@ h1 a:hover, h2 a:hover, h3 a:hover, .post-title:hover, .site-nav a:hover, .meta-
 .lab-glance-row .finding-outcome-dot { transition: transform .15s ease; }
 .lab-glance-row:hover .finding-outcome-dot, .lab-glance-row:focus-visible .finding-outcome-dot { transform: scale(1.5); }
 @media (prefers-reduced-motion: reduce) { .lab-glance-row, .lab-glance-row .finding-outcome-dot { transition: none; } }
+
+/* Laptop and desktop: a slim sticky header keeps navigation one click away on long pages.
+   Phones keep it in the flow so the reading area stays as large as possible. */
+@media (min-width: 48rem) {
+  .site-header { position: sticky; top: 0; z-index: 50; background: rgba(22, 24, 29, .86); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .site-header .header-row { padding-block: .65rem; }
+  html { scroll-padding-top: 4rem; }
+}
+@media print { .site-header { position: static; } }
