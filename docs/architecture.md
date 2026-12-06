@@ -12,6 +12,8 @@ The website is a content-first Next.js application.
   shared career, project, and upstream data.
 - The site uses server components, plain links, and system fonts. The
   event-stream motifs are static HTML and CSS.
+- The header, main, and footer share one outer width. Reading pages cap their
+  content at 68ch on the shared left edge; the home dashboard uses the full width.
 - `next/og` prerenders the site and post share cards. Their bundled
   [Fragment Mono](https://github.com/google/fonts/tree/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/fragmentmono)
   asset and its license live in `src/assets`; image generation makes no font requests.

@@ -21,7 +21,8 @@ h1, h2, h3 { font-weight: 650; line-height: 1.17; }
 h1 { font-size: clamp(2.15rem, 6vw, 3.65rem); letter-spacing: -.045em; overflow-wrap: anywhere; }
 h2 { font-size: clamp(1.45rem, 4vw, 1.85rem); letter-spacing: -.025em; }
 h3 { font-size: 1.22rem; }
-.column { width: min(68ch, 100% - 2.5rem); margin-inline: auto; }
+.column { width: min(74rem, 100% - 2.5rem); margin-inline: auto; }
+@media screen { html { scrollbar-gutter: stable; } }
 .muted, .lede, .metadata, .limits { color: var(--muted); }
 .metadata, .limits { font: .82rem/1.6 var(--mono); }
 .links { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1rem; }
@@ -66,7 +67,7 @@ thead th:first-child { width: 39%; }
 .career-list .metadata { margin-inline-start: .35rem; }
 .career-list li + li { margin-top: .3rem; }
 
-.notes-index, .entry { padding-block: clamp(2rem, 6vw, 3.5rem) 3.5rem; }
+.notes-index, .entry { max-inline-size: 68ch; padding-block: clamp(2rem, 6vw, 3.5rem) 3.5rem; }
 .note-list { margin-top: 1.3rem; border-top: 1px solid var(--line); }
 .note-list > li { padding-block: 1.1rem; border-bottom: 1px solid var(--line); }
 .note-list h2 { font-size: 1.22rem; }
@@ -120,7 +121,7 @@ thead th:first-child { width: 39%; }
   html:has(.cv), body:has(.cv) { background: white !important; }
   body:has(.cv) .site-header, body:has(.cv) footer:not(.cv footer) { display: none; }
   body:has(.cv) .column { width: auto; }
-  .cv { padding: 0; }
+  .cv { max-inline-size: none; padding: 0; }
   .cv h1 { font-size: 20pt; margin: 0; }
   .cv .lede { margin-top: .15rem; }
   .cv h2 { font-size: 11.5pt; margin-bottom: .15rem; }

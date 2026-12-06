@@ -1,9 +1,3 @@
-main.column:has(> .lab-dashboard),
-body:has(.lab-dashboard) .header-row,
-body:has(.lab-dashboard) .footer-row {
-  width: min(74rem, 100% - 2.5rem);
-}
-
 .lab-dashboard [data-verdict="failure-found"] { --verdict-ink: #f06b63; }
 .lab-dashboard .verdict { color: var(--verdict-ink, var(--verdict-color)); }
 .lab-label { color: var(--muted); font: 600 .82rem/1.5 var(--mono); letter-spacing: .09em; text-transform: uppercase; }
