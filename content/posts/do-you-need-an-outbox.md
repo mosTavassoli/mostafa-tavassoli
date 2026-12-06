@@ -25,7 +25,7 @@ A naive dual write commits to the database and sends to Kafka separately. A poll
 | Naive dual write, with or without retries | A direct path with no relay; retries can recover some send failures | Without durable intent, in-process retries can't recover a send that was never attempted before a crash |
 | Transactional outbox with polling | A durable record of what still needs publishing | An outbox table, a relay to operate, cleanup, and possible duplicates |
 | Outbox read by change data capture (CDC), such as Debezium — untested here | The same intent recorded at commit, read from database changes rather than by polling | A CDC pipeline to operate and monitor, with recovery and delivery behavior to verify |
-| One authoritative store — untested here | One write in the request path; for example, Kafka holds the event and a consumer derives the database state | The derived view can lag; consumers need a way to catch up or rebuild it |
+| Kafka is authoritative; the database is a projection — untested here | One write in the request path: Kafka holds the event and a consumer derives the database state | The derived view can lag; consumers need a way to catch up or rebuild it |
 | Accept loss and reconcile periodically — untested here | A way to repair detectable gaps without forwarding every event reliably | Gaps can persist until the next check; repair needs an owner and a source to compare against |
 
 ## What I chose and why
@@ -36,11 +36,13 @@ That result is why I'd pay for durable intent, not why I'd claim exactly-once de
 
 ## What it cost
 
-Someone has to own the table and decide when sent rows can be removed. Someone has to monitor the relay, including how many rows are pending and how long the oldest one has waited. A quiet Kafka topic does not tell you whether there was nothing to send or the relay fell behind. Downstream, use a stable event ID so a second copy does not repeat the effect. If a consumer cannot tolerate duplicates, the outbox alone is not enough.
+Someone has to own the table and decide when sent rows can be removed. Someone has to monitor the relay, including how many rows are pending and how long the oldest one has waited. A quiet Kafka topic does not tell you whether there was nothing to send or the relay fell behind. Downstream, use a stable event ID and record it in the same transaction as the consumer's update, or pass it as an idempotency key to a destination that enforces it. The outbox alone does not prevent duplicate effects.
+
+If consumers depend on per-entity order, concurrent relays can publish an entity's later change first. With key-based partitioning, a shared Kafka key routes the changes to the same partition, which preserves append order but cannot repair a reversal that happened before publication. The single-relay experiment did not test this.
 
 ## When I'd decide differently
 
-If Kafka already owns the change and a database view can catch up later, I'd write the event once and derive the view rather than add an outbox to that database. If the database owns the change and the team already runs CDC, I'd consider using it to read the outbox rather than operate a second relay, but I'd test its restart and replay behavior before relying on it.
+If Kafka is authoritative and the database is a projection that can catch up later, I'd write the event once and derive the database state rather than add an outbox to that database. If the database owns the change and the team already runs CDC, I'd consider using it to read the outbox rather than operate a second relay, but I'd test its restart and replay behavior before relying on it.
 
 For a best-effort refresh hint, I'd accept a missed event if the view can be rebuilt, someone owns reconciliation, and the business accepts stale data until the job runs. If there is no way to detect or repair the gap and it can affect correctness, I would not choose a naive dual write just because the code is shorter.
 
