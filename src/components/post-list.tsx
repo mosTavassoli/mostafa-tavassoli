@@ -1,5 +1,5 @@
 import { formatLabels, tagLabels } from "@/data/taxonomy";
-import type { PostSummary } from "@/lib/posts";
+import { getPost, type PostSummary } from "@/lib/posts";
 import { FindingOutcome } from "./finding-card";
 
 export function TagLinks({ tags }: { tags: PostSummary["tags"] }) {
@@ -10,6 +10,12 @@ export function TagLinks({ tags }: { tags: PostSummary["tags"] }) {
   );
 }
 
+// About 220 words per minute, rounded up, from the post body.
+function readingMinutes(slug: string) {
+  const body = getPost(slug)?.content ?? "";
+  return Math.max(1, Math.ceil(body.split(/\s+/).filter(Boolean).length / 220));
+}
+
 export function PostList({ posts, compact = false }: { posts: PostSummary[], compact?: boolean }) {
   if (!posts.length) return <p className="muted">No posts yet.</p>;
   return (
@@ -17,10 +23,11 @@ export function PostList({ posts, compact = false }: { posts: PostSummary[], com
       {posts.map((post) => (
         <li key={post.slug}>
           <a className="post-title" href={`/writing/${post.slug}`}>{post.title}</a>
-          {!compact && <p>{post.summary}</p>}
+          <p className={compact ? "post-hook" : undefined}>{post.summary}</p>
           <div className="entry-meta">
+            <a className="format-chip" data-format={post.format} href={`/writing/format/${post.format}`}>{formatLabels[post.format]}</a>
             <time className="metadata" dateTime={post.date}>{post.date}</time>
-            <a className="metadata" href={`/writing/format/${post.format}`}>{formatLabels[post.format]}</a>
+            <span className="metadata">{readingMinutes(post.slug)} min read</span>
             {!compact && post.format === "finding" && <FindingOutcome finding={post} />}
           </div>
         </li>

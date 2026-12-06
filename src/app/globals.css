@@ -330,3 +330,20 @@ h1 a:hover, h2 a:hover, h3 a:hover, .post-title:hover, .site-nav a:hover, .meta-
 .note-list, .note-list > li { border: 0; }
 .note-list { margin-top: .6rem; }
 .note-list > li { padding-block: .85rem; }
+
+/* Latest posts: a hook line and a format chip make each item worth clicking. */
+.post-hook { margin: .2rem 0 .35rem; color: var(--muted); font-size: .93rem; line-height: 1.45; }
+.format-chip { display: inline-block; padding: .02rem .5rem; border: 1px solid var(--line); border-radius: 99px; font-size: .74rem; font-weight: 600; color: var(--muted); text-decoration: none; }
+.format-chip[data-format="finding"] { color: var(--red); border-color: rgba(229, 83, 75, .45); }
+.format-chip[data-format="decision"] { color: var(--teal); border-color: rgba(79, 179, 169, .45); }
+.format-chip[data-format="deep-dive"] { color: #c9a227; border-color: rgba(201, 162, 39, .45); }
+.format-chip:hover { color: var(--text); }
+.entry-meta { align-items: center; }
+.finding-outcomes { display: inline-flex; flex-wrap: wrap; gap: .1rem .7rem; }
+
+/* Findings rows: calm by default; on hover the row lifts and its dot grows. No blinking. */
+.lab-glance-row { border-radius: .35rem; transition: background-color .15s ease; }
+.lab-glance-row:hover, .lab-glance-row:focus-visible { background: rgba(255, 255, 255, .035); }
+.lab-glance-row .finding-outcome-dot { transition: transform .15s ease; }
+.lab-glance-row:hover .finding-outcome-dot, .lab-glance-row:focus-visible .finding-outcome-dot { transform: scale(1.5); }
+@media (prefers-reduced-motion: reduce) { .lab-glance-row, .lab-glance-row .finding-outcome-dot { transition: none; } }

@@ -10,10 +10,16 @@ export function OutcomeBadge({ outcome }: { outcome: Finding["outcome"] }) {
   return <span className="badge" data-outcome={outcome}>{outcomeLabels[outcome]}</span>;
 }
 
-export function FindingOutcome({ finding }: { finding: Pick<Finding, "outcomeText" | "verdict"> }) {
-  return <span className="finding-outcome" data-verdict={finding.verdict}>
-    <span className="finding-outcome-dot" aria-hidden="true" />
-    <span>{finding.outcomeText}</span>
+export function FindingOutcome({ finding }: { finding: Pick<Finding, "outcomeText" | "verdict"> & { outcomeHeld?: string } }) {
+  return <span className="finding-outcomes">
+    <span className="finding-outcome" data-verdict={finding.verdict}>
+      <span className="finding-outcome-dot" aria-hidden="true" />
+      <span>{finding.outcomeText}</span>
+    </span>
+    {finding.outcomeHeld && <span className="finding-outcome" data-verdict="held">
+      <span className="finding-outcome-dot" aria-hidden="true" />
+      <span>{finding.outcomeHeld}</span>
+    </span>}
   </span>;
 }
 
