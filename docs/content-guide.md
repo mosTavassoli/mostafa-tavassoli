@@ -57,8 +57,9 @@ links:
 
 Findings and deep dives can include optional `replay` front matter. The player
 appears after the header and waits for the reader to press Play or Step, or
-choose a step in the failure trace. Keep the evidence and conclusions in the
-article as well.
+choose a step in the failure trace. The trace starts open on wider screens and
+collapsed on smaller screens. Keep the evidence and conclusions in the article
+as well.
 
 ```yaml
 replay:
