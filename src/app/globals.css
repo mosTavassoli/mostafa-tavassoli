@@ -124,7 +124,8 @@ thead th:first-child { width: 39%; }
 }
 .replay-diagram { display: block; width: 100%; height: auto; margin-inline: auto; }
 .replay-diagram-frame[data-layout="horizontal"] { display: none; }
-.replay-diagram-frame[data-layout="vertical"] .replay-diagram { max-width: 24rem; }
+.replay-diagram-frame[data-layout="horizontal"] :is(.replay-diagram, .replay-node-labels) { max-width: 50rem; }
+.replay-diagram-frame[data-layout="vertical"] .replay-diagram { max-width: 18rem; }
 @media (min-width: 48rem) {
   .replay-diagram-frame[data-layout="vertical"] { display: none; }
   .replay-diagram-frame[data-layout="horizontal"] { display: block; }
@@ -143,16 +144,17 @@ thead th:first-child { width: 39%; }
 .replay-node-badge[data-crash="true"] { color: var(--red); }
 .replay-icon { color: var(--text); }
 .replay-node[data-crashed="true"] .replay-icon { color: var(--red); }
+.replay-node-labels { display: grid; margin-inline: auto; padding-block-end: .7rem; }
 .replay-node-copy { text-align: center; overflow-wrap: anywhere; }
-.replay-node-label { color: var(--text); font: 700 22px/1.12 var(--sans); }
-.replay-node-status { margin-top: 5px; color: var(--muted); font: 16px/1.18 var(--sans); }
-.replay-diagram-frame[data-layout="horizontal"] .replay-node-status { font-size: 18px; }
-.replay-node[data-tone="ok"] .replay-node-status { color: var(--teal); }
-.replay-node[data-tone="fail"] .replay-node-status { color: var(--red); }
+.replay-node-label { color: var(--text); font: 700 19px/1.15 var(--sans); }
+.replay-node-status { margin-top: 3px; color: var(--muted); font: 14.5px/1.2 var(--sans); }
+.replay-diagram-frame[data-layout="vertical"] .replay-node-status { font-size: 16px; }
+.replay-node-copy[data-tone="ok"] .replay-node-status { color: var(--teal); }
+.replay-node-copy[data-tone="fail"] .replay-node-status { color: var(--red); }
 .replay-diagram-frame[data-layout="vertical"] .replay-node-copy { text-align: start; }
 .replay-crash circle { fill: var(--red); stroke: var(--bg); stroke-width: 2; }
 .replay-crash path { fill: var(--bg); }
-.replay-message-slots { display: flex; justify-content: center; gap: 5px; margin-top: 7px; }
+.replay-message-slots { display: flex; justify-content: center; gap: 5px; margin-top: 5px; }
 .replay-message-slots span { width: 17px; height: 6px; border: 1px solid var(--muted); border-radius: 2px; }
 .replay-message-slots [data-filled="true"] { border-color: var(--teal); background: var(--teal); }
 .replay-diagram-frame[data-layout="vertical"] .replay-message-slots { justify-content: flex-start; }

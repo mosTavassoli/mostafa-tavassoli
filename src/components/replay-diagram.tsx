@@ -2,13 +2,14 @@
 
 import { useEffect, useRef } from "react";
 import { DiagramIcon } from "@/components/icons";
-import type { ReplayComponent, ReplayStep } from "@/lib/content-source.mjs";
+import type { ReplayComponent, ReplayStep, ReplayTone } from "@/lib/content-source.mjs";
 import type { getReplayStatuses } from "@/lib/replay-status";
 
 type Edge = { from: number; to: number; number?: number };
 type Route = { d: string; badgeX: number; badgeY: number };
 const desktopX = (i: number) => 80 + i * 160;
-const mobileY = (i: number) => 62 + i * 118;
+const desktopY = 70;
+const mobileY = (i: number) => 57 + i * 104;
 const mobileX = 56;
 const moveMs = 760;
 
@@ -17,8 +18,8 @@ function horizontalRoute(from: number, to: number): Route {
   const end = desktopX(to);
   const badgeX = (start + end) / 2;
   return to === from + 1
-    ? { d: `M${start + 44} 85 H${end - 44}`, badgeX, badgeY: 85 }
-    : { d: `M${start} 42 C${start} 9 ${end} 9 ${end} 42`, badgeX, badgeY: 17 };
+    ? { d: `M${start + 41} ${desktopY} H${end - 41}`, badgeX, badgeY: desktopY }
+    : { d: `M${start} 31 C${start} 7 ${end} 7 ${end} 31`, badgeX, badgeY: 13 };
 }
 
 function verticalRoute(from: number, to: number): Route {
@@ -72,6 +73,18 @@ function EventToken({ path }: { path: string }) {
   </>;
 }
 
+function NodeCopy({ label, status, tone, messages }: { label: string; status?: string; tone?: ReplayTone; messages?: number }) {
+  return (
+    <div className="replay-node-copy" data-tone={tone}>
+      <div className="replay-node-label">{label}</div>
+      {status && <div className="replay-node-status">{status}</div>}
+      {messages !== undefined && <div className="replay-message-slots" aria-hidden="true">
+        {[0, 1].map((slot) => <span key={slot} data-filled={messages > slot} />)}
+      </div>}
+    </div>
+  );
+}
+
 export function ReplayDiagram({ components, steps, position, id, statuses, animate }: {
   components: ReplayComponent[];
   steps: ReplayStep[];
@@ -105,10 +118,12 @@ export function ReplayDiagram({ components, steps, position, id, statuses, anima
     }
   }
 
-  const description = components.map((node) => {
+  const nodes = components.map((node) => {
     const status = statuses.get(node.id);
-    return status ? `${node.label}: ${status.text}` : node.label;
-  }).join("; ");
+    const tone = status?.tone === "ok" && status.updatedAt !== position ? "neutral" : status?.tone;
+    return { ...node, status, tone, messages: node.topics ? messageCounts.get(node.id) ?? 0 : undefined };
+  });
+  const description = nodes.map(({ label, status }) => status ? `${label}: ${status.text}` : label).join("; ");
 
   return (["horizontal", "vertical"] as const).map((layout) => {
     const vertical = layout === "vertical";
@@ -116,8 +131,8 @@ export function ReplayDiagram({ components, steps, position, id, statuses, anima
     const route = vertical ? verticalRoute : horizontalRoute;
     const activeRoute = source !== undefined && target !== undefined ? route(source, target) : undefined;
     const width = vertical ? 280 : desktopX(components.length - 1) + 80;
-    const height = vertical ? mobileY(components.length - 1) + 60 : 232;
-    const iconSize = vertical ? 58 : 78;
+    const height = vertical ? mobileY(components.length - 1) + 50 : 108;
+    const iconSize = vertical ? 56 : 72;
 
     return (
       <div key={layout} className="replay-diagram-frame" data-layout={layout}>
@@ -144,15 +159,13 @@ export function ReplayDiagram({ components, steps, position, id, statuses, anima
               </g>
             );
           })}
-          {components.map((node, i) => {
-            const status = statuses.get(node.id);
-            const tone = status?.tone === "ok" && status.updatedAt !== position ? "neutral" : status?.tone;
+          {nodes.map(({ id, icon, label, status, tone, messages }, i) => {
             const x = vertical ? mobileX : desktopX(i);
-            const y = vertical ? mobileY(i) : 85;
+            const y = vertical ? mobileY(i) : desktopY;
             return (
-              <g key={node.id} className="replay-node" data-tone={tone} data-crashed={Boolean(status?.crashed)}
+              <g key={id} className="replay-node" data-crashed={Boolean(status?.crashed)}
                 transform={`translate(${x} ${y})`}>
-                <DiagramIcon name={node.icon} size={iconSize} x={-iconSize / 2} y={-iconSize / 2} />
+                <DiagramIcon name={icon} size={iconSize} x={-iconSize / 2} y={-iconSize / 2} />
                 {i === target && !activeRoute && <g className="replay-node-badge" data-crash={step.kind === "crash"}
                   transform={`translate(${-iconSize * .55} ${-iconSize * .36})`} aria-hidden="true">
                   <circle r="12" /><text textAnchor="middle" y="5">{position + 1}</text>
@@ -161,20 +174,19 @@ export function ReplayDiagram({ components, steps, position, id, statuses, anima
                   <circle r={vertical ? 11 : 14} />
                   <path d="M2-8-5 1h5l-2 7 7-10H0z" />
                 </g>}
-                <foreignObject x={vertical ? 43 : -77} y={vertical ? -28 : 51} width={vertical ? 176 : 154} height={86}>
-                  <div className="replay-node-copy">
-                    <div className="replay-node-label">{node.label}</div>
-                    {status && <div className="replay-node-status">{status.text}</div>}
-                    {node.topics && <div className="replay-message-slots" aria-hidden="true">
-                      {[0, 1].map((slot) => <span key={slot} data-filled={(messageCounts.get(node.id) ?? 0) > slot} />)}
-                    </div>}
-                  </div>
-                </foreignObject>
+                {vertical && <foreignObject x={43} y={-26} width={176} height={76}>
+                  <NodeCopy label={label} status={status?.text} tone={tone} messages={messages} />
+                </foreignObject>}
               </g>
             );
           })}
           {animate && activeRoute && <EventToken key={position} path={activeRoute.d} />}
         </svg>
+        {!vertical && <div className="replay-node-labels" aria-hidden="true"
+          style={{ gridTemplateColumns: `repeat(${nodes.length}, minmax(0, 1fr))` }}>
+          {nodes.map(({ id, label, status, tone, messages }) =>
+            <NodeCopy key={id} label={label} status={status?.text} tone={tone} messages={messages} />)}
+        </div>}
       </div>
     );
   });

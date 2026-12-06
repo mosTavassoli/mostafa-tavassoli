@@ -56,7 +56,7 @@ replay:
             - { component: postgres, table: "outbox", add: row }
           status:
             service: { text: "request handled", tone: ok }
-            postgres: { text: "orders 1 · outbox pending", tone: ok }
+            postgres: { text: "1 row · outbox pending", tone: ok }
             kafka: "0 messages"
             consumer: "waiting to check"
         - to: service
@@ -67,7 +67,7 @@ replay:
           to: relay
           kind: move
           caption: "The relay starts and picks up the pending outbox entry."
-          status: { relay: { text: "picked up pending entry", tone: ok } }
+          status: { relay: { text: "picked up entry", tone: ok } }
         - from: relay
           to: kafka
           kind: move
@@ -93,7 +93,7 @@ replay:
             - { component: kafka, topic: "orders", add: event }
           status:
             service: "request handled"
-            postgres: "orders 1 · outbox pending"
+            postgres: "1 row · outbox pending"
             relay: { text: "sent to Kafka", tone: ok }
             kafka: { text: "1 message", tone: ok }
             consumer: "waiting to check"
@@ -101,7 +101,7 @@ replay:
           to: relay
           kind: move
           caption: "Kafka acknowledges the relay’s send."
-          status: { kafka: { text: "1 message · acknowledged", tone: ok } }
+          status: { kafka: { text: "1 message · acked", tone: ok } }
         - to: relay
           kind: crash
           caption: "The relay is killed after Kafka acknowledges the send but before it marks the outbox entry sent."
