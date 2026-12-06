@@ -59,8 +59,6 @@ table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 
 th, td { padding: .6rem .5rem .6rem 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
 th { font-weight: 600; }
 thead th:first-child { width: 39%; }
-.impact { list-style: disc; padding-left: 1.3rem; margin-bottom: .65rem; }
-.impact li + li { margin-top: .45rem; }
 .career-list .metadata { margin-inline-start: .35rem; }
 .career-list li + li { margin-top: .3rem; }
 
@@ -245,42 +243,7 @@ thead th:first-child { width: 39%; }
 .article-table-scroll { max-inline-size: 100%; margin-block: .75em; overflow-x: auto; }
 @media (max-width: 35rem) { .article-table-scroll table { min-inline-size: 29rem; } }
 .related-posts { padding-top: 1.2rem; }
-.cv section { margin-top: 1.25rem; }
-.cv h2 { margin-bottom: .55rem; }
-.cv h3 { font-size: 1.04rem; }
-.cv-roles > li + li { margin-top: .65rem; }
-.cv .impact { margin-block: .3rem; }
-
 @page { margin: 13mm 15mm; }
-@media print {
-  body:has(.cv) {
-    --bg: white;
-    --text: #111;
-    --muted: #333;
-    --line: #bbb;
-    color-scheme: light;
-    font-size: 9pt;
-    line-height: 1.22;
-  }
-  @page { margin: 11mm 13mm; }
-  html:has(.cv), body:has(.cv) { background: white !important; }
-  body:has(.cv) .site-header, body:has(.cv) footer:not(.cv footer) { display: none; }
-  body:has(.cv) .column { width: auto; }
-  .cv { max-inline-size: none; padding: 0; }
-  .cv h1 { font-size: 20pt; margin: 0; }
-  .cv .lede { margin-top: .15rem; }
-  .cv h2 { font-size: 11.5pt; margin-bottom: .15rem; }
-  .cv h3 { font-size: 9.5pt; display: inline; }
-  .cv-roles .metadata { display: inline; margin-left: .5em; }
-  .cv-roles p { margin: .05rem 0 0; }
-  .cv .metadata, .cv .evidence-links { font-size: 8pt; }
-  .cv .entry-header { padding-bottom: .3rem; }
-  .cv section { margin-top: .45rem; }
-  .cv ul { margin-block: .1rem; }
-  .cv li { margin-block: 0; }
-  .cv-roles > li { break-inside: avoid; }
-  .cv-roles > li + li { margin-top: .2rem; }
-}
 
 /* Profile links with icons (footer on every page). */
 .icon { flex: none; }
@@ -306,14 +269,6 @@ tbody tr:last-child > th, tbody tr:last-child > td { border-bottom: 0; }
 /* Career: role and company on the left, years aligned in a column on the right. */
 .career-list > li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
 .career-list > li > .metadata { flex: none; text-align: right; }
-.nowrap { white-space: nowrap; }
-
-/* CV open source: name first, status in grey, short links last. */
-.cv-oss { list-style: none; padding: 0; }
-.cv-oss > li + li { margin-top: .75rem; }
-.cv-oss p { margin: .1rem 0 0; }
-.cv-oss .metadata a { white-space: nowrap; }
-@media print { .cv-oss > li + li { margin-top: .3rem; } .cv-oss p { margin: 0; } }
 
 /* Less noise: underlines only for links inside running text. */
 h1 a, h2 a, h3 a, .post-title, .site-nav a, .brand, .meta-link, .tag-links a, .writing-filters .links a, .entry-meta a, .career-list a { text-decoration: none; }

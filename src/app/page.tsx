@@ -2,7 +2,6 @@ import { FindingsGlance } from "@/components/findings-glance";
 import { CaseFile, LabGrid } from "@/components/lab-dashboard";
 import { PostList } from "@/components/post-list";
 import { experiences, siteDescription, siteName, siteTitle } from "@/data/site";
-import { upstream } from "@/data/upstream";
 import { readNow } from "@/lib/content-source.mjs";
 import { HIGHLIGHT_MAX_AGE_DAYS, isFresh, NOW_MAX_AGE_DAYS } from "@/lib/freshness.mjs";
 import { getAllPosts, getProjects, type Finding } from "@/lib/posts";
@@ -66,23 +65,6 @@ export default function Home() {
             </li>
           ))}
         </ul>
-      </section>
-
-      <section className="home-section">
-        <h2 id="upstream">Upstream ledger</h2>
-        <table aria-labelledby="upstream">
-          <thead><tr><th scope="col">Project / thread</th><th scope="col">Problem / status</th></tr></thead>
-          <tbody>
-            {upstream.map(({ project, issue, url, problem, status, fixUrl, fixLabel }) => (
-              <tr key={url}>
-                <th scope="row">{project}<br /><a className="metadata" href={url}>{issue}</a></th>
-                <td>{problem}<br /><span className="muted">{status}</span>
-                  {fixUrl && <span className="muted"> · <a className="nowrap" href={fixUrl}>{fixLabel ?? "Proposed fix"}</a></span>}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
       </section>
 
       <section className="home-section">

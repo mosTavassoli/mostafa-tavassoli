@@ -1,0 +1,5 @@
+.report-row + .report-row { margin-block-start: .45em; }
+.report-status, .report-links { color: var(--muted); }
+.report-links { font-size: .9em; white-space: nowrap; }
+.report-links a { text-decoration: none; }
+.report-links a:is(:hover, :focus-visible) { text-decoration: underline; }

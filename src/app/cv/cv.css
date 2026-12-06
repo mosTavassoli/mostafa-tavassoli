@@ -1,0 +1,80 @@
+.cv {
+  max-inline-size: 70rem;
+  padding-block: clamp(2rem, 6vw, 3.75rem) 2rem;
+  font: .9375rem/1.5 var(--sans);
+}
+.cv-header {
+  padding-block-end: 1.15rem;
+  margin-block-end: 1.5rem;
+  border-block-end: 1px solid var(--line);
+}
+.cv-tagline { margin-block-start: .45rem; font-size: clamp(.875rem, 2.5vw, 1.2rem); }
+.cv-contact, .cv-contact .links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .15rem .65rem;
+}
+.cv-contact { margin-block-start: .4rem; color: var(--muted); font-size: .85em; }
+.cv-grid, .cv-stack { display: grid; align-content: start; gap: 1.65rem; }
+.cv h2 {
+  margin-block-end: .6rem;
+  color: var(--muted);
+  font-size: .8rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.cv h3 { font-size: 1em; line-height: inherit; }
+.cv-dated {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .55rem;
+}
+.cv-date { flex: none; color: var(--muted); font-size: .86em; font-variant-numeric: tabular-nums; }
+.cv-entries > li + li { margin-block-start: .85rem; }
+.cv-note { margin-block-start: .15rem; color: var(--muted); font-size: .88em; }
+.cv-bullets { list-style: disc; padding-inline-start: 1.2em; }
+.cv-entries .cv-bullets { margin-block-start: .15rem; }
+.cv-teaching li + li, .cv-short-list li + li { margin-block-start: .35em; }
+.cv-languages { display: flex; flex-wrap: wrap; gap: .15em .85em; }
+.cv-languages li { white-space: nowrap; }
+
+@media screen and (max-width: 25rem) {
+  .cv-dated { gap: .4rem; }
+  .cv-stack:first-child .cv-dated h3 { font-size: .9em; }
+}
+
+@media screen and (min-width: 58rem) {
+  .cv-grid { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); column-gap: clamp(1.75rem, 4vw, 3.5rem); }
+  .cv-stack + .cv-stack { border-inline-start: 1px solid var(--line); padding-inline-start: 1.25rem; }
+}
+
+@page cv { size: A4; margin: 14mm; }
+
+@media print {
+  html:has(.cv), body:has(.cv) {
+    background: white;
+    color: black;
+    color-scheme: light;
+  }
+  body:has(.cv) .site-header { display: none; }
+  body:has(.cv) main.column { width: auto; }
+  .cv {
+    --muted: black;
+    --line: black;
+    page: cv;
+    max-inline-size: none;
+    padding: 0;
+    font-size: 10pt;
+    line-height: 1.35;
+  }
+  .cv h1 { font-size: 24pt; }
+  .cv-tagline { font-size: 12pt; }
+  .cv-header { margin-block-end: .9rem; padding-block-end: .65rem; }
+  .cv-grid { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 6mm; }
+  .cv-stack { gap: .95rem; }
+  .cv h2 { font-size: 9pt; margin-block-end: .3rem; }
+  .cv-entries > li { break-inside: avoid; }
+  .cv-entries > li + li { margin-block-start: .45rem; }
+}

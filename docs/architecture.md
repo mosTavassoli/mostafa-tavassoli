@@ -9,8 +9,9 @@ The website is a content-first Next.js application.
   are prerendered from Markdown and typed data. The same validated post source
   feeds Findings at a glance, the `/findings` ledger and its static system filters,
   the writing pages, and `/feed.xml`.
-- The homepage and `/now` share one Markdown file; the printable `/cv` uses
-  shared career, project, and upstream data.
+- The homepage and `/now` share one Markdown file. The responsive, A4-printable
+  `/cv` uses shared career and project data; its open-source rows and the
+  Upstream reports section on `/findings` share `src/data/upstream.ts`.
 - The site uses server components, plain links, and system fonts. The
   event-stream motifs are static HTML and CSS.
 - The header, main, and footer share one outer width. Reading pages cap their

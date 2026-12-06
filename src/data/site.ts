@@ -14,11 +14,11 @@ export const dayJob = {
 };
 
 export const experiences = [
-  { company: "Doctolib", role: "Software Engineer II", period: "2026 — Present", summary: "Backend performance, secure integrations, upload safety, and automated testing for healthcare software." },
-  { company: "Hlpy", role: "Software Engineer", period: "2024 — 2026", summary: "Backend tools, REST APIs, operational workflows, and partner integrations for roadside assistance." },
-  { company: "Digit", role: "Software Developer", period: "2023 — 2024", summary: "API contracts, maintainable backend modules, testing, and production database migrations." },
-  { company: "Impakter", role: "Web Developer", period: "2022 — 2023", summary: "Real-time metrics endpoints and reusable dashboard components for sustainability data." },
-  { company: "Illimity", role: "Frontend Developer", period: "2021 — 2022", summary: "Internal dashboards, Java backend contributions, MySQL changes, and Azure AD authentication." },
+  { company: "Doctolib", role: "Software Engineer II", period: "2026 — Present", summary: "Backend performance, secure integrations, upload safety, and automated testing for healthcare software.", highlights: dayJob.impact, note: dayJob.confidentiality },
+  { company: "Hlpy", role: "Software Engineer", period: "2024 — 2026", summary: "Backend engineering for roadside assistance.", highlights: ["Backend tools for operational workflows.", "REST APIs and partner integrations."] },
+  { company: "Digit", role: "Software Developer", period: "2023 — 2024", summary: "Backend development with a focus on maintainability.", highlights: ["API contracts, backend modules, and tests.", "Production database migrations."] },
+  { company: "Impakter", role: "Web Developer", period: "2022 — 2023", summary: "Web development for sustainability data.", highlights: ["Real-time metrics endpoints.", "Reusable dashboard components."] },
+  { company: "Illimity", role: "Frontend Developer", period: "2021 — 2022", summary: "Frontend and backend contributions for internal tools.", highlights: ["Internal dashboards and Azure AD authentication.", "Java backend contributions and MySQL changes."] },
 ];
 
 export const education = [
@@ -34,7 +34,20 @@ export const teaching = [
   "Co-author of four peer-reviewed papers on RFID-based control systems and robotics (2011 — 2012).",
 ];
 
-export const skills = ["Java", "Kotlin", ".NET", "Apache Kafka", "Kubernetes", "PostgreSQL", "REST APIs", "OAuth2", "Integration testing"];
+export const skills = [
+  { group: "Languages", items: ["Java", "Kotlin", ".NET"] },
+  { group: "Platforms", items: ["Apache Kafka", "Kubernetes", "PostgreSQL"] },
+  { group: "Practices", items: ["REST APIs", "OAuth2", "integration testing"] },
+];
+
+export const languages = [
+  { name: "English", level: "fluent" },
+  { name: "Italian", level: "basic" },
+  { name: "German", level: "basic" },
+  { name: "Persian", level: "native" },
+];
+
+export const location = "Milan, Italy";
 export const siteUrl = "https://mostafatavassoli.com";
 export const siteName = "Mostafa Tavassoli";
 export const siteTitle = "Systems, tested and explained.";
