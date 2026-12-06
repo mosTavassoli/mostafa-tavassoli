@@ -202,7 +202,6 @@ thead th:first-child { width: 39%; }
   font-size: .875rem;
   font-weight: 650;
 }
-.replay-trace-current { color: var(--teal); }
 .replay-trace-crash { color: var(--red); }
 .replay-results { margin-top: .5rem; }
 .replay-results > span { padding: .12rem .55rem; border: 1px solid var(--muted); border-radius: 99px; font-weight: 650; }

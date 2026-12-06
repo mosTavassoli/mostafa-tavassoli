@@ -120,8 +120,8 @@ export function FailureReplay({ replay }: { replay: FailureReplayData }) {
                           data-crash={crash} aria-current={current ? "step" : undefined} onClick={() => jump(i)}>
                           <span className="replay-trace-number">{i + 1}</span>
                           <span className="replay-trace-copy">
-                            {(current || past || crash) && <span className="replay-trace-markers">
-                              {current && <span className="replay-trace-current">You are here</span>}
+                            {current && <span className="sr-only">You are here</span>}
+                            {(past || crash) && <span className="replay-trace-markers">
                               {past && <span><span aria-hidden="true">✓</span><span className="sr-only">Completed</span></span>}
                               {crash && <span className="replay-trace-crash"><span aria-hidden="true">⚡&#xfe0e;</span> Crash</span>}
                             </span>}
