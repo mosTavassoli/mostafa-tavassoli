@@ -99,6 +99,8 @@ thead th:first-child { width: 39%; }
 .article-body ol { list-style: decimal; }
 .article-body code { font: .88em var(--mono); background: var(--panel); }
 .article-body pre { overflow-x: auto; padding: .8rem; background: var(--panel); }
+.article-table-scroll { max-inline-size: 100%; margin-block: .75em; overflow-x: auto; }
+@media (max-width: 35rem) { .article-table-scroll table { min-inline-size: 29rem; } }
 .related-posts { padding-top: 1.2rem; }
 .cv section { margin-top: 1.25rem; }
 .cv h2 { margin-bottom: .55rem; }

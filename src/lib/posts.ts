@@ -1,4 +1,5 @@
 import { remark } from "remark";
+import gfm from "remark-gfm";
 import html from "remark-html";
 import { listPostFiles, listProjectFiles, readPostFile, readProjectFile } from "./content-source.mjs";
 
@@ -27,5 +28,8 @@ export function getProjects() {
 }
 
 export async function renderMarkdown(content: string) {
-  return (await remark().use(html).process(content)).toString();
+  const safeHtml = (await remark().use(gfm).use(html).process(content)).toString();
+  // Wrap sanitized tables without changing their native semantics.
+  return safeHtml.replace(/<table>[\s\S]*?<\/table>/g,
+    (table) => `<div class="article-table-scroll" role="region" aria-label="Table" tabindex="0">${table}</div>`);
 }
