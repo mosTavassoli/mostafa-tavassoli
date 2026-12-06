@@ -10,6 +10,7 @@ featured: false
 links: []
 ---
 
+Not every crash test belongs in CI. Two do.
 My view: block releases on repeatable real-broker checks for lost records and unsafe replay, and run wider crash and timing tests on a schedule.
 
 ## Context
@@ -18,29 +19,37 @@ A consumer can restart without reporting an error and still leave a record unfin
 
 ## Options
 
-I could block on the whole crash suite, which would check more failure paths before each release. I could keep every crash test on a schedule, which would shorten the release job but leave it without a crash check. My view: split the suite. Use Testcontainers to run a real Kafka broker in the gate. Keep the crash point and expected result fixed, so the verdict comes from what happened to the record rather than a guess about timing.
+I could block on the whole crash suite, which would check more failure paths before each release. I could keep every crash test on a schedule, which would shorten the release job but leave it without a crash check. I chose to split the suite. Use Testcontainers to run a real Kafka broker in the gate. Keep the crash point and expected result fixed, so the verdict comes from what happened to the record rather than a guess about timing.
 
 ## What I chose and why
 
-My view: start with these two release checks, where the service uses the relevant paths:
+I'd start with two release checks where the service uses the relevant paths and schedule the other four.
 
-- **Gate: [record lost during delayed retry](/writing/consumer-killed-mid-retry).** Check that every record finishes after restart, including the unfinished retry. In the concurrent run, only three of four finished. With the proposed SmallRye fix, all four finished but one already-finished record ran again. The author confirmed that the duplicate is intended under at-least-once delivery: a record can run more than once. Don't fail the gate for a duplicate delivery alone. Make retry handlers idempotent, meaning a rerun doesn't repeat the side effect, and fail if it does.
-- **Gate: [replay after PostgreSQL commit](/writing/replay-after-postgres-commit).** For a consumer with this database write path, test the crash after commit but before acknowledgement. Check that the replacement gets the same record and the database still holds one row for that message. The unique key prevented a second row in the test; that is not proof the handler ran only once.
+| Failure | Where | Why |
+| --- | --- | --- |
+| [Delayed-retry loss](/writing/consumer-killed-mid-retry) | Gate | A record went missing after restart. |
+| [PostgreSQL replay](/writing/replay-after-postgres-commit) | Gate | Replay must not add another row. |
+| [Lock expiry](/writing/llm-call-outlives-share-group-lock) | Scheduled | Lock duration and renewal need testing. |
+| [Stale decision](/writing/one-row-wrong-decision) | Scheduled | The result depends on write order. |
+| [Silent acknowledgement](/writing/silent-share-ack-failures) | Scheduled | What gets reported depends on commit mode. |
+| [Ordered-by-key recovery](/writing/ordered-key-across-a-crash) | Scheduled | Check recovery and per-key order together. |
 
-My view: start the other four in the scheduled suite. These results matter, but the right setup and checks depend more on the service:
+The gate gets deterministic, cheap checks for failures that lose or duplicate data; cases that depend on timing or configuration variants go on the schedule.
 
-- **Scheduled: [share-group lock expiry](/writing/llm-call-outlives-share-group-lock).** One record reached five deliveries. Preventing repeated side effects didn't stop the work from running again. Exercise lock duration and renewal with the configuration the service uses.
-- **Scheduled: [stale decisions after redelivery](/writing/one-row-wrong-decision).** Every tested case left one row. Run both write orders and check which decision survived, not just how many rows remain.
-- **Scheduled: [silent acknowledgement failures](/writing/silent-share-ack-failures).** The default synchronous path logged nothing when the commit reported a partition failure. Check whether each commit mode reports that failure through the expected log or callback.
-- **Scheduled: [ordered-by-key recovery](/writing/ordered-key-across-a-crash).** Recovery and per-key order held in all 40 scheduled attempts. Keep checking both after a crash; a final count can't show whether the next record for the same key started too early.
+- **Delayed retry.** Check that every record finishes after restart, including the unfinished retry. In the concurrent run, only three of four finished. With the proposed SmallRye fix, all four finished but one already-finished record ran again. The author confirmed that the duplicate is intended under at-least-once delivery: a record can run more than once. Don't fail the gate for a duplicate delivery alone. Make retry handlers idempotent, meaning a rerun doesn't repeat the side effect, and fail if it does.
+- **PostgreSQL replay.** Crash after commit but before acknowledgement. Check that the replacement gets the same record and the database still holds one row for that message. The unique key prevented a second row in the test; that doesn't prove the handler ran only once.
+- **Lock expiry.** One record reached five deliveries. Preventing repeated side effects didn't stop the work from running again. Test with the service's own configuration.
+- **Stale decision.** Every tested case left one row. Run both write orders and check which decision survived, not just how many rows remain.
+- **Silent acknowledgement.** The default synchronous path logged nothing when the commit reported a partition failure. Check the expected log or callback.
+- **Ordered-by-key recovery.** Recovery and per-key order held in all 40 scheduled attempts. A final count can't show whether the next record for the same key started too early.
 
 ## What it cost
 
-Running the short check still costs time, and the two-minute figure is for the loss experiment, not the combined gate. The split also means a scheduled failure may be found after a release. My view: give each scheduled failure an owner and decide whether it should block the next release rather than treating that suite as optional.
+Running the short check still costs time, and the two-minute figure is for the loss experiment, not the combined gate. The split also means a scheduled failure may be found after a release. I'd give each scheduled failure an owner and decide whether it should block the next release rather than treating that suite as optional.
 
 ## When I'd decide differently
 
-My view: a small team releasing often should start with the shortest reliable checks for the guarantees its service actually makes. If losing a record is especially costly or releases are infrequent, I'd run more of the crash suite before shipping. If the wrong stored decision is as damaging as a lost record, I'd promote the stale-decision check once both write orders can be tested reliably. I'd do the same for acknowledgement failures if the team relies on those logs or callbacks to detect them.
+For a small team releasing often, I'd start with the shortest reliable checks for the guarantees its service actually makes. If losing a record is especially costly or releases are infrequent, I'd run more of the crash suite before shipping. If the wrong stored decision is as damaging as a lost record, I'd promote the stale-decision check once both write orders can be tested reliably. I'd do the same for acknowledgement failures if the team relies on those logs or callbacks to detect them.
 
 ## What to do
 
