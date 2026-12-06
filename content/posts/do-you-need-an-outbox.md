@@ -1,6 +1,6 @@
 ---
 title: "Do you need an outbox?"
-date: "2026-12-07"
+date: "2026-12-06"
 format: decision
 summary: "Use an outbox when a committed change without its event is a correctness problem and the database must stay authoritative."
 series: "Patterns under failure"
