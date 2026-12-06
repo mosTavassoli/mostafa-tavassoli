@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="680" viewBox="0 0 400 680" role="img" aria-labelledby="title description">
+  <title id="title">Transactional outbox and its crash windows</title>
+  <desc id="description">A service commits the business row and outbox row together. A relay reads the outbox, publishes to Kafka, and marks the row sent after acknowledgement. Kafka delivers to the consumer. A naive crash after database commit but before send loses the event. An outbox relay crash after acknowledgement but before marking sent can duplicate it.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 8 4 0 8Z" fill="#9aa3ad"/>
+    </marker>
+    <marker id="ack-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 8 4 0 8Z" fill="#4fb3a9"/>
+    </marker>
+  </defs>
+  <rect width="400" height="680" rx="14" fill="#16181d"/>
+  <g fill="#1d2027" stroke="#9aa3ad" stroke-opacity=".55">
+    <rect x="24" y="58" width="338" height="56" rx="8"/>
+    <rect x="24" y="144" width="338" height="100" rx="8" stroke="#4fb3a9" stroke-opacity="1"/>
+    <rect x="24" y="345" width="338" height="60" rx="8"/>
+    <rect x="24" y="435" width="338" height="58" rx="8"/>
+    <rect x="24" y="594" width="338" height="60" rx="8"/>
+  </g>
+  <g fill="none" stroke="#9aa3ad" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M48 114V142"/>
+    <path d="M48 244V343"/>
+    <path d="M48 405V433"/>
+    <path d="M48 493V592"/>
+  </g>
+  <path d="M362 464H381V375H364" fill="none" stroke="#4fb3a9" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#ack-arrow)"/>
+  <g fill="#eef0f3" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+    <text x="24" y="35" font-size="21" font-weight="650">The transactional outbox</text>
+    <g font-size="21" font-weight="650">
+      <text x="70" y="94">Service</text>
+      <text x="70" y="178">DB transaction</text>
+      <text x="70" y="370">Relay</text>
+      <text x="70" y="470">Kafka</text>
+      <text x="70" y="630">Consumer</text>
+    </g>
+    <g font-size="17">
+      <text x="70" y="211">Business row + outbox row</text>
+      <text x="70" y="392" fill="#9aa3ad">Mark sent after acknowledgement</text>
+      <text x="77" y="269" fill="#e5534b" font-weight="650">1 · Naive dual write</text>
+      <text x="77" y="293" fill="#9aa3ad">After DB commit, before send</text>
+      <text x="77" y="317" fill="#e5534b">Lost event without an outbox</text>
+      <text x="77" y="518" fill="#4fb3a9" font-weight="650">2 · Relay crash window</text>
+      <text x="77" y="542" fill="#9aa3ad">After Kafka ack, before mark-sent</text>
+      <text x="77" y="566" fill="#4fb3a9">Duplicate, not loss</text>
+    </g>
+  </g>
+</svg>
