@@ -1,6 +1,6 @@
 ---
 title: "The outbox pattern: what it actually guarantees"
-date: "2026-12-07"
+date: "2026-12-06"
 format: deep-dive
 summary: "An outbox commits the business change and the intent to publish together, trading a window for lost events for the possibility of duplicate publication."
 series: "Patterns under failure"
