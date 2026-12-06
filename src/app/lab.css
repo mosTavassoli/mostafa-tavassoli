@@ -24,6 +24,7 @@
 .lab-glance-proof span { color: var(--text); }
 .lab-glance-list { margin-top: .65rem; border-top: 1px solid var(--line); }
 .lab-glance-list li + li { border-top: 1px solid var(--line); }
+.lab-glance-more { margin-top: .5rem; padding-top: .65rem; border-top: 1px solid var(--line); font-size: .9rem; }
 .lab-glance-row { display: grid; gap: .12rem .65rem; padding: .5rem .15rem; text-decoration: none; font-size: .9rem; line-height: 1.32; overflow-wrap: anywhere; }
 .lab-glance-subject { font-weight: 650; }
 .lab-glance-upstream { color: var(--muted); font-size: .84rem; }
@@ -45,25 +46,6 @@
 .copy-command button { cursor: pointer; border: 1px solid var(--muted); border-radius: .3rem; padding: .18rem .65rem; color: var(--text); }
 .copy-command button:hover { border-color: var(--teal); color: var(--teal); }
 .lab-upstream-status { margin-top: .7rem; color: var(--muted); font-size: .94rem; }
-
-.lab-table-scroll { overflow-x: auto; }
-.lab-ledger table { min-width: 46rem; table-layout: auto; }
-.lab-ledger caption { text-align: left; padding-bottom: .5rem; color: var(--muted); }
-.lab-ledger thead th { width: auto; }
-.lab-ledger thead th:nth-child(2) { width: 42%; }
-.lab-ledger td:nth-child(3), .lab-ledger td:nth-child(4), .lab-ledger td:nth-child(5) { white-space: nowrap; }
-/* Phones: each ledger row becomes a card, so the verdict is visible without sideways scrolling. */
-@media (max-width: 47.99rem) {
-  .lab-table-scroll { overflow-x: visible; }
-  .lab-ledger table { min-width: 0; }
-  .lab-ledger thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .lab-ledger table, .lab-ledger caption, .lab-ledger tbody, .lab-ledger tr, .lab-ledger th, .lab-ledger td { display: block; width: auto; }
-  .lab-ledger tbody tr { padding: .75rem .85rem; margin-bottom: .7rem; background: var(--panel); border: 1px solid var(--line); border-radius: .4rem; }
-  .lab-ledger tbody th { padding: 0 0 .3rem; border: 0; font-size: 1rem; }
-  .lab-ledger tbody td { padding: .15rem 0; border: 0; white-space: normal; }
-  .lab-ledger td[data-label]:not([data-label=""])::before { content: attr(data-label) ": "; color: var(--muted); font-family: var(--mono); font-size: .8rem; }
-  .lab-ledger td:nth-child(3), .lab-ledger td:nth-child(4), .lab-ledger td:nth-child(5) { white-space: normal; }
-}
 
 .lab-projects { display: grid; gap: .8rem; }
 .lab-projects li { padding: .8rem; background: var(--panel); border: 1px solid var(--line); border-radius: .4rem; }

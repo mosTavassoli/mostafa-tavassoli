@@ -12,6 +12,7 @@ verdict: held
 shortName: "Ordered key"
 system: "SmallRye 5.0.0-RC2 ordered=key"
 limits: "Tested: Quarkus 4.0.0.CR1 · SmallRye 5.0.0-RC2 · one partition · one crash point"
+platforms: ["Windows", "Linux"]
 links:
   - { label: "Results", url: "https://github.com/mosTavassoli/streamjack/blob/main/docs/ordered-key-crash-results.md" }
 ---

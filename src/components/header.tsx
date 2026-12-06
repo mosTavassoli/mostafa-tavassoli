@@ -7,6 +7,7 @@ export function Header() {
         <a className="brand" href="/">{siteName}</a>
         <nav className="site-nav links" aria-label="Main navigation">
           <a href="/writing">Writing</a>
+          <a href="/findings">Findings</a>
           <a href="/projects">Projects</a>
           <a href="/now">Now</a>
           <a href="/cv">CV</a>

@@ -1,5 +1,5 @@
 import { FindingsGlance } from "@/components/findings-glance";
-import { CaseFile, FindingsLedger, LabGrid } from "@/components/lab-dashboard";
+import { CaseFile, LabGrid } from "@/components/lab-dashboard";
 import { PostList } from "@/components/post-list";
 import { experiences, siteDescription, siteName, siteTitle } from "@/data/site";
 import { upstream } from "@/data/upstream";
@@ -49,7 +49,6 @@ export default function Home() {
       </section>
 
       {featured && <CaseFile finding={featured} />}
-      <FindingsLedger findings={findings} />
 
       <section className="home-section">
         <h2>Latest posts</h2>

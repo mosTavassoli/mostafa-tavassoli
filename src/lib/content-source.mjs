@@ -17,13 +17,13 @@ import { formats, tags, verdictLabels } from "../data/taxonomy.ts";
 /** @typedef {{title: string, components: ReplayComponent[], scenarios: {name: string, steps: ReplayStep[]}[]}} FailureReplayData */
 /** @typedef {{title: string, date: string, summary: string, links: EvidenceLink[], tags: Tag[], series?: string, project?: string, featured?: boolean, highlight?: boolean, highlightText?: string, replay?: FailureReplayData}} Common */
 /** @typedef {{before: string, after: string, reproduce: string}} CaseFile */
-/** @typedef {Common & ({format: Exclude<Format, "finding">} | {format: "finding", outcome: Outcome, outcomeText: string, verdict: Verdict, limits: string, failureLine?: string, shortName?: string, system?: string, caseFile?: CaseFile})} PostData */
+/** @typedef {Common & ({format: Exclude<Format, "finding">} | {format: "finding", outcome: Outcome, outcomeText: string, verdict: Verdict, limits: string, platforms?: string[], failureLine?: string, shortName?: string, system?: string, caseFile?: CaseFile})} PostData */
 /** @typedef {{title: string, summary: string, status: "active" | "paused" | "archived", repo: string, tags: Tag[], order: number}} ProjectData */
 
 const root = join(process.cwd(), "content");
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const dashboardFields = ["shortName", "system", "caseFile"];
-const postFields = ["title", "date", "format", "summary", "tags", "series", "project", "featured", "highlight", "highlightText", "links", "outcome", "outcomeText", "verdict", "limits", "failureLine", "replay", ...dashboardFields];
+const postFields = ["title", "date", "format", "summary", "tags", "series", "project", "featured", "highlight", "highlightText", "links", "outcome", "outcomeText", "verdict", "limits", "platforms", "failureLine", "replay", ...dashboardFields];
 const projectFields = ["title", "summary", "status", "repo", "tags", "order"];
 
 function hasText(value) {
@@ -193,6 +193,10 @@ export function readPostFile(file) {
     }
     if (!Object.hasOwn(verdictLabels, data.verdict)) fail("finding requires a valid verdict");
     if (!hasText(data.limits)) fail("limits are required for findings");
+    if ("platforms" in data && (!Array.isArray(data.platforms) || !data.platforms.length
+      || !data.platforms.every(isSingleLine) || new Set(data.platforms).size !== data.platforms.length)) {
+      fail("platforms must be a nonempty list of unique single-line names");
+    }
     const hasActionHeading = remark().parse(content).children.some((node) =>
       node.type === "heading" && node.depth === 2 && node.children.length === 1
       && node.children[0].type === "text" && node.children[0].value === "What to do");
@@ -211,8 +215,8 @@ export function readPostFile(file) {
         fail("caseFile must contain only before, after, and reproduce, each a nonempty single line");
       }
     }
-  } else if (["outcome", "outcomeText", "verdict", "limits", "failureLine", ...dashboardFields].some((key) => key in data)) {
-    fail("outcome, outcomeText, verdict, limits, failureLine, and dashboard fields are only for findings");
+  } else if (["outcome", "outcomeText", "verdict", "limits", "platforms", "failureLine", ...dashboardFields].some((key) => key in data)) {
+    fail("outcome, outcomeText, verdict, limits, platforms, failureLine, and dashboard fields are only for findings");
   }
   if (!content.trim()) fail("Markdown body is required");
   return { slug, content, metadata: /** @type {PostData} */ (data) };

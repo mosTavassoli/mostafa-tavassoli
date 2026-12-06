@@ -42,6 +42,7 @@ export function FindingsGlance({ findings }: { findings: Finding[] }) {
           </li>
         ))}
       </ol>
+      <p className="lab-glance-more"><a href="/findings">All findings, with systems, versions and limits →</a></p>
     </section>
   );
 }

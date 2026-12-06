@@ -1,0 +1,37 @@
+.findings-index { padding-block: clamp(2rem, 6vw, 3.5rem); }
+.finding-filters { display: flex; flex-wrap: wrap; gap: .45rem; margin-block: 1.15rem; }
+.finding-filters a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2rem;
+  padding: .15rem .65rem;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  color: var(--muted);
+  font-size: .9rem;
+  text-decoration: none;
+}
+.finding-filters a:hover, .finding-filters a[aria-current="page"] { color: var(--text); border-color: var(--teal); }
+.findings-table th, .findings-table td { padding: .65rem .6rem; }
+.findings-table thead th { width: 18%; color: var(--muted); font: 600 .8rem/1.35 var(--mono); }
+.findings-table thead th:nth-child(2) { width: 33%; }
+.findings-table thead th:nth-child(5) { width: 13%; }
+.findings-table tbody th { font-weight: 400; }
+.findings-table tbody tr { position: relative; }
+.findings-table tbody tr:hover, .findings-table tbody tr:focus-within { background: var(--panel); }
+.findings-table tbody tr:has(.finding-question:focus-visible) { outline: 2px solid var(--teal); outline-offset: -2px; }
+.finding-question { color: var(--text); font-weight: 650; text-decoration: none; }
+.finding-question::after { position: absolute; z-index: 1; inset: 0; content: ""; }
+.findings-table tbody tr:hover .finding-question,
+.findings-table tbody tr:focus-within .finding-question { text-decoration: underline; }
+.finding-limits { margin-top: .25rem; color: var(--muted); font-size: .83rem; }
+.finding-field { display: none; }
+
+@media (max-width: 57.99rem) {
+  .findings-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .findings-table, .findings-table tbody, .findings-table tbody tr, .findings-table tbody td, .findings-table tbody th { display: block; width: auto; }
+  .findings-table tbody { display: grid; gap: .65rem; }
+  .findings-table tbody tr { padding: .65rem .8rem; border: 1px solid var(--line); border-radius: .45rem; background: var(--panel); }
+  .findings-table tbody td, .findings-table tbody th { padding: .2rem 0; border: 0; }
+  .finding-field { display: block; color: var(--muted); font: .78rem/1.35 var(--mono); }
+}

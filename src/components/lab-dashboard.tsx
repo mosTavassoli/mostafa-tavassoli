@@ -47,39 +47,3 @@ export function CaseFile({ finding }: { finding: Finding }) {
     </section>
   );
 }
-
-export function FindingsLedger({ findings }: { findings: Finding[] }) {
-  return (
-    <section className="home-section lab-ledger">
-      <h2 id="findings-ledger">Findings ledger</h2>
-      <div className="lab-table-scroll" role="region" aria-labelledby="findings-ledger" tabIndex={0}>
-        <table>
-          <caption>Tested systems and observed results. See each finding for its limits.</caption>
-          <thead>
-            <tr>
-              <th scope="col">System</th>
-              <th scope="col">What was tested</th>
-              <th scope="col">Outcome</th>
-              <th scope="col">Upstream</th>
-              <th scope="col">Link</th>
-            </tr>
-          </thead>
-          <tbody>
-            {findings.map((finding) => {
-              const issue = issueLink(finding);
-              return (
-                <tr key={finding.slug}>
-                  <th scope="row">{finding.system ?? "—"}</th>
-                  <td data-label="Tested">{finding.summary}</td>
-                  <td data-label="Outcome"><FindingOutcome finding={finding} /></td>
-                  <td data-label="Upstream">{issue ? <a href={issue.url}>{issue.label}</a> : "—"}</td>
-                  <td data-label=""><a href={`/writing/${finding.slug}`} aria-label={`Read finding: ${finding.title}`}>Read finding</a></td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
-    </section>
-  );
-}

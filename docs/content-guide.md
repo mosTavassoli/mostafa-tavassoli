@@ -33,7 +33,10 @@ links:
   and `project` to reference an existing project slug. `failureLine` is only
   for `failure-found`; it appears in red under the title.
 - Findings may set `shortName` for Findings at a glance and `system` for the findings
-  ledger. The first featured finding may set `caseFile` with three single-line
+  ledger at `/findings`; include the version when stated in the post. The ledger’s
+  static system filters use `system` and the linked upstream project. List
+  `platforms` only when the post states where the test ran. The first featured
+  finding may set `caseFile` with three single-line
   strings: `before`, `after`, and `reproduce`. Use only recorded results and
   a reproduction command that belongs to the finding.
 - Track upstream threads in `src/data/upstream.ts`; distinguish proposed,

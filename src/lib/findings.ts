@@ -1,5 +1,5 @@
 import { upstream } from "@/data/upstream";
-import type { Finding } from "@/lib/posts";
+import { getAllPosts, type Finding } from "@/lib/posts";
 
 export const upstreamIssues = upstream.filter(({ kind }) => kind === "issue");
 type UpstreamIssue = (typeof upstreamIssues)[number];
@@ -21,4 +21,37 @@ export function upstreamIssueStatus(issue: UpstreamIssue) {
     merged: "Fix merged",
   };
   return `${states[issue.state]}${issue.fixVerified ? " · fix verified" : ""}`;
+}
+
+export function upstreamLedgerStatus(issue: UpstreamIssue) {
+  const states = {
+    reported: "reported",
+    confirmed: "confirmed by maintainer",
+    fixed: "fixed upstream",
+    merged: "fix merged",
+  };
+  const state = issue.fixVerified && issue.state === "reported" ? "" : ` · ${states[issue.state]}`;
+  return `Issue ${issue.issue}${state}${issue.fixVerified ? " · fix verified" : ""}`;
+}
+
+const findingFamilies = [
+  { slug: "kafka", label: "Kafka", pattern: /\bKafka\b/i },
+  { slug: "smallrye", label: "SmallRye", pattern: /\bSmallRye\b/i },
+  { slug: "spring", label: "Spring", pattern: /\bSpring\b/i },
+  { slug: "postgresql", label: "PostgreSQL", pattern: /\bPostgreSQL\b/i },
+] as const;
+
+export type FindingFamily = (typeof findingFamilies)[number];
+
+export function getAllFindings() {
+  return getAllPosts().filter((post): post is Finding => post.format === "finding");
+}
+
+export function matchesFindingFamily(finding: Finding, family: FindingFamily) {
+  // The linked issue can identify an implementation also tested in a cross-system finding.
+  return family.pattern.test(`${finding.system ?? ""} ${getFindingIssue(finding)?.project ?? ""}`);
+}
+
+export function getFindingFamilies(findings: Finding[]) {
+  return findingFamilies.filter((family) => findings.some((finding) => matchesFindingFamily(finding, family)));
 }

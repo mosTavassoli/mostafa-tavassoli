@@ -1,15 +1,20 @@
 import type { MetadataRoute } from "next";
 import { siteUrl } from "@/data/site";
+import { getFindingFamilies, matchesFindingFamily } from "@/lib/findings";
 import { getAllPosts, getProjects } from "@/lib/posts";
 
 // Every public page, so search engines find new posts without waiting for links.
 export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getAllPosts();
+  const findings = posts.filter((post) => post.format === "finding");
   const latest = posts[0]?.date;
   const page = (path: string, lastModified?: string) => ({ url: new URL(path, siteUrl).toString(), lastModified });
   return [
     page("/", latest),
     page("/writing", latest),
+    page("/findings", findings[0]?.date),
+    ...getFindingFamilies(findings).map((family) =>
+      page(`/findings/${family.slug}`, findings.find((finding) => matchesFindingFamily(finding, family))?.date)),
     page("/projects"),
     page("/now"),
     page("/cv"),

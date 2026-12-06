@@ -15,6 +15,7 @@ outcomeText: "Naive lost event · Outbox duplicate, no loss"
 verdict: failure-found
 failureLine: "The database committed. The Kafka event never arrived."
 limits: "Tested: Windows host and Ubuntu CI · Kafka 4.2.1 · PostgreSQL 17.11 · one partition · one active relay · deliberate crash points"
+platforms: ["Windows host", "Ubuntu CI"]
 replay:
   title: "Failure replay: lost versus duplicated events"
   components:

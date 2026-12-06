@@ -26,6 +26,7 @@ Use Node.js 22.18+ and open [http://localhost:3000](http://localhost:3000).
 - Writing and logs: `content/posts/*.md`; projects: `content/projects/*.md`; current focus: `content/now.md`
 - See the [content guide](docs/content-guide.md) for all content and taxonomy changes.
 - `/writing` has static format and topic filters, `/feed.xml` is the RSS feed, and `/cv` has a one-page print layout.
+- `/findings` lists tested systems, outcomes, limits, and upstream status, with static filters by system family.
 - `/notes` and `/notes/<slug>` redirect permanently to their `/writing` equivalents; `/about` and `/work` redirect home.
 - Agent guidance: `AGENTS.md`
 - Architecture and content guidance: `docs`
