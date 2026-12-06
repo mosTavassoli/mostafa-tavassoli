@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { ReplayDiagram } from "@/components/replay-diagram";
+import { getReplayStatuses } from "@/lib/replay-status";
 import type { FailureReplayData } from "@/lib/content-source.mjs";
 
 export function FailureReplay({ replay }: { replay: FailureReplayData }) {
@@ -15,6 +16,7 @@ export function FailureReplay({ replay }: { replay: FailureReplayData }) {
   const step = steps[position];
   const last = steps.length - 1;
   const atEnd = position === last;
+  const { statuses, changed } = getReplayStatuses(steps, position);
 
   useEffect(() => {
     if (!playing || position >= last) return;
@@ -86,11 +88,14 @@ export function FailureReplay({ replay }: { replay: FailureReplayData }) {
               }}>Step</button>
               <button type="button" onClick={reset}>Reset</button>
             </div>
-            <ReplayDiagram components={components} steps={steps} position={position} id={id} />
+            <ReplayDiagram components={components} steps={steps} position={position} id={id} statuses={statuses} />
             <div className="replay-caption" aria-live="polite" aria-atomic="true">
               {step ? <>
                 <p className="metadata">Step {position + 1} of {steps.length}{step.kind === "crash" && " · Crash"}</p>
                 <p>{step.caption}</p>
+                {changed.length > 0 && <p className="sr-only">
+                  {components.filter(({ id }) => changed.includes(id)).map(({ id, label }) => `${label}: ${statuses.get(id)?.text}`).join("; ")}.
+                </p>}
                 {step.outcomes && <ul className="replay-results" aria-label="Outcomes">
                   {step.outcomes.map((outcome, i) => <li key={i} data-ok={outcome.ok}>{outcome.label}</li>)}
                 </ul>}

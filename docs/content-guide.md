@@ -73,6 +73,9 @@ replay:
           kind: move
           caption: "The service publishes an event."
           effects: [{ component: kafka, topic: "orders", add: event }]
+          status:
+            service: "request handled"
+            kafka: { text: "1 message", tone: ok }
 ```
 
 List components in left-to-right order with unique kebab-case IDs. Kinds are
@@ -81,9 +84,13 @@ Icons are `service`, `relay`, `consumer`, `postgresql`, and `apachekafka`.
 Each unique scenario name needs at least one `move`, `crash`, or `result` step.
 Use `to` for the component being acted on and add `from` to a move for travel
 between cards. Specify effects against a declared table (`add: row`) or topic
-(`add: event`). Use `reset: true` before the first step of a separate trial
-within a scenario to clear the diagram's accumulated state. A result can list
-`outcomes` with text labels and an optional boolean `ok` for the chip accent.
+(`add: event`); event effects fill the broker's small message slots. The optional
+step `status` maps component IDs to short strings or `{text, tone}`. Status text
+persists until updated; `ok` highlights the update for one step, `fail` stays red,
+and `neutral` (the default) is muted. A crash marks its target red and adds a
+lightning badge until an update changes its status. Use `reset: true` on the first
+step of a separate trial to clear accumulated state. A result can list `outcomes`
+with text labels and an optional boolean `ok` for the chip accent.
 
 ## Shapes by format
 

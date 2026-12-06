@@ -28,10 +28,22 @@ replay:
           kind: move
           caption: "The service handles the request and commits the business row in PostgreSQL."
           effects: [{ component: postgres, table: "orders", add: row }]
-        - { to: service, kind: crash, caption: "The service is killed after commit but before it sends to Kafka." }
+          status:
+            service: { text: "request handled", tone: ok }
+            postgres: { text: "orders 1", tone: ok }
+            kafka: "0 messages"
+            consumer: "waiting to check"
+        - to: service
+          kind: crash
+          caption: "The service is killed after commit but before it sends to Kafka."
+          status: { service: { text: "crashed before send", tone: fail } }
         - to: kafka
           kind: result
           caption: "The committed row survives, but the consumer finds no Kafka event."
+          status:
+            postgres: "orders 1 · row survived"
+            kafka: { text: "0 messages · event lost", tone: fail }
+            consumer: "no event found"
           outcomes: [{ label: "row ✓", ok: true }, { label: "event ✗", ok: false }]
     - name: "Outbox"
       steps:
@@ -42,14 +54,34 @@ replay:
           effects:
             - { component: postgres, table: "orders", add: row }
             - { component: postgres, table: "outbox", add: row }
-        - { to: service, kind: crash, caption: "The service is killed at the same post-commit crash point." }
-        - { from: postgres, to: relay, kind: move, caption: "The relay starts and picks up the pending outbox entry." }
+          status:
+            service: { text: "request handled", tone: ok }
+            postgres: { text: "orders 1 · outbox pending", tone: ok }
+            kafka: "0 messages"
+            consumer: "waiting to check"
+        - to: service
+          kind: crash
+          caption: "The service is killed at the same post-commit crash point."
+          status: { service: { text: "crashed after commit", tone: fail } }
+        - from: postgres
+          to: relay
+          kind: move
+          caption: "The relay starts and picks up the pending outbox entry."
+          status: { relay: { text: "picked up pending entry", tone: ok } }
         - from: relay
           to: kafka
           kind: move
           caption: "The relay publishes the pending event to Kafka."
           effects: [{ component: kafka, topic: "orders", add: event }]
-        - { to: kafka, kind: result, caption: "After the service crash, the consumer finds exactly one event.", outcomes: [{ label: "event ✓ (once)", ok: true }] }
+          status:
+            postgres: "orders 1 · outbox 1"
+            relay: { text: "sent to Kafka", tone: ok }
+            kafka: { text: "1 message", tone: ok }
+        - to: kafka
+          kind: result
+          caption: "After the service crash, the consumer finds exactly one event."
+          status: { consumer: { text: "1 event found", tone: ok } }
+          outcomes: [{ label: "event ✓ (once)", ok: true }]
         - from: relay
           to: kafka
           kind: move
@@ -59,15 +91,39 @@ replay:
             - { component: postgres, table: "orders", add: row }
             - { component: postgres, table: "outbox", add: row }
             - { component: kafka, topic: "orders", add: event }
-        - { from: kafka, to: relay, kind: move, caption: "Kafka acknowledges the relay’s send." }
-        - { to: relay, kind: crash, caption: "The relay is killed after Kafka acknowledges the send but before it marks the outbox entry sent." }
-        - { to: relay, kind: move, caption: "A replacement relay starts and finds the entry still pending." }
+          status:
+            service: "request handled"
+            postgres: "orders 1 · outbox pending"
+            relay: { text: "sent to Kafka", tone: ok }
+            kafka: { text: "1 message", tone: ok }
+            consumer: "waiting to check"
+        - from: kafka
+          to: relay
+          kind: move
+          caption: "Kafka acknowledges the relay’s send."
+          status: { kafka: { text: "1 message · acknowledged", tone: ok } }
+        - to: relay
+          kind: crash
+          caption: "The relay is killed after Kafka acknowledges the send but before it marks the outbox entry sent."
+          status: { relay: { text: "crashed", tone: fail } }
+        - to: relay
+          kind: move
+          caption: "A replacement relay starts and finds the entry still pending."
+          status: { relay: { text: "restarted", tone: ok } }
         - from: relay
           to: kafka
           kind: move
           caption: "The replacement relay publishes the same event again."
           effects: [{ component: kafka, topic: "orders", add: event }]
-        - { to: kafka, kind: result, caption: "The consumer finds two copies at different Kafka offsets: a duplicate publish, not a lost event.", outcomes: [{ label: "event ×2 · duplicate, not loss" }] }
+          status:
+            postgres: "orders 1 · outbox 1"
+            relay: { text: "sent again", tone: ok }
+            kafka: "2 messages (duplicate)"
+        - to: kafka
+          kind: result
+          caption: "The consumer finds two copies at different Kafka offsets: a duplicate publish, not a lost event."
+          status: { consumer: { text: "2 offsets observed", tone: ok } }
+          outcomes: [{ label: "event ×2 · duplicate, not loss" }]
 links:
   - { label: "Results", url: "https://github.com/mosTavassoli/streamjack/blob/main/docs/outbox-results.md" }
   - { label: "Pre-registered plan", url: "https://github.com/mosTavassoli/streamjack/blob/main/docs/outbox-plan.md" }

@@ -12,17 +12,23 @@ const diagramBrands = {
 } as const;
 
 const diagramLines = {
-  service: "M4 5h16v6H4z M4 13h16v6H4z M7 8h1 M7 16h1 M12 8h5 M12 16h5",
-  relay: "M4 8h16l-4-4 M20 16H4l4 4",
-  consumer: "M4 5h16v11H4z M8 20h8 M12 16v4 M9 10l2 2 4-4",
+  service: "M9 10h78v31H9z M9 55h78v31H9z M24 25h2 M24 70h2 M40 25h30 M40 70h30",
+  relay: "M39 7h18l4 12 10 5 11-4 9 15-8 9v9l8 9-9 15-11-4-10 5-4 11H39l-4-11-10-5-11 4-9-15 8-9v-9l-8-9 9-15 11 4 10-5z M69 48a21 21 0 1 1-42 0 21 21 0 0 1 42 0z M37 48h22m-7-7 7 7-7 7",
+  consumer: "M7 12h82v57H7z M28 84h40 M48 69v15 M32 41l10 10 22-23",
 } as const;
 
-export function DiagramIcon({ name, x, y }: { name: keyof typeof diagramBrands | keyof typeof diagramLines; x: number; y: number }) {
+export function DiagramIcon({ name, x, y, size }: {
+  name: keyof typeof diagramBrands | keyof typeof diagramLines; x: number; y: number; size: number;
+}) {
   return (
-    <svg x={x} y={y} width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
-      {name === "postgresql" || name === "apachekafka"
-        ? <path fill="currentColor" d={diagramBrands[name]} />
-        : <path fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" d={diagramLines[name]} />}
+    <svg className="replay-icon" x={x} y={y} width={size} height={size} viewBox="0 0 96 96" aria-hidden="true">
+      {name === "postgresql" ? <>
+        <ellipse cx="48" cy="18" rx="39" ry="13" fill="none" stroke="currentColor" strokeWidth="3" />
+        <path d="M9 18v59c0 18 78 18 78 0V18M9 57c0 17 78 17 78 0" fill="none" stroke="currentColor" strokeWidth="3" />
+        <path fill="currentColor" transform="translate(34 33) scale(1.17)" d={diagramBrands.postgresql} />
+      </> : name === "apachekafka"
+        ? <path fill="currentColor" transform="translate(6 6) scale(3.5)" d={diagramBrands.apachekafka} />
+        : <path fill="none" stroke="currentColor" strokeWidth="3.3" strokeLinecap="round" strokeLinejoin="round" d={diagramLines[name]} />}
     </svg>
   );
 }

@@ -11,7 +11,9 @@ import { formats, tags, verdictLabels } from "../data/taxonomy.ts";
 /** @typedef {typeof tags[number]} Tag */
 /** @typedef {{id: string, label: string, icon: "service" | "postgresql" | "relay" | "apachekafka" | "consumer", kind: "process" | "database" | "broker", tables?: string[], topics?: string[]}} ReplayComponent */
 /** @typedef {({ table: string, add: "row" } | { topic: string, add: "event" }) & {component: string}} ReplayEffect */
-/** @typedef {{from?: string, to: string, kind: "move" | "crash" | "result", caption: string, reset?: boolean, effects?: ReplayEffect[], outcomes?: {label: string, ok?: boolean}[]}} ReplayStep */
+/** @typedef {"ok" | "fail" | "neutral"} ReplayTone */
+/** @typedef {string | {text: string, tone?: ReplayTone}} ReplayStatus */
+/** @typedef {{from?: string, to: string, kind: "move" | "crash" | "result", caption: string, reset?: boolean, status?: Record<string, ReplayStatus>, effects?: ReplayEffect[], outcomes?: {label: string, ok?: boolean}[]}} ReplayStep */
 /** @typedef {{title: string, components: ReplayComponent[], scenarios: {name: string, steps: ReplayStep[]}[]}} FailureReplayData */
 /** @typedef {{title: string, date: string, summary: string, links: EvidenceLink[], tags: Tag[], series?: string, project?: string, featured?: boolean, replay?: FailureReplayData}} Common */
 /** @typedef {{before: string, after: string, reproduce: string}} CaseFile */
@@ -96,12 +98,21 @@ function validateReplay(replay, fail) {
     if (!Array.isArray(scenario.steps) || !scenario.steps.length) fail(`${path}.steps must be a nonempty list`);
     for (const [j, step] of scenario.steps.entries()) {
       const stepPath = `${path}.steps[${j}]`;
-      if (!hasFields(step, ["to", "kind", "caption"], ["from", "reset", "effects", "outcomes"])
+      if (!hasFields(step, ["to", "kind", "caption"], ["from", "reset", "effects", "outcomes", "status"])
         || !isSingleLine(step.caption) || !byId.has(step.to)
         || !["move", "crash", "result"].includes(step.kind)
         || (Object.hasOwn(step, "from") && (step.kind !== "move" || !byId.has(step.from) || step.from === step.to))
         || (Object.hasOwn(step, "reset") && typeof step.reset !== "boolean")) {
         fail(`${stepPath} requires a component id as to, kind (move/crash/result), caption, and optionally from (for travel) or boolean reset`);
+      }
+      if (Object.hasOwn(step, "status")) {
+        const status = step.status;
+        if (!status || typeof status !== "object" || Array.isArray(status) || !Object.keys(status).length
+          || !Object.entries(status).every(([id, value]) => byId.has(id)
+            && (isSingleLine(value) || (hasFields(value, ["text"], ["tone"]) && isSingleLine(value.text)
+              && (!Object.hasOwn(value, "tone") || ["ok", "fail", "neutral"].includes(value.tone)))))) {
+          fail(`${stepPath}.status must map component ids to single-line text or {text, tone?} (ok/fail/neutral)`);
+        }
       }
       if (Object.hasOwn(step, "effects")) {
         if (!Array.isArray(step.effects) || !step.effects.length || !step.effects.every((effect) => {

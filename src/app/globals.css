@@ -119,49 +119,42 @@ thead th:first-child { width: 39%; }
 .failure-replay button[aria-disabled="true"] { color: var(--muted); cursor: default; }
 .failure-replay button:not([aria-disabled="true"]):hover { border-color: var(--teal); }
 .replay-diagram-frame {
-  border: 1px solid var(--line);
   border-radius: .55rem;
-  background: radial-gradient(circle, var(--line) 1px, transparent 1px) var(--bg);
-  background-size: 16px 16px;
+  background: var(--bg);
 }
-.replay-diagram { display: block; height: auto; margin-inline: auto; }
+.replay-diagram { display: block; width: 100%; height: auto; margin-inline: auto; }
 .replay-diagram-frame[data-layout="horizontal"] { display: none; }
-.replay-diagram-frame[data-layout="vertical"] .replay-diagram { width: 100%; }
+.replay-diagram-frame[data-layout="vertical"] .replay-diagram { max-width: 24rem; }
 @media (min-width: 48rem) {
   .replay-diagram-frame[data-layout="vertical"] { display: none; }
-  .replay-diagram-frame[data-layout="horizontal"] {
-    display: block;
-    overflow-x: auto;
-    overscroll-behavior-inline: contain;
-  }
-  .replay-diagram { max-width: 100%; min-width: var(--replay-min-width); }
+  .replay-diagram-frame[data-layout="horizontal"] { display: block; }
 }
 .replay-edge { color: #64707d; }
 .replay-edge[data-traversed="true"] { color: var(--teal); }
-.replay-arrow { fill: none; stroke: currentColor; stroke-width: 1.6; }
-.replay-edge[data-current="true"] .replay-arrow { stroke-width: 2.5; }
-.replay-edge-badge circle { fill: var(--bg); stroke: currentColor; }
-.replay-edge-badge text { fill: currentColor; font: 700 11px var(--mono); }
+.replay-arrow { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; }
+.replay-edge[data-current="true"] .replay-arrow { stroke-width: 4; }
+.replay-arrowhead { fill: none; stroke: #64707d; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.replay-arrowhead[data-flow="true"] { stroke: var(--teal); }
+.replay-edge-badge circle { fill: var(--bg); stroke: currentColor; stroke-width: 1.6; }
+.replay-edge-badge text { fill: currentColor; font: 700 16px var(--mono); }
 .replay-edge[data-current="true"] .replay-edge-badge circle { fill: var(--teal); }
 .replay-edge[data-current="true"] .replay-edge-badge text { fill: var(--bg); }
-.replay-node { color: var(--muted); }
-.replay-node-card { fill: var(--panel); stroke: #545d69; stroke-width: 1.25; }
-.replay-node[data-state="move"], .replay-node[data-state="result"] { color: var(--teal); }
-.replay-node[data-state="crash"] { color: var(--red); }
-.replay-node[data-state] .replay-node-card { stroke: currentColor; stroke-width: 2; }
-.replay-node-label { fill: var(--text); font: 650 16px var(--sans); }
-.replay-node-kind { fill: currentColor; font: 700 10.5px var(--mono); letter-spacing: .06em; }
-.replay-crash circle { fill: var(--red); }
-.replay-crash path { fill: none; stroke: var(--bg); stroke-width: 2; stroke-linecap: round; }
+.replay-icon { color: var(--text); }
+.replay-node[data-crashed="true"] .replay-icon { color: var(--red); }
+.replay-node-copy { text-align: center; overflow-wrap: anywhere; }
+.replay-node-label { color: var(--text); font: 700 22px/1.12 var(--sans); }
+.replay-node-status { margin-top: 5px; color: var(--muted); font: 16px/1.18 var(--sans); }
+.replay-node[data-tone="ok"] .replay-node-status { color: var(--teal); }
+.replay-node[data-tone="fail"] .replay-node-status { color: var(--red); }
+.replay-diagram-frame[data-layout="vertical"] .replay-node-copy { text-align: start; }
+.replay-crash circle { fill: var(--red); stroke: var(--bg); stroke-width: 2; }
+.replay-crash path { fill: var(--bg); }
+.replay-message-slots { display: flex; justify-content: center; gap: 5px; margin-top: 7px; }
+.replay-message-slots span { width: 17px; height: 6px; border: 1px solid var(--muted); border-radius: 2px; }
+.replay-message-slots [data-filled="true"] { border-color: var(--teal); background: var(--teal); }
+.replay-diagram-frame[data-layout="vertical"] .replay-message-slots { justify-content: flex-start; }
 .replay-event-token circle { fill: var(--teal); stroke: var(--bg); stroke-width: 1.5; }
 .replay-event-token path { fill: none; stroke: var(--bg); stroke-width: 1.4; stroke-linejoin: round; }
-.replay-store > rect { fill: var(--bg); stroke: var(--line); }
-.replay-store text { fill: var(--text); font: 11px var(--mono); }
-.replay-store .replay-store-count { fill: var(--muted); }
-.replay-diagram-frame[data-layout="vertical"] :is(.replay-node-kind, .replay-store text, .replay-edge-badge text) { font-size: 16px; }
-.replay-store-slot rect { fill: var(--panel); stroke: var(--line); }
-.replay-store-slot[data-filled="true"] rect { fill: var(--teal); stroke: var(--teal); }
-.replay-store-slot path { stroke: var(--bg); stroke-width: 1.25; }
 .replay-caption {
   min-block-size: 5.2rem;
   padding: .65rem .85rem;
@@ -175,18 +168,6 @@ thead th:first-child { width: 39%; }
 .replay-results li[data-ok="true"] { border-color: var(--teal); }
 .replay-results li[data-ok="false"] { border-color: var(--red); }
 @media (prefers-reduced-motion: reduce) { .replay-event-token { display: none; } }
-@media (prefers-reduced-motion: no-preference) {
-  .replay-crash[data-flash="true"] circle { animation: replay-crash-flash .42s ease-out; }
-  .replay-node:has(.replay-crash[data-flash="true"]) .replay-node-card { animation: replay-crash-fill .42s ease-out; }
-  .replay-store-slot[data-new="true"] rect { animation: replay-row-fill .22s ease-out both; }
-  .replay-store-slot[data-new="true"] path, .replay-store-count[data-new="true"] { animation: replay-count-in .22s ease-out both; }
-  .replay-diagram[data-travel="true"] [data-new="true"] :is(rect, path),
-  .replay-diagram[data-travel="true"] .replay-store-count[data-new="true"] { animation-delay: .76s; }
-  @keyframes replay-crash-flash { from { r: 16px; } }
-  @keyframes replay-crash-fill { from { fill: color-mix(in srgb, var(--red) 40%, var(--panel)); } }
-  @keyframes replay-row-fill { from { fill: var(--panel); stroke: var(--line); } }
-  @keyframes replay-count-in { from { opacity: 0; } }
-}
 .article-body { margin-block: 1.4rem .8rem; overflow-wrap: anywhere; }
 .article-body h2 { margin-block: 1.25em .45em; }
 .article-body h3 { margin-block: 1em .45em; }
