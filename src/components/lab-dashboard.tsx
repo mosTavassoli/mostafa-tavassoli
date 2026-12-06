@@ -1,7 +1,6 @@
 import { upstream } from "@/data/upstream";
 import type { Finding } from "@/lib/posts";
 import { CopyCommand } from "./copy-command";
-import { getVerdictCounts } from "./evidence-strip";
 import { FindingOutcome } from "./finding-card";
 
 function issueLink(finding: Finding) {
@@ -14,33 +13,6 @@ export function LabGrid() {
       <div>{Array.from({ length: 40 }, (_, index) => <span key={index} />)}</div>
       <div>{Array.from({ length: 40 }, (_, index) => <span key={index} />)}</div>
     </div>
-  );
-}
-
-export function Scoreboard({ findings }: { findings: Finding[] }) {
-  const counts = getVerdictCounts(findings);
-  const issues = upstream.filter(({ kind }) => kind === "issue");
-  const scores = [
-    { label: "Findings", value: findings.length },
-    { label: "Failures observed", value: counts["failure-found"], verdict: "failure-found" },
-    { label: "Held under test", value: counts.held, verdict: "held" },
-    { label: "Upstream reports", value: issues.length },
-    { label: "Confirmed by maintainers", value: issues.filter(({ state }) => state === "confirmed").length },
-    { label: "Fixes verified", value: upstream.filter(({ fixVerified }) => fixVerified).length },
-    { label: "Merged", value: upstream.filter(({ state }) => state === "merged").length },
-  ];
-
-  return (
-    <section className="lab-scoreboard" aria-label="Lab scoreboard">
-      <dl>
-        {scores.map(({ label, value, verdict }) => (
-          <div key={label} data-verdict={verdict}>
-            <dt>{label}</dt>
-            <dd>{value}</dd>
-          </div>
-        ))}
-      </dl>
-    </section>
   );
 }
 

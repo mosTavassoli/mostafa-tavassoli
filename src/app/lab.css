@@ -20,6 +20,8 @@
 .lab-glance-header { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .7rem; }
 .lab-glance-header h2 { font-size: 1.18rem; }
 .lab-glance-header p { margin-inline-start: auto; text-align: end; }
+.lab-glance-proof { margin-top: .55rem; color: var(--muted); font-size: .88rem; line-height: 1.45; }
+.lab-glance-proof span { color: var(--text); }
 .lab-glance-list { margin-top: .65rem; border-top: 1px solid var(--line); }
 .lab-glance-list li + li { border-top: 1px solid var(--line); }
 .lab-glance-row { display: grid; gap: .12rem .65rem; padding: .5rem .15rem; text-decoration: none; font-size: .9rem; line-height: 1.32; overflow-wrap: anywhere; }
@@ -29,12 +31,6 @@
 @media (min-width: 48rem) {
   .lab-glance-row { grid-template-columns: minmax(0, .85fr) minmax(0, 1.25fr) minmax(0, 1fr); align-items: baseline; }
 }
-
-.lab-scoreboard { padding-block: .9rem; border-block: 1px solid var(--line); }
-.lab-scoreboard dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: .45rem; }
-.lab-scoreboard dl > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: .35rem; padding: .8rem; background: var(--panel); border: 1px solid var(--line); border-radius: .4rem; }
-.lab-scoreboard dt { color: var(--muted); font-size: .84rem; line-height: 1.35; }
-.lab-scoreboard dd { color: var(--verdict-ink, var(--verdict-color, var(--text))); font: 600 clamp(1.85rem, 4vw, 2.65rem)/1 var(--mono); }
 
 .lab-case { border-top: 0; }
 .lab-case h2 { margin-bottom: .45rem; }
