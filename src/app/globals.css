@@ -311,3 +311,12 @@ h1 a:hover, h2 a:hover, h3 a:hover, .post-title:hover, .site-nav a:hover, .meta-
   html { scroll-padding-top: 4rem; }
 }
 @media print { .site-header { position: static; } }
+
+/* Career on the homepage: compact, one font, years small and aligned. */
+.career-list > li > .metadata { font-family: inherit; font-variant-numeric: tabular-nums; font-size: .82rem; color: var(--muted); }
+.career-list + .section-link a { font-size: .92rem; }
+@media (max-width: 47.99rem) {
+  .career-list { font-size: .9rem; }
+  .career-list li + li { margin-top: .15rem; }
+  .career-list > li > .metadata { font-size: .76rem; }
+}
