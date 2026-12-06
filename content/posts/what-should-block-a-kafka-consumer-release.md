@@ -1,6 +1,6 @@
 ---
 title: "What should block a Kafka consumer release?"
-date: "2026-12-08"
+date: "2026-12-06"
 format: decision
 summary: "Block releases on repeatable real-broker checks for lost records and unsafe replay, and run wider crash and timing tests on a schedule."
 tags: [kafka, testing, architecture, distributed-systems]
