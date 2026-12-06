@@ -2,7 +2,7 @@ import { upstream } from "@/data/upstream";
 import type { Finding } from "@/lib/posts";
 import { CopyCommand } from "./copy-command";
 import { getVerdictCounts } from "./evidence-strip";
-import { VerdictBadge } from "./finding-card";
+import { FindingOutcome } from "./finding-card";
 
 function issueLink(finding: Finding) {
   return finding.links.find(({ url }) => /\/issues\/\d+\/?$/.test(new URL(url).pathname));
@@ -59,7 +59,7 @@ export function CaseFile({ finding }: { finding: Finding }) {
         <div><dt className="metadata">Before</dt><dd>{before}</dd></div>
         <div><dt className="metadata"><span aria-hidden="true">→</span>After</dt><dd>{after}</dd></div>
       </dl>
-      <VerdictBadge verdict={finding.verdict} />
+      <FindingOutcome finding={finding} />
       <p className="limits">{finding.limits}</p>
       <div className="lab-terminal">
         <p className="lab-label">Reproduce</p>
@@ -87,7 +87,7 @@ export function FindingsLedger({ findings }: { findings: Finding[] }) {
             <tr>
               <th scope="col">System</th>
               <th scope="col">What was tested</th>
-              <th scope="col">Verdict</th>
+              <th scope="col">Outcome</th>
               <th scope="col">Upstream</th>
               <th scope="col">Link</th>
             </tr>
@@ -99,7 +99,7 @@ export function FindingsLedger({ findings }: { findings: Finding[] }) {
                 <tr key={finding.slug}>
                   <th scope="row">{finding.system ?? "—"}</th>
                   <td data-label="Tested">{finding.summary}</td>
-                  <td data-label="Verdict"><VerdictBadge verdict={finding.verdict} /></td>
+                  <td data-label="Outcome"><FindingOutcome finding={finding} /></td>
                   <td data-label="Upstream">{issue ? <a href={issue.url}>{issue.label}</a> : "—"}</td>
                   <td data-label=""><a href={`/writing/${finding.slug}`} aria-label={`Read finding: ${finding.title}`}>Read finding</a></td>
                 </tr>

@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { siteTitle } from "@/data/site";
-import { formatLabels, verdictLabels } from "@/data/taxonomy";
+import { formatLabels } from "@/data/taxonomy";
 import type { PostSummary } from "@/lib/posts";
 
 export const shareSize = { width: 1200, height: 630 };
@@ -39,7 +39,7 @@ export async function shareImage(post?: PostSummary) {
         </div>
         {finding && (
           <div style={{ display: "flex", flexDirection: "column", marginTop: 26, fontFamily: "Fragment Mono" }}>
-            <div style={{ fontSize: 28, color: verdictColor }}>{verdictLabels[finding.verdict]}</div>
+            <div style={{ fontSize: 28, color: verdictColor }}>{finding.outcomeText}</div>
             <div style={{ display: "block", marginTop: 10, fontSize: 20, color: colors.muted, lineClamp: 2, overflow: "hidden" }}>
               {finding.limits}
             </div>

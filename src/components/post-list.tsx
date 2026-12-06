@@ -1,6 +1,6 @@
 import { formatLabels, tagLabels } from "@/data/taxonomy";
 import type { PostSummary } from "@/lib/posts";
-import { VerdictBadge } from "./finding-card";
+import { FindingOutcome } from "./finding-card";
 
 export function TagLinks({ tags }: { tags: PostSummary["tags"] }) {
   return (
@@ -21,7 +21,7 @@ export function PostList({ posts, compact = false }: { posts: PostSummary[], com
           <div className="entry-meta">
             <time className="metadata" dateTime={post.date}>{post.date}</time>
             <a className="metadata" href={`/writing/format/${post.format}`}>{formatLabels[post.format]}</a>
-            {!compact && post.format === "finding" && <VerdictBadge verdict={post.verdict} />}
+            {!compact && post.format === "finding" && <FindingOutcome finding={post} />}
           </div>
         </li>
       ))}

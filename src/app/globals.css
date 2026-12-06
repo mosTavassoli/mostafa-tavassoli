@@ -40,7 +40,6 @@ h3 { font-size: 1.22rem; }
 [data-verdict="held"] { --verdict-color: var(--teal); }
 [data-verdict="inconclusive"] { --verdict-color: var(--muted); }
 .event-stream span[data-verdict] { background: var(--verdict-color); }
-.stream-legend { display: block; font-size: .88rem; }
 
 .home-section { padding-block: 1.85rem; border-top: 1px solid var(--line); }
 .home-section h2 { margin-bottom: 1rem; }
@@ -50,7 +49,8 @@ h3 { font-size: 1.22rem; }
 .badge { display: inline-block; padding: .08rem .55rem; border: 1px solid var(--line); border-radius: 99px; color: var(--muted); font-size: .8rem; font-weight: 600; }
 .badge[data-outcome="reproduced"] { color: var(--text); }
 .badge[data-outcome="not-reproduced"] { color: var(--teal); }
-.badge.verdict { color: var(--verdict-color); }
+.finding-outcome { display: inline-flex; align-items: flex-start; gap: .4em; color: var(--verdict-ink, var(--verdict-color)); font-size: .9rem; }
+.finding-outcome-dot { flex: none; width: .42rem; height: .42rem; margin-top: .52em; border-radius: 50%; background: currentColor; }
 .evidence-links { font-size: .92rem; color: var(--muted); }
 .section-link, .bio .links { margin-top: .7rem; }
 .bio { padding-bottom: 3rem; }

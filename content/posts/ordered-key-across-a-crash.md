@@ -7,6 +7,7 @@ series: "Kafka under failure"
 project: streamjack
 summary: "The replacement received the unfinished record in every scheduled attempt, and the next record for the same key never started early."
 outcome: not-reproduced
+outcomeText: "Key order kept after crash"
 verdict: held
 shortName: "Ordered key"
 system: "SmallRye 5.0.0-RC2 ordered=key"

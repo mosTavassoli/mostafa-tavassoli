@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { EvidenceStrip } from "@/components/evidence-strip";
 import { FailureReplay } from "@/components/failure-replay";
-import { EvidenceLinks, OutcomeBadge, VerdictBadge } from "@/components/finding-card";
+import { EvidenceLinks, FindingOutcome, OutcomeBadge } from "@/components/finding-card";
 import { TagLinks } from "@/components/post-list";
 import { siteName, siteUrl } from "@/data/site";
 import { formatLabels } from "@/data/taxonomy";
@@ -49,7 +49,7 @@ export default async function PostPage({ params }: PageProps<"/writing/[slug]">)
         <div className="entry-meta">
           <time className="metadata" dateTime={post.date}>{post.date}</time>
           <a className="metadata" href={`/writing/format/${post.format}`}>{formatLabels[post.format]}</a>
-          {post.format === "finding" && <><OutcomeBadge outcome={post.outcome} /><VerdictBadge verdict={post.verdict} /></>}
+          {post.format === "finding" && <><OutcomeBadge outcome={post.outcome} /><FindingOutcome finding={post} /></>}
         </div>
         <h1>
           {post.title}
@@ -61,7 +61,7 @@ export default async function PostPage({ params }: PageProps<"/writing/[slug]">)
         <TagLinks tags={post.tags} />
       </header>
       {post.replay && <FailureReplay replay={post.replay} />}
-      {!post.replay && post.format === "finding" && post.outcome === "reproduced" && <EvidenceStrip verdict={post.verdict} />}
+      {!post.replay && post.format === "finding" && post.outcome === "reproduced" && <EvidenceStrip finding={post} />}
       <div className="article-body" dangerouslySetInnerHTML={{ __html: body }} />
       <EvidenceLinks links={post.links} />
     </article>

@@ -6,6 +6,7 @@ tags: [kafka, distributed-systems, testing, java, spring]
 series: "Kafka under failure"
 summary: "Spring Kafka's default synchronous share-container path logged nothing when a commit returned a per-partition failure."
 outcome: reproduced
+outcomeText: "Ack failures not logged"
 verdict: failure-found
 shortName: "Silent ack failures"
 system: "Spring for Apache Kafka 4.2.0"

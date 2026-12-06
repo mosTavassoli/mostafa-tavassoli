@@ -11,6 +11,7 @@ tags: [kafka, databases, distributed-systems, testing]
 series: "Patterns under failure"
 project: streamjack
 outcome: reproduced
+outcomeText: "Naive lost event · Outbox duplicate, no loss"
 verdict: failure-found
 failureLine: "The database committed. The Kafka event never arrived."
 limits: "Tested: Windows host and Ubuntu CI · Kafka 4.2.1 · PostgreSQL 17.11 · one partition · one active relay · deliberate crash points"

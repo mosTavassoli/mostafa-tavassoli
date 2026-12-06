@@ -1,4 +1,3 @@
-import { verdictLabels } from "@/data/taxonomy";
 import type { Finding, PostSummary } from "@/lib/posts";
 
 const outcomeLabels = {
@@ -11,8 +10,11 @@ export function OutcomeBadge({ outcome }: { outcome: Finding["outcome"] }) {
   return <span className="badge" data-outcome={outcome}>{outcomeLabels[outcome]}</span>;
 }
 
-export function VerdictBadge({ verdict }: { verdict: Finding["verdict"] }) {
-  return <span className="badge verdict" data-verdict={verdict}>{verdictLabels[verdict]}</span>;
+export function FindingOutcome({ finding }: { finding: Pick<Finding, "outcomeText" | "verdict"> }) {
+  return <span className="finding-outcome" data-verdict={finding.verdict}>
+    <span className="finding-outcome-dot" aria-hidden="true" />
+    <span>{finding.outcomeText}</span>
+  </span>;
 }
 
 export function EvidenceLinks({ links }: { links: PostSummary["links"] }) {
@@ -31,7 +33,7 @@ export function FindingCard({ post }: { post: Finding }) {
       <p>{post.summary}</p>
       <div className="entry-meta">
         <OutcomeBadge outcome={post.outcome} />
-        <VerdictBadge verdict={post.verdict} />
+        <FindingOutcome finding={post} />
       </div>
       <p className="limits">{post.limits}</p>
       <EvidenceLinks links={post.links} />

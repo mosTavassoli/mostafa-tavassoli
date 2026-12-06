@@ -1,4 +1,4 @@
-import { TheStream } from "@/components/evidence-strip";
+import { FindingsGlance } from "@/components/findings-glance";
 import { CaseFile, FindingsLedger, LabGrid, Scoreboard } from "@/components/lab-dashboard";
 import { PostList } from "@/components/post-list";
 import { experiences, siteDescription, siteName, siteTitle } from "@/data/site";
@@ -45,7 +45,7 @@ export default function Home() {
             </li>}
           </ul>}
         </div>
-        <TheStream findings={findings.toReversed()} />
+        <FindingsGlance findings={findings} />
       </section>
 
       <Scoreboard findings={findings} />

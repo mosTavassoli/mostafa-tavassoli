@@ -7,6 +7,7 @@ series: "Kafka under failure"
 project: streamjack
 summary: "A blocked consumer thread let one record reach its five-delivery limit even though deduplication prevented repeated side effects."
 outcome: reproduced
+outcomeText: "Same record delivered 5×"
 verdict: failure-found
 limits: "Tested: plain Kafka client and SmallRye share groups · slow scripted handler"
 featured: true

@@ -25,13 +25,14 @@ links:
   at least one taxonomy tag, a body, a `links` list (`[]` if none), and a
   `format`: `finding`, `deep-dive`, `decision`, `note`, or `log`.
 - Findings also need `outcome` (`reproduced`, `not-reproduced`, or `inconclusive`),
-  `verdict` (`failure-found`, `held`, or `inconclusive`), and `limits`. The
-  verdict describes what the result means and sets the bar color in The Stream.
+  `verdict` (`failure-found`, `held`, or `inconclusive`), `limits`, and
+  `outcomeText`: a plain-language result of at most 45 characters. The verdict
+  sets the outcome marker color in Findings at a glance and other listings.
   Credit the fix author separately from the verifier.
 - Use optional `featured: true` to feature a post, `series` to name a series,
   and `project` to reference an existing project slug. `failureLine` is only
   for `failure-found`; it appears in red under the title.
-- Findings may set `shortName` for The Stream and `system` for the findings
+- Findings may set `shortName` for Findings at a glance and `system` for the findings
   ledger. The first featured finding may set `caseFile` with three single-line
   strings: `before`, `after`, and `reproduce`. Use only recorded results and
   a reproduction command that belongs to the finding.

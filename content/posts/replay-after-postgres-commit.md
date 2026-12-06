@@ -7,6 +7,7 @@ series: "Kafka under failure"
 project: streamjack
 summary: "Kafka redelivered the same record after a post-commit crash, but a unique key prevented a second database row."
 outcome: reproduced
+outcomeText: "One row after crash"
 verdict: held
 shortName: "PostgreSQL replay"
 system: "PostgreSQL + Kafka"
