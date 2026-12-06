@@ -7,7 +7,7 @@ import type { getReplayStatuses } from "@/lib/replay-status";
 
 type Edge = { from: number; to: number; number?: number };
 type Route = { d: string; badgeX: number; badgeY: number };
-const desktopX = (i: number) => 88 + i * 192;
+const desktopX = (i: number) => 80 + i * 160;
 const mobileY = (i: number) => 62 + i * 118;
 const mobileX = 56;
 const moveMs = 760;
@@ -17,7 +17,7 @@ function horizontalRoute(from: number, to: number): Route {
   const end = desktopX(to);
   const badgeX = (start + end) / 2;
   return to === from + 1
-    ? { d: `M${start + 49} 85 H${end - 49}`, badgeX, badgeY: 85 }
+    ? { d: `M${start + 44} 85 H${end - 44}`, badgeX, badgeY: 85 }
     : { d: `M${start} 42 C${start} 9 ${end} 9 ${end} 42`, badgeX, badgeY: 17 };
 }
 
@@ -72,12 +72,13 @@ function EventToken({ path }: { path: string }) {
   </>;
 }
 
-export function ReplayDiagram({ components, steps, position, id, statuses }: {
+export function ReplayDiagram({ components, steps, position, id, statuses, animate }: {
   components: ReplayComponent[];
   steps: ReplayStep[];
   position: number;
   id: string;
-  statuses: ReturnType<typeof getReplayStatuses>["statuses"];
+  statuses: ReturnType<typeof getReplayStatuses>;
+  animate: boolean;
 }) {
   const step = steps[position];
   const indexById = new Map(components.map((node, i) => [node.id, i]));
@@ -114,9 +115,9 @@ export function ReplayDiagram({ components, steps, position, id, statuses }: {
     const diagramId = `${id}-${layout}`;
     const route = vertical ? verticalRoute : horizontalRoute;
     const activeRoute = source !== undefined && target !== undefined ? route(source, target) : undefined;
-    const width = vertical ? 280 : desktopX(components.length - 1) + 88;
+    const width = vertical ? 280 : desktopX(components.length - 1) + 80;
     const height = vertical ? mobileY(components.length - 1) + 60 : 232;
-    const iconSize = vertical ? 58 : 86;
+    const iconSize = vertical ? 58 : 78;
 
     return (
       <div key={layout} className="replay-diagram-frame" data-layout={layout}>
@@ -152,11 +153,15 @@ export function ReplayDiagram({ components, steps, position, id, statuses }: {
               <g key={node.id} className="replay-node" data-tone={tone} data-crashed={Boolean(status?.crashed)}
                 transform={`translate(${x} ${y})`}>
                 <DiagramIcon name={node.icon} size={iconSize} x={-iconSize / 2} y={-iconSize / 2} />
+                {i === target && !activeRoute && <g className="replay-node-badge" data-crash={step.kind === "crash"}
+                  transform={`translate(${-iconSize * .55} ${-iconSize * .36})`} aria-hidden="true">
+                  <circle r="12" /><text textAnchor="middle" y="5">{position + 1}</text>
+                </g>}
                 {status?.crashed && <g className="replay-crash" transform={`translate(${iconSize * .37} ${-iconSize * .36})`} aria-hidden="true">
                   <circle r={vertical ? 11 : 14} />
                   <path d="M2-8-5 1h5l-2 7 7-10H0z" />
                 </g>}
-                <foreignObject x={vertical ? 43 : -88} y={vertical ? -28 : 53} width={176} height={86}>
+                <foreignObject x={vertical ? 43 : -77} y={vertical ? -28 : 51} width={vertical ? 176 : 154} height={86}>
                   <div className="replay-node-copy">
                     <div className="replay-node-label">{node.label}</div>
                     {status && <div className="replay-node-status">{status.text}</div>}
@@ -168,7 +173,7 @@ export function ReplayDiagram({ components, steps, position, id, statuses }: {
               </g>
             );
           })}
-          {activeRoute && <EventToken key={position} path={activeRoute.d} />}
+          {animate && activeRoute && <EventToken key={position} path={activeRoute.d} />}
         </svg>
       </div>
     );

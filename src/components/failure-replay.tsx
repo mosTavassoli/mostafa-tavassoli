@@ -5,23 +5,32 @@ import { ReplayDiagram } from "@/components/replay-diagram";
 import { getReplayStatuses } from "@/lib/replay-status";
 import type { FailureReplayData } from "@/lib/content-source.mjs";
 
+const start = { position: -1, previous: -1, animate: false };
+
 export function FailureReplay({ replay }: { replay: FailureReplayData }) {
   const id = useId();
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const [scenarioIndex, setScenarioIndex] = useState(0);
-  const [position, setPosition] = useState(-1);
+  const [{ position, previous, animate }, setCursor] = useState(start);
   const [playing, setPlaying] = useState(false);
   const { scenarios, components, title } = replay;
   const { name, steps } = scenarios[scenarioIndex];
   const step = steps[position];
   const last = steps.length - 1;
   const atEnd = position === last;
-  const { statuses, changed } = getReplayStatuses(steps, position);
+  const statuses = getReplayStatuses(steps, position);
+  const previousStatuses = getReplayStatuses(steps, previous);
+  const changes = components.flatMap(({ id, label }) => {
+    const before = previousStatuses.get(id);
+    const after = statuses.get(id);
+    return before?.text !== after?.text || before?.tone !== after?.tone
+      ? [`${label}: ${after?.text ?? "status cleared"}`] : [];
+  });
 
   useEffect(() => {
     if (!playing || position >= last) return;
     const timer = window.setTimeout(() => {
-      setPosition(position + 1);
+      setCursor({ position: position + 1, previous: position, animate: true });
       if (position + 1 === last) setPlaying(false);
     }, 2200);
     return () => window.clearTimeout(timer);
@@ -29,7 +38,7 @@ export function FailureReplay({ replay }: { replay: FailureReplayData }) {
 
   function reset() {
     setPlaying(false);
-    setPosition(-1);
+    setCursor(start);
   }
 
   function select(index: number) {
@@ -58,8 +67,13 @@ export function FailureReplay({ replay }: { replay: FailureReplayData }) {
       return;
     }
     const next = atEnd || position < 0 ? 0 : position;
-    setPosition(next);
+    if (next !== position) setCursor({ position: next, previous: position, animate: true });
     setPlaying(next < last);
+  }
+
+  function jump(next: number) {
+    setPlaying(false);
+    setCursor({ position: next, previous: position, animate: false });
   }
 
   return (
@@ -79,30 +93,57 @@ export function FailureReplay({ replay }: { replay: FailureReplayData }) {
         <div key={scenario.name} role="tabpanel" id={`${id}-panel-${index}`}
           aria-labelledby={`${id}-tab-${index}`} hidden={index !== scenarioIndex}>
           {index === scenarioIndex && <>
-            <div className="replay-controls">
-              <button type="button" onClick={play}>{playing ? "Pause" : "Play"}</button>
-              <button type="button" aria-disabled={atEnd} onClick={() => {
-                if (atEnd) return;
-                setPlaying(false);
-                setPosition(position + 1);
-              }}>Step</button>
-              <button type="button" onClick={reset}>Reset</button>
+            <div className="replay-layout">
+              <div className="replay-stage">
+                <div className="replay-controls">
+                  <button type="button" onClick={play}>{playing ? "Pause" : "Play"}</button>
+                  <button type="button" aria-disabled={atEnd} onClick={() => {
+                    if (atEnd) return;
+                    setPlaying(false);
+                    setCursor({ position: position + 1, previous: position, animate: true });
+                  }}>Step</button>
+                  <button type="button" onClick={reset}>Reset</button>
+                </div>
+                <ReplayDiagram components={components} steps={steps} position={position} id={id} statuses={statuses} animate={animate} />
+              </div>
+              <div className="replay-trace">
+                <h3 id={`${id}-trace`}>Failure trace</h3>
+                <p className="replay-trace-help">Choose any step to jump to it.</p>
+                <ol className="replay-trace-list" role="list" aria-labelledby={`${id}-trace`}>
+                  {steps.map((item, i) => {
+                    const current = i === position;
+                    const past = i < position;
+                    const crash = item.kind === "crash";
+                    return (
+                      <li key={i}>
+                        <button type="button" className="replay-trace-step" data-state={current ? "current" : past ? "past" : "future"}
+                          data-crash={crash} aria-current={current ? "step" : undefined} onClick={() => jump(i)}>
+                          <span className="replay-trace-number">{i + 1}</span>
+                          <span className="replay-trace-copy">
+                            {(current || past || crash) && <span className="replay-trace-markers">
+                              {current && <span className="replay-trace-current">You are here</span>}
+                              {past && <span><span aria-hidden="true">✓</span><span className="sr-only">Completed</span></span>}
+                              {crash && <span className="replay-trace-crash"><span aria-hidden="true">⚡&#xfe0e;</span> Crash</span>}
+                            </span>}
+                            <span>{item.caption}</span>
+                            {current && item.outcomes && <span className="replay-results">
+                              {item.outcomes.map((outcome, j) => <span key={j} data-ok={outcome.ok}>{outcome.label}</span>)}
+                            </span>}
+                          </span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ol>
+              </div>
             </div>
-            <ReplayDiagram components={components} steps={steps} position={position} id={id} statuses={statuses} />
-            <div className="replay-caption" aria-live="polite" aria-atomic="true">
+            <div className="sr-only" aria-live="polite" aria-atomic="true">
               {step ? <>
-                <p className="metadata">Step {position + 1} of {steps.length}{step.kind === "crash" && " · Crash"}</p>
+                <p>Step {position + 1} of {steps.length}{step.kind === "crash" && " · Crash"}</p>
                 <p>{step.caption}</p>
-                {changed.length > 0 && <p className="sr-only">
-                  {components.filter(({ id }) => changed.includes(id)).map(({ id, label }) => `${label}: ${statuses.get(id)?.text}`).join("; ")}.
-                </p>}
-                {step.outcomes && <ul className="replay-results" aria-label="Outcomes">
-                  {step.outcomes.map((outcome, i) => <li key={i} data-ok={outcome.ok}>{outcome.label}</li>)}
-                </ul>}
-              </> : <>
-                <p className="metadata">{name} · {steps.length} steps</p>
-                <p>Press Play to watch once, or Step to advance at your own pace.</p>
-              </>}
+                {changes.length > 0 && <p>{changes.join("; ")}.</p>}
+                {step.outcomes && <p>{step.outcomes.map(({ label }) => label).join("; ")}.</p>}
+              </> : <p>{name}: {steps.length} steps. Ready to play.</p>}
             </div>
           </>}
         </div>
