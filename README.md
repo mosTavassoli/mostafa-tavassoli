@@ -50,3 +50,7 @@ provides free hosting and a `*.vercel.app` address. A purchased domain is option
    settings at their defaults. No environment variables are required.
 3. Choose **Deploy**. Vercel will show the assigned URL and automatically
    redeploy when `main` changes.
+
+The NEW/NOW strip expires at build time. The daily GitHub Actions workflow
+rebuilds at 03:17 UTC using the `VERCEL_DEPLOY_HOOK` repository secret; it can
+also be run manually.

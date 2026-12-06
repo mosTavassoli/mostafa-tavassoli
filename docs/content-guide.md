@@ -136,7 +136,8 @@ after that date; validation warns when it is older. `/now` always shows the
 entire file, including the date.
 
 Both limits use the UTC calendar date at build time. Vercel rebuilds on pushes
-to `main`; with no deploy-hook secret configured, there is no timed rebuild.
+to `main`, and the daily GitHub Actions workflow triggers a rebuild at
+03:17 UTC through the `VERCEL_DEPLOY_HOOK` repository secret.
 
 Run `npm run validate` before publishing. CI also validates as part of lint.
 

@@ -1,0 +1,25 @@
+name: Daily Vercel rebuild
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Trigger Vercel deploy hook
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::error::VERCEL_DEPLOY_HOOK is not configured."
+            exit 1
+          fi
+          if ! curl -fsS -X POST "$HOOK" > /dev/null 2>&1; then
+            echo "::error::Vercel deploy hook request failed."
+            exit 1
+          fi
