@@ -12,6 +12,30 @@ outcome: reproduced
 verdict: failure-found
 failureLine: "The database committed. The Kafka event never arrived."
 limits: "Tested: Windows host and Ubuntu CI · Kafka 4.2.1 · PostgreSQL 17.11 · one partition · one active relay · deliberate crash points"
+replay:
+  title: "Failure replay: lost versus duplicated events"
+  lanes: ["Service", "PostgreSQL", "Relay", "Kafka"]
+  scenarios:
+    - name: "Naive dual write"
+      steps:
+        - { label: "Request", lane: "Service", kind: move, text: "The request worker starts the naive dual write." }
+        - { label: "Commit", lane: "PostgreSQL", kind: move, text: "PostgreSQL commits the business row." }
+        - { label: "Worker killed", lane: "Service", kind: crash, text: "The worker is killed after commit but before the Kafka send." }
+        - { label: "row ✓", lane: "PostgreSQL", kind: result, ok: true, text: "The committed business row survives." }
+        - { label: "event ✗", lane: "Kafka", kind: result, ok: false, text: "The row is present, but the Kafka event is lost." }
+    - name: "Outbox"
+      steps:
+        - { label: "Request", lane: "Service", kind: move, text: "The request worker uses the outbox." }
+        - { label: "Commit", lane: "PostgreSQL", kind: move, text: "PostgreSQL commits the business row and pending outbox entry in the same transaction." }
+        - { label: "Worker killed", lane: "Service", kind: crash, text: "The worker is killed at the same post-commit crash point." }
+        - { label: "Relay starts", lane: "Relay", kind: move, text: "The relay starts and publishes the pending event." }
+        - { label: "event ✓ (once)", lane: "Kafka", kind: result, ok: true, text: "At the worker crash point, Kafka receives one event." }
+        - { label: "Relay crash after ack: separate trial", lane: "Relay", kind: move, text: "In a separate trial, the relay sends the pending event." }
+        - { label: "Kafka acknowledges", lane: "Kafka", kind: move, text: "Kafka acknowledges the send." }
+        - { label: "Relay killed", lane: "Relay", kind: crash, text: "The relay is killed before marking the outbox entry sent." }
+        - { label: "Relay restarts", lane: "Relay", kind: move, text: "A replacement relay starts." }
+        - { label: "Relay sends again", lane: "Relay", kind: move, text: "The replacement publishes the same event again." }
+        - { label: "event ×2", lane: "Kafka", kind: result, ok: false, text: "The two records have different Kafka offsets: a duplicate publish, not a lost event." }
 links:
   - { label: "Results", url: "https://github.com/mosTavassoli/streamjack/blob/main/docs/outbox-results.md" }
   - { label: "Pre-registered plan", url: "https://github.com/mosTavassoli/streamjack/blob/main/docs/outbox-plan.md" }

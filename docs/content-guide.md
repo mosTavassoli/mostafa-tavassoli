@@ -53,6 +53,29 @@ links:
 7. During an audit, preserve facts, numbers, versions, statuses, names, and
    links. Don't add claims to fill out a format.
 
+## Add a failure replay
+
+Findings and deep dives can include optional `replay` front matter. The player
+appears after the header and waits for the reader to press Play or Step. Keep
+the evidence and conclusions in the article as well.
+
+```yaml
+replay:
+  title: "Failure replay"
+  lanes: ["Service", "Kafka"]
+  scenarios:
+    - name: "Missed send"
+      steps:
+        - { label: "Worker killed", lane: "Service", kind: crash, text: "The worker is killed before sending." }
+        - { label: "event ✗", lane: "Kafka", kind: result, ok: false, text: "The event is missing." }
+```
+
+Use unique lane labels and scenario names, with at least one lane, scenario, and
+step per scenario. Each step references a lane by its exact label and uses
+`move`, `crash`, or `result`. Consecutive result steps show their labels together
+as chips. Name outcomes in the label and text rather than relying on `ok`,
+which is optional and only sets the chip's accent.
+
 ## Shapes by format
 
 - **Finding:** Question → Answer → What I did → What I saw → What to do →

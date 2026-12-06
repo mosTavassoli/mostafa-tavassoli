@@ -90,6 +90,58 @@ thead th:first-child { width: 39%; }
 .evidence-strip { padding: .85rem 1rem; margin-top: 1rem; background: var(--panel); border: 1px solid var(--line); border-radius: .6rem; }
 .evidence-strip .event-stream { max-width: 9rem; margin: 0 0 .45rem; }
 .evidence-strip .event-stream span { height: .3rem; }
+.failure-replay {
+  margin-top: 1rem;
+  padding: clamp(.85rem, 3vw, 1.25rem);
+  border: 1px solid var(--line);
+  border-radius: .6rem;
+  background: var(--panel);
+  font-size: .94rem;
+  overflow-wrap: anywhere;
+}
+.failure-replay h2 { font-size: 1.22rem; }
+.replay-tabs, .replay-controls, .replay-results { display: flex; flex-wrap: wrap; gap: .5rem; }
+.replay-tabs, .replay-controls, .replay-lanes, .replay-status { margin-top: .75rem; }
+.failure-replay button {
+  max-inline-size: 100%;
+  min-block-size: 2.75rem;
+  padding: .3rem .7rem;
+  border: 1px solid var(--muted);
+  border-radius: .4rem;
+  background: var(--bg);
+  text-align: start;
+  cursor: pointer;
+}
+.failure-replay button[aria-selected="true"] { border-color: var(--teal); box-shadow: inset 0 -3px var(--teal); }
+.failure-replay button[aria-disabled="true"] { color: var(--muted); cursor: default; }
+.failure-replay button:not([aria-disabled="true"]):hover { border-color: var(--teal); }
+.replay-lanes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr)); gap: .5rem; }
+.replay-lanes li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .35rem;
+  min-inline-size: 0;
+  padding: .25rem .55rem;
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+  color: var(--muted);
+  background: var(--bg);
+}
+.replay-lanes li[data-active="true"] { --marker: var(--teal); border-color: var(--marker); color: var(--text); }
+.replay-lanes li[data-kind="crash"] { --marker: var(--red); }
+.replay-token { flex: 0 0 auto; color: var(--marker); font: 700 1rem/1 var(--mono); }
+.replay-status { min-block-size: 4.5rem; }
+.replay-step-label { font-weight: 650; }
+.replay-results { margin-block: .2rem .35rem; }
+.replay-results li { padding: .12rem .55rem; border: 1px solid var(--muted); border-radius: 99px; font-weight: 650; }
+.replay-results li[data-ok="true"] { border-color: var(--teal); }
+.replay-results li[data-ok="false"] { border-color: var(--red); }
+@media (max-width: 400px) { .replay-lanes { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: no-preference) {
+  .replay-token { animation: replay-token-in .18s ease-out; }
+  @keyframes replay-token-in { from { opacity: 0; transform: translateX(-.35rem); } }
+}
 .article-body { margin-block: 1.4rem .8rem; overflow-wrap: anywhere; }
 .article-body h2 { margin-block: 1.25em .45em; }
 .article-body h3 { margin-block: 1em .45em; }

@@ -9,7 +9,9 @@ import { formats, tags, verdictLabels } from "../data/taxonomy.ts";
 /** @typedef {keyof typeof verdictLabels} Verdict */
 /** @typedef {typeof formats[number]} Format */
 /** @typedef {typeof tags[number]} Tag */
-/** @typedef {{title: string, date: string, summary: string, links: EvidenceLink[], tags: Tag[], series?: string, project?: string, featured?: boolean}} Common */
+/** @typedef {{label: string, lane: string, kind: "move" | "crash" | "result", text: string, ok?: boolean}} ReplayStep */
+/** @typedef {{title: string, lanes: string[], scenarios: {name: string, steps: ReplayStep[]}[]}} FailureReplayData */
+/** @typedef {{title: string, date: string, summary: string, links: EvidenceLink[], tags: Tag[], series?: string, project?: string, featured?: boolean, replay?: FailureReplayData}} Common */
 /** @typedef {{before: string, after: string, reproduce: string}} CaseFile */
 /** @typedef {Common & ({format: Exclude<Format, "finding">} | {format: "finding", outcome: Outcome, verdict: Verdict, limits: string, failureLine?: string, shortName?: string, system?: string, caseFile?: CaseFile})} PostData */
 /** @typedef {{title: string, summary: string, status: "active" | "paused" | "archived", repo: string, tags: Tag[], order: number}} ProjectData */
@@ -17,7 +19,7 @@ import { formats, tags, verdictLabels } from "../data/taxonomy.ts";
 const root = join(process.cwd(), "content");
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const dashboardFields = ["shortName", "system", "caseFile"];
-const postFields = ["title", "date", "format", "summary", "tags", "series", "project", "featured", "links", "outcome", "verdict", "limits", "failureLine", ...dashboardFields];
+const postFields = ["title", "date", "format", "summary", "tags", "series", "project", "featured", "links", "outcome", "verdict", "limits", "failureLine", "replay", ...dashboardFields];
 const projectFields = ["title", "summary", "status", "repo", "tags", "order"];
 
 function hasText(value) {
@@ -47,6 +49,40 @@ function isDate(value) {
 function validTags(value) {
   return Array.isArray(value) && value.length > 0 && new Set(value).size === value.length
     && value.every((tag) => tags.includes(tag));
+}
+
+function hasFields(value, required, optional = []) {
+  return value && typeof value === "object" && !Array.isArray(value)
+    && required.every((key) => Object.hasOwn(value, key))
+    && Object.keys(value).every((key) => required.includes(key) || optional.includes(key));
+}
+
+function validateReplay(replay, fail) {
+  if (!hasFields(replay, ["title", "lanes", "scenarios"]) || !isSingleLine(replay.title)) {
+    fail("replay must contain a nonempty single-line title, lanes, and scenarios");
+  }
+  const { lanes, scenarios } = replay;
+  if (!Array.isArray(lanes) || !lanes.length || !lanes.every(isSingleLine) || new Set(lanes).size !== lanes.length) {
+    fail("replay.lanes must be a nonempty list of unique single-line labels");
+  }
+  if (!Array.isArray(scenarios) || !scenarios.length) fail("replay.scenarios must be a nonempty list");
+  const names = new Set();
+  for (const [i, scenario] of scenarios.entries()) {
+    const path = `replay.scenarios[${i}]`;
+    if (!hasFields(scenario, ["name", "steps"]) || !isSingleLine(scenario.name) || names.has(scenario.name)) {
+      fail(`${path} must have a unique single-line name and steps`);
+    }
+    names.add(scenario.name);
+    if (!Array.isArray(scenario.steps) || !scenario.steps.length) fail(`${path}.steps must be a nonempty list`);
+    for (const [j, step] of scenario.steps.entries()) {
+      if (!hasFields(step, ["label", "lane", "kind", "text"], ["ok"])
+        || !isSingleLine(step.label) || !isSingleLine(step.text) || !lanes.includes(step.lane)
+        || !["move", "crash", "result"].includes(step.kind)
+        || (Object.hasOwn(step, "ok") && typeof step.ok !== "boolean")) {
+        fail(`${path}.steps[${j}] requires a label, a listed lane, kind (move/crash/result), text, and optional boolean ok`);
+      }
+    }
+  }
 }
 
 function listFiles(directory) {
@@ -93,6 +129,10 @@ export function readPostFile(file) {
   if ("featured" in data && typeof data.featured !== "boolean") fail("featured must be a boolean");
   if ("project" in data && (!hasText(data.project) || !slugPattern.test(data.project)
     || !listProjectFiles().includes(`${data.project}.md`))) fail("project must reference an existing project slug");
+  if ("replay" in data) {
+    if (data.format !== "finding" && data.format !== "deep-dive") fail("replay is only for findings and deep dives");
+    validateReplay(data.replay, fail);
+  }
   if (data.format === "finding") {
     if (!["reproduced", "not-reproduced", "inconclusive"].includes(data.outcome)) fail("finding requires a valid outcome");
     if (!Object.hasOwn(verdictLabels, data.verdict)) fail("finding requires a valid verdict");

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { EvidenceStrip } from "@/components/evidence-strip";
+import { FailureReplay } from "@/components/failure-replay";
 import { EvidenceLinks, OutcomeBadge, VerdictBadge } from "@/components/finding-card";
 import { TagLinks } from "@/components/post-list";
 import { siteName, siteUrl } from "@/data/site";
@@ -59,6 +60,7 @@ export default async function PostPage({ params }: PageProps<"/writing/[slug]">)
         {project && <p className="metadata entry-detail">Project: <a href={`/projects/${project.slug}`}>{project.title}</a></p>}
         <TagLinks tags={post.tags} />
       </header>
+      {post.replay && <FailureReplay replay={post.replay} />}
       {post.format === "finding" && post.outcome === "reproduced" && <EvidenceStrip verdict={post.verdict} />}
       <div className="article-body" dangerouslySetInnerHTML={{ __html: body }} />
       <EvidenceLinks links={post.links} />
