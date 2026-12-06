@@ -1,13 +1,8 @@
 # Mostafa Tavassoli — Personal website
 
-Systems, tested and explained. Mostafa Tavassoli’s writing, experiments, projects, and CV. Kafka is the current focus.
-
-## Stack
-
-- Next.js App Router
-- TypeScript
-- Tailwind CSS v4
-- Markdown writing with `gray-matter` and `remark`
+**Systems, tested and explained.** Mostafa Tavassoli’s writing, findings, projects,
+and CV cover Kafka, distributed systems, and AI agents under failure.
+[Visit the site](https://mostafatavassoli.com).
 
 ## Development
 
@@ -17,19 +12,18 @@ npm run dev
 ```
 
 Use Node.js 22.18+ and open [http://localhost:3000](http://localhost:3000).
+The site uses Next.js, TypeScript, Tailwind CSS, and Markdown.
 
 ## Content
 
-- Pages: `src/app`
-- Career, profiles, and canonical site URL: `src/data/site.ts`
-- Upstream reports: `src/data/upstream.ts`
-- Writing and logs: `content/posts/*.md`; projects: `content/projects/*.md`; current focus: `content/now.md`
-- See the [content guide](docs/content-guide.md) for all content and taxonomy changes.
-- `/writing` has static format and topic filters, `/feed.xml` is the RSS feed, and `/cv` has a one-page print layout.
-- `/findings` lists tested systems, outcomes, limits, and upstream status, with static filters by system family.
-- `/notes` and `/notes/<slug>` redirect permanently to their `/writing` equivalents; `/about` and `/work` redirect home.
-- Agent guidance: `AGENTS.md`
-- Architecture and content guidance: `docs`
+- **Post:** Add a Markdown file to `content/posts/` with title, date, format,
+  summary, tags, and links. Findings also record the outcome and test limits;
+  they can include an interactive replay. Browse `/writing` or `/findings`.
+- **Project:** Add a Markdown file to `content/projects/` with title, summary,
+  status, repository URL, tags, and display order.
+- **Now:** Edit `content/now.md` and set `Updated: YYYY-MM-DD`.
+- See the [content guide](docs/content-guide.md) for field examples and
+  `src/data/upstream.ts` for upstream issue and fix status.
 
 ## Quality checks
 
@@ -41,16 +35,9 @@ npm run build
 
 ## Deploy on Vercel
 
-For a personal portfolio, [Vercel Hobby](https://vercel.com/docs/plans/hobby)
-provides free hosting and a `*.vercel.app` address. A purchased domain is optional.
+Import the GitHub repo with the **Next.js** preset and default build settings.
+Vercel deploys changes to `main`.
 
-1. In Vercel, choose **Add New → Project** and import
-   `mosTavassoli/mostafa-tavassoli` from GitHub.
-2. Use the **Next.js** framework preset and leave the root directory and build
-   settings at their defaults. No environment variables are required.
-3. Choose **Deploy**. Vercel will show the assigned URL and automatically
-   redeploy when `main` changes.
-
-The NEW/NOW strip expires at build time. The daily GitHub Actions workflow
-rebuilds at 03:17 UTC using the `VERCEL_DEPLOY_HOOK` repository secret; it can
-also be run manually.
+The homepage **NEW** highlight expires after 14 days; **NOW** expires after 60.
+Both are evaluated at build time. `daily-rebuild.yml` triggers Vercel at 03:17 UTC
+using the `VERCEL_DEPLOY_HOOK` Actions secret and can also be run manually.
