@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
-import type { FailureReplayData, ReplayStep } from "@/lib/content-source.mjs";
+import { ReplayDiagram } from "@/components/replay-diagram";
+import type { FailureReplayData } from "@/lib/content-source.mjs";
 
 export function FailureReplay({ replay }: { replay: FailureReplayData }) {
   const id = useId();
@@ -9,15 +10,11 @@ export function FailureReplay({ replay }: { replay: FailureReplayData }) {
   const [scenarioIndex, setScenarioIndex] = useState(0);
   const [position, setPosition] = useState(-1);
   const [playing, setPlaying] = useState(false);
-  const { scenarios, lanes, title } = replay;
+  const { scenarios, components, title } = replay;
   const { name, steps } = scenarios[scenarioIndex];
   const step = steps[position];
   const last = steps.length - 1;
   const atEnd = position === last;
-  const results: (ReplayStep & { index: number })[] = [];
-  for (let i = position; i >= 0 && steps[i].kind === "result"; i--) {
-    results.unshift({ ...steps[i], index: i });
-  }
 
   useEffect(() => {
     if (!playing || position >= last) return;
@@ -89,24 +86,18 @@ export function FailureReplay({ replay }: { replay: FailureReplayData }) {
               }}>Step</button>
               <button type="button" onClick={reset}>Reset</button>
             </div>
-            <ul className="replay-lanes" aria-label="Replay lanes">
-              {lanes.map((lane) => (
-                <li key={lane} data-active={step?.lane === lane} data-kind={step?.lane === lane ? step.kind : undefined}>
-                  {lane}
-                  {step?.lane === lane && <span key={position} className="replay-token" aria-hidden="true">
-                    {step.kind === "crash" ? "×" : "●"}
-                  </span>}
-                </li>
-              ))}
-            </ul>
-            <div className="replay-status" aria-live="polite" aria-atomic="true">
+            <ReplayDiagram components={components} steps={steps} position={position} id={id} />
+            <div className="replay-caption" aria-live="polite" aria-atomic="true">
               {step ? <>
-                <p className="metadata">Step {position + 1} of {steps.length} · {step.lane}{step.kind === "crash" && " · Crash"}</p>
-                {results.length ? <ul className="replay-results" aria-label="Outcomes">
-                  {results.map((result) => <li key={result.index} data-ok={result.ok}>{result.label}</li>)}
-                </ul> : <p className="replay-step-label">{step.label}</p>}
-                <p>{step.text}</p>
-              </> : <p>{name}: choose Play or Step to start.</p>}
+                <p className="metadata">Step {position + 1} of {steps.length}{step.kind === "crash" && " · Crash"}</p>
+                <p>{step.caption}</p>
+                {step.outcomes && <ul className="replay-results" aria-label="Outcomes">
+                  {step.outcomes.map((outcome, i) => <li key={i} data-ok={outcome.ok}>{outcome.label}</li>)}
+                </ul>}
+              </> : <>
+                <p className="metadata">{name} · {steps.length} steps</p>
+                <p>Press Play to watch once, or Step to advance at your own pace.</p>
+              </>}
             </div>
           </>}
         </div>

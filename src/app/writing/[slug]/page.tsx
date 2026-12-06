@@ -61,7 +61,7 @@ export default async function PostPage({ params }: PageProps<"/writing/[slug]">)
         <TagLinks tags={post.tags} />
       </header>
       {post.replay && <FailureReplay replay={post.replay} />}
-      {post.format === "finding" && post.outcome === "reproduced" && <EvidenceStrip verdict={post.verdict} />}
+      {!post.replay && post.format === "finding" && post.outcome === "reproduced" && <EvidenceStrip verdict={post.verdict} />}
       <div className="article-body" dangerouslySetInnerHTML={{ __html: body }} />
       <EvidenceLinks links={post.links} />
     </article>

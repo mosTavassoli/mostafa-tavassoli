@@ -14,28 +14,60 @@ failureLine: "The database committed. The Kafka event never arrived."
 limits: "Tested: Windows host and Ubuntu CI · Kafka 4.2.1 · PostgreSQL 17.11 · one partition · one active relay · deliberate crash points"
 replay:
   title: "Failure replay: lost versus duplicated events"
-  lanes: ["Service", "PostgreSQL", "Relay", "Kafka"]
+  components:
+    - { id: service, label: "Service", icon: service, kind: process }
+    - { id: postgres, label: "PostgreSQL", icon: postgresql, kind: database, tables: ["orders", "outbox"] }
+    - { id: relay, label: "Relay", icon: relay, kind: process }
+    - { id: kafka, label: "Kafka", icon: apachekafka, kind: broker, topics: ["orders"] }
+    - { id: consumer, label: "Consumer", icon: consumer, kind: process }
   scenarios:
     - name: "Naive dual write"
       steps:
-        - { label: "Request", lane: "Service", kind: move, text: "The request worker starts the naive dual write." }
-        - { label: "Commit", lane: "PostgreSQL", kind: move, text: "PostgreSQL commits the business row." }
-        - { label: "Worker killed", lane: "Service", kind: crash, text: "The worker is killed after commit but before the Kafka send." }
-        - { label: "row ✓", lane: "PostgreSQL", kind: result, ok: true, text: "The committed business row survives." }
-        - { label: "event ✗", lane: "Kafka", kind: result, ok: false, text: "The row is present, but the Kafka event is lost." }
+        - from: service
+          to: postgres
+          kind: move
+          caption: "The service handles the request and commits the business row in PostgreSQL."
+          effects: [{ component: postgres, table: "orders", add: row }]
+        - { to: service, kind: crash, caption: "The service is killed after commit but before it sends to Kafka." }
+        - to: kafka
+          kind: result
+          caption: "The committed row survives, but the consumer finds no Kafka event."
+          outcomes: [{ label: "row ✓", ok: true }, { label: "event ✗", ok: false }]
     - name: "Outbox"
       steps:
-        - { label: "Request", lane: "Service", kind: move, text: "The request worker uses the outbox." }
-        - { label: "Commit", lane: "PostgreSQL", kind: move, text: "PostgreSQL commits the business row and pending outbox entry in the same transaction." }
-        - { label: "Worker killed", lane: "Service", kind: crash, text: "The worker is killed at the same post-commit crash point." }
-        - { label: "Relay starts", lane: "Relay", kind: move, text: "The relay starts and publishes the pending event." }
-        - { label: "event ✓ (once)", lane: "Kafka", kind: result, ok: true, text: "At the worker crash point, Kafka receives one event." }
-        - { label: "Relay crash after ack: separate trial", lane: "Relay", kind: move, text: "In a separate trial, the relay sends the pending event." }
-        - { label: "Kafka acknowledges", lane: "Kafka", kind: move, text: "Kafka acknowledges the send." }
-        - { label: "Relay killed", lane: "Relay", kind: crash, text: "The relay is killed before marking the outbox entry sent." }
-        - { label: "Relay restarts", lane: "Relay", kind: move, text: "A replacement relay starts." }
-        - { label: "Relay sends again", lane: "Relay", kind: move, text: "The replacement publishes the same event again." }
-        - { label: "event ×2", lane: "Kafka", kind: result, ok: false, text: "The two records have different Kafka offsets: a duplicate publish, not a lost event." }
+        - from: service
+          to: postgres
+          kind: move
+          caption: "PostgreSQL commits the business row and the pending outbox row in the same transaction."
+          effects:
+            - { component: postgres, table: "orders", add: row }
+            - { component: postgres, table: "outbox", add: row }
+        - { to: service, kind: crash, caption: "The service is killed at the same post-commit crash point." }
+        - { from: postgres, to: relay, kind: move, caption: "The relay starts and picks up the pending outbox entry." }
+        - from: relay
+          to: kafka
+          kind: move
+          caption: "The relay publishes the pending event to Kafka."
+          effects: [{ component: kafka, topic: "orders", add: event }]
+        - { to: kafka, kind: result, caption: "After the service crash, the consumer finds exactly one event.", outcomes: [{ label: "event ✓ (once)", ok: true }] }
+        - from: relay
+          to: kafka
+          kind: move
+          reset: true
+          caption: "In a separate trial, the relay sends an event from a pending outbox row."
+          effects:
+            - { component: postgres, table: "orders", add: row }
+            - { component: postgres, table: "outbox", add: row }
+            - { component: kafka, topic: "orders", add: event }
+        - { from: kafka, to: relay, kind: move, caption: "Kafka acknowledges the relay’s send." }
+        - { to: relay, kind: crash, caption: "The relay is killed after Kafka acknowledges the send but before it marks the outbox entry sent." }
+        - { to: relay, kind: move, caption: "A replacement relay starts and finds the entry still pending." }
+        - from: relay
+          to: kafka
+          kind: move
+          caption: "The replacement relay publishes the same event again."
+          effects: [{ component: kafka, topic: "orders", add: event }]
+        - { to: kafka, kind: result, caption: "The consumer finds two copies at different Kafka offsets: a duplicate publish, not a lost event.", outcomes: [{ label: "event ×2 · duplicate, not loss" }] }
 links:
   - { label: "Results", url: "https://github.com/mosTavassoli/streamjack/blob/main/docs/outbox-results.md" }
   - { label: "Pre-registered plan", url: "https://github.com/mosTavassoli/streamjack/blob/main/docs/outbox-plan.md" }

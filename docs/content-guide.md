@@ -62,19 +62,28 @@ the evidence and conclusions in the article as well.
 ```yaml
 replay:
   title: "Failure replay"
-  lanes: ["Service", "Kafka"]
+  components:
+    - { id: service, label: "Service", icon: service, kind: process }
+    - { id: kafka, label: "Kafka", icon: apachekafka, kind: broker, topics: ["orders"] }
   scenarios:
-    - name: "Missed send"
+    - name: "Publish"
       steps:
-        - { label: "Worker killed", lane: "Service", kind: crash, text: "The worker is killed before sending." }
-        - { label: "event ✗", lane: "Kafka", kind: result, ok: false, text: "The event is missing." }
+        - from: service
+          to: kafka
+          kind: move
+          caption: "The service publishes an event."
+          effects: [{ component: kafka, topic: "orders", add: event }]
 ```
 
-Use unique lane labels and scenario names, with at least one lane, scenario, and
-step per scenario. Each step references a lane by its exact label and uses
-`move`, `crash`, or `result`. Consecutive result steps show their labels together
-as chips. Name outcomes in the label and text rather than relying on `ok`,
-which is optional and only sets the chip's accent.
+List components in left-to-right order with unique kebab-case IDs. Kinds are
+`process`, `database` (may declare `tables`), and `broker` (may declare `topics`).
+Icons are `service`, `relay`, `consumer`, `postgresql`, and `apachekafka`.
+Each unique scenario name needs at least one `move`, `crash`, or `result` step.
+Use `to` for the component being acted on and add `from` to a move for travel
+between cards. Specify effects against a declared table (`add: row`) or topic
+(`add: event`). Use `reset: true` before the first step of a separate trial
+within a scenario to clear the diagram's accumulated state. A result can list
+`outcomes` with text labels and an optional boolean `ok` for the chip accent.
 
 ## Shapes by format
 

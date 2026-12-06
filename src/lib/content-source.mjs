@@ -9,8 +9,10 @@ import { formats, tags, verdictLabels } from "../data/taxonomy.ts";
 /** @typedef {keyof typeof verdictLabels} Verdict */
 /** @typedef {typeof formats[number]} Format */
 /** @typedef {typeof tags[number]} Tag */
-/** @typedef {{label: string, lane: string, kind: "move" | "crash" | "result", text: string, ok?: boolean}} ReplayStep */
-/** @typedef {{title: string, lanes: string[], scenarios: {name: string, steps: ReplayStep[]}[]}} FailureReplayData */
+/** @typedef {{id: string, label: string, icon: "service" | "postgresql" | "relay" | "apachekafka" | "consumer", kind: "process" | "database" | "broker", tables?: string[], topics?: string[]}} ReplayComponent */
+/** @typedef {({ table: string, add: "row" } | { topic: string, add: "event" }) & {component: string}} ReplayEffect */
+/** @typedef {{from?: string, to: string, kind: "move" | "crash" | "result", caption: string, reset?: boolean, effects?: ReplayEffect[], outcomes?: {label: string, ok?: boolean}[]}} ReplayStep */
+/** @typedef {{title: string, components: ReplayComponent[], scenarios: {name: string, steps: ReplayStep[]}[]}} FailureReplayData */
 /** @typedef {{title: string, date: string, summary: string, links: EvidenceLink[], tags: Tag[], series?: string, project?: string, featured?: boolean, replay?: FailureReplayData}} Common */
 /** @typedef {{before: string, after: string, reproduce: string}} CaseFile */
 /** @typedef {Common & ({format: Exclude<Format, "finding">} | {format: "finding", outcome: Outcome, verdict: Verdict, limits: string, failureLine?: string, shortName?: string, system?: string, caseFile?: CaseFile})} PostData */
@@ -58,12 +60,30 @@ function hasFields(value, required, optional = []) {
 }
 
 function validateReplay(replay, fail) {
-  if (!hasFields(replay, ["title", "lanes", "scenarios"]) || !isSingleLine(replay.title)) {
-    fail("replay must contain a nonempty single-line title, lanes, and scenarios");
+  if (!hasFields(replay, ["title", "components", "scenarios"]) || !isSingleLine(replay.title)) {
+    fail("replay must contain a nonempty single-line title, components, and scenarios");
   }
-  const { lanes, scenarios } = replay;
-  if (!Array.isArray(lanes) || !lanes.length || !lanes.every(isSingleLine) || new Set(lanes).size !== lanes.length) {
-    fail("replay.lanes must be a nonempty list of unique single-line labels");
+  const { components, scenarios } = replay;
+  if (!Array.isArray(components) || !components.length) fail("replay.components must be a nonempty list");
+  const byId = new Map();
+  for (const [i, component] of components.entries()) {
+    const path = `replay.components[${i}]`;
+    if (!hasFields(component, ["id", "label", "icon", "kind"], ["tables", "topics"])
+      || !isSingleLine(component.id) || !slugPattern.test(component.id) || byId.has(component.id)
+      || !isSingleLine(component.label)
+      || !["service", "postgresql", "relay", "apachekafka", "consumer"].includes(component.icon)
+      || !["process", "database", "broker"].includes(component.kind)) {
+      fail(`${path} requires a unique kebab-case id, label, supported icon, and kind (process/database/broker)`);
+    }
+    for (const [key, kind] of [["tables", "database"], ["topics", "broker"]]) {
+      if (!Object.hasOwn(component, key)) continue;
+      const stores = component[key];
+      if (component.kind !== kind || !Array.isArray(stores) || !stores.length
+        || !stores.every(isSingleLine) || new Set(stores).size !== stores.length) {
+        fail(`${path}.${key} must list unique single-line names on a ${kind} component`);
+      }
+    }
+    byId.set(component.id, component);
   }
   if (!Array.isArray(scenarios) || !scenarios.length) fail("replay.scenarios must be a nonempty list");
   const names = new Set();
@@ -75,11 +95,29 @@ function validateReplay(replay, fail) {
     names.add(scenario.name);
     if (!Array.isArray(scenario.steps) || !scenario.steps.length) fail(`${path}.steps must be a nonempty list`);
     for (const [j, step] of scenario.steps.entries()) {
-      if (!hasFields(step, ["label", "lane", "kind", "text"], ["ok"])
-        || !isSingleLine(step.label) || !isSingleLine(step.text) || !lanes.includes(step.lane)
+      const stepPath = `${path}.steps[${j}]`;
+      if (!hasFields(step, ["to", "kind", "caption"], ["from", "reset", "effects", "outcomes"])
+        || !isSingleLine(step.caption) || !byId.has(step.to)
         || !["move", "crash", "result"].includes(step.kind)
-        || (Object.hasOwn(step, "ok") && typeof step.ok !== "boolean")) {
-        fail(`${path}.steps[${j}] requires a label, a listed lane, kind (move/crash/result), text, and optional boolean ok`);
+        || (Object.hasOwn(step, "from") && (step.kind !== "move" || !byId.has(step.from) || step.from === step.to))
+        || (Object.hasOwn(step, "reset") && typeof step.reset !== "boolean")) {
+        fail(`${stepPath} requires a component id as to, kind (move/crash/result), caption, and optionally from (for travel) or boolean reset`);
+      }
+      if (Object.hasOwn(step, "effects")) {
+        if (!Array.isArray(step.effects) || !step.effects.length || !step.effects.every((effect) => {
+          if (hasFields(effect, ["component", "table", "add"])) {
+            return effect.add === "row" && byId.get(effect.component)?.tables?.includes(effect.table);
+          }
+          if (hasFields(effect, ["component", "topic", "add"])) {
+            return effect.add === "event" && byId.get(effect.component)?.topics?.includes(effect.topic);
+          }
+          return false;
+        })) fail(`${stepPath}.effects must add a row or event to a declared component table or topic`);
+      }
+      if (Object.hasOwn(step, "outcomes") && (step.kind !== "result" || !Array.isArray(step.outcomes)
+        || !step.outcomes.length || !step.outcomes.every((outcome) => hasFields(outcome, ["label"], ["ok"])
+          && isSingleLine(outcome.label) && (!Object.hasOwn(outcome, "ok") || typeof outcome.ok === "boolean")))) {
+        fail(`${stepPath}.outcomes must list nonempty labels and optional boolean ok on a result step`);
       }
     }
   }
