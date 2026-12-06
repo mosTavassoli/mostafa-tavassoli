@@ -63,7 +63,6 @@ export function CaseFile({ finding }: { finding: Finding }) {
       <p className="limits">{finding.limits}</p>
       <div className="lab-terminal">
         <p className="lab-label">Reproduce</p>
-        <pre><code>{reproduce}</code></pre>
         <CopyCommand command={reproduce} />
       </div>
       {issue && (
