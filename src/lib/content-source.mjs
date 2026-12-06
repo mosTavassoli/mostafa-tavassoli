@@ -15,7 +15,7 @@ import { formats, tags, verdictLabels } from "../data/taxonomy.ts";
 /** @typedef {string | {text: string, tone?: ReplayTone}} ReplayStatus */
 /** @typedef {{from?: string, to: string, kind: "move" | "crash" | "result", caption: string, reset?: boolean, status?: Record<string, ReplayStatus>, effects?: ReplayEffect[], outcomes?: {label: string, ok?: boolean}[]}} ReplayStep */
 /** @typedef {{title: string, components: ReplayComponent[], scenarios: {name: string, steps: ReplayStep[]}[]}} FailureReplayData */
-/** @typedef {{title: string, date: string, summary: string, links: EvidenceLink[], tags: Tag[], series?: string, project?: string, featured?: boolean, replay?: FailureReplayData}} Common */
+/** @typedef {{title: string, date: string, summary: string, links: EvidenceLink[], tags: Tag[], series?: string, project?: string, featured?: boolean, highlight?: boolean, highlightText?: string, replay?: FailureReplayData}} Common */
 /** @typedef {{before: string, after: string, reproduce: string}} CaseFile */
 /** @typedef {Common & ({format: Exclude<Format, "finding">} | {format: "finding", outcome: Outcome, verdict: Verdict, limits: string, failureLine?: string, shortName?: string, system?: string, caseFile?: CaseFile})} PostData */
 /** @typedef {{title: string, summary: string, status: "active" | "paused" | "archived", repo: string, tags: Tag[], order: number}} ProjectData */
@@ -23,7 +23,7 @@ import { formats, tags, verdictLabels } from "../data/taxonomy.ts";
 const root = join(process.cwd(), "content");
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const dashboardFields = ["shortName", "system", "caseFile"];
-const postFields = ["title", "date", "format", "summary", "tags", "series", "project", "featured", "links", "outcome", "verdict", "limits", "failureLine", "replay", ...dashboardFields];
+const postFields = ["title", "date", "format", "summary", "tags", "series", "project", "featured", "highlight", "highlightText", "links", "outcome", "verdict", "limits", "failureLine", "replay", ...dashboardFields];
 const projectFields = ["title", "summary", "status", "repo", "tags", "order"];
 
 function hasText(value) {
@@ -176,6 +176,10 @@ export function readPostFile(file) {
   }
   if ("series" in data && !hasText(data.series)) fail("series must be a nonempty string");
   if ("featured" in data && typeof data.featured !== "boolean") fail("featured must be a boolean");
+  if ("highlight" in data && typeof data.highlight !== "boolean") fail("highlight must be a boolean");
+  if ("highlightText" in data && (data.highlight !== true || !isSingleLine(data.highlightText))) {
+    fail("highlightText must be a nonempty single line on a highlighted post");
+  }
   if ("project" in data && (!hasText(data.project) || !slugPattern.test(data.project)
     || !listProjectFiles().includes(`${data.project}.md`))) fail("project must reference an existing project slug");
   if ("replay" in data) {
@@ -215,8 +219,9 @@ export function readNow() {
   const content = readFileSync(join(root, "now.md"), "utf8").trim();
   const [firstParagraph] = content.split(/\r?\n[ \t]*\r?\n/);
   const updated = content.match(/^Updated: (\d{4}-\d{2}-\d{2})\s*$/m)?.[1];
-  if (!firstParagraph || firstParagraph.startsWith("Updated:") || !isDate(updated)) {
+  if (!firstParagraph || firstParagraph.startsWith("Updated:") || !updated || !isDate(updated)) {
     throw new Error("now.md: expected a first paragraph and an Updated: YYYY-MM-DD line");
   }
-  return { content, firstParagraph };
+  const [sentence] = new Intl.Segmenter("en", { granularity: "sentence" }).segment(firstParagraph.replace(/\s+/g, " "));
+  return { content, firstSentence: sentence.segment.trim(), updated };
 }

@@ -1,8 +1,15 @@
 .lab-dashboard [data-verdict="failure-found"] { --verdict-ink: #f06b63; }
 .lab-dashboard .verdict { color: var(--verdict-ink, var(--verdict-color)); }
 .lab-label { color: var(--muted); font: 600 .82rem/1.5 var(--mono); letter-spacing: .09em; text-transform: uppercase; }
-.lab-hero { position: relative; isolation: isolate; display: grid; align-items: center; gap: clamp(1.75rem, 4vw, 4rem); padding: clamp(1rem, 5vw, 3.75rem); }
+.lab-hero { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: clamp(1.75rem, 4vw, 4rem); padding: clamp(1rem, 5vw, 3.75rem); }
 .lab-hero-copy .lede { max-width: 46ch; }
+.hero-updates { margin-top: 1rem; border-block: 1px solid var(--line); }
+.hero-updates li + li { border-top: 1px solid var(--line); }
+.hero-updates a { display: flex; align-items: center; gap: .55rem; min-height: 2rem; font-size: .9rem; text-decoration: none; }
+.hero-update-label { flex: none; color: var(--muted); font: 600 .78rem/1.4 var(--mono); white-space: nowrap; }
+.hero-update-text { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hero-update-arrow { flex: none; color: var(--teal); }
+.hero-updates a:hover .hero-update-text, .hero-updates a:focus-visible .hero-update-text { text-decoration: underline; }
 .lab-grid { position: absolute; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; }
 .lab-grid > div { position: absolute; inset: 0; display: grid; }
 .lab-grid > div:first-child { grid-auto-flow: column; grid-auto-columns: 2rem; }

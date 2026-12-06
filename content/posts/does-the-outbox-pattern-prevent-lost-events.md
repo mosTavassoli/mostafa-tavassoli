@@ -2,6 +2,8 @@
 title: "Does the outbox pattern prevent lost Kafka events?"
 date: "2026-12-06"
 format: finding
+highlight: true
+highlightText: "Outbox failure replay: watch an event get lost or duplicated"
 shortName: "Outbox"
 system: "Kafka 4.2.1 + PostgreSQL 17.11"
 summary: "A naive dual write lost its Kafka event after the database committed; the outbox delivered at the same crash point but duplicated an event when the relay died after Kafka acknowledged it."

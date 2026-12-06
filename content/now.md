@@ -1,3 +1,5 @@
-December 2026: testing how Kafka consumers behave when they crash mid-flight, with streamjack, and following two upstream fixes I verified (SmallRye #3655, Spring Kafka #5012) through maintainer review. Interested next: failure behavior in Kubernetes and in Java/Spring services.
+Planning the next study, 'Agents under failure': what happens when an AI agent calls a tool twice after a crash.
 
-Updated: 2026-12-05
+The outbox series is published. Proposed fixes for [SmallRye #3655](https://github.com/smallrye/smallrye-reactive-messaging/issues/3655) and [Spring Kafka #5012](https://github.com/spring-projects/spring-kafka/issues/5012) are awaiting maintainer review.
+
+Updated: 2026-12-06

@@ -120,10 +120,19 @@ Add the slug to `tags` and its display name to `tagLabels` in
 `src/data/taxonomy.ts`. Unknown or duplicate tags fail validation. A static
 filter page is generated for every tag, even before a post uses it.
 
-## Update Now
+## Update the homepage strip
 
-Edit `content/now.md`. The first Markdown paragraph appears on the homepage;
-`/now` shows the entire file. Include an `Updated: YYYY-MM-DD` line.
+Set `highlight: true` on a post to nominate it for NEW. The latest highlighted
+post appears up to 14 days after publication; optional `highlightText` replaces
+its title in the strip.
+
+Edit `content/now.md` for NOW. Start with a plain-text sentence and include an
+`Updated: YYYY-MM-DD` line. The strip shows the first sentence up to 60 days
+after that date; validation warns when it is older. `/now` always shows the
+entire file, including the date.
+
+Both limits use the UTC calendar date at build time. Vercel rebuilds on pushes
+to `main`; with no deploy-hook secret configured, there is no timed rebuild.
 
 Run `npm run validate` before publishing. CI also validates as part of lint.
 

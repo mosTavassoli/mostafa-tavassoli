@@ -4,15 +4,21 @@ import { PostList } from "@/components/post-list";
 import { experiences, siteDescription, siteName, siteTitle } from "@/data/site";
 import { upstream } from "@/data/upstream";
 import { readNow } from "@/lib/content-source.mjs";
-import { getAllPosts, getProjects, renderMarkdown, type Finding } from "@/lib/posts";
+import { HIGHLIGHT_MAX_AGE_DAYS, isFresh, NOW_MAX_AGE_DAYS } from "@/lib/freshness.mjs";
+import { getAllPosts, getProjects, type Finding } from "@/lib/posts";
 import "./lab.css";
 
-export default async function Home() {
+export default function Home() {
   const posts = getAllPosts();
   const findings = posts.filter((post): post is Finding => post.format === "finding");
   const featured = findings.find((finding) => finding.featured);
   const projects = getProjects();
-  const now = await renderMarkdown(readNow().firstParagraph);
+  const buildDate = new Date();
+  const highlighted = posts.find((post) => post.highlight);
+  const freshHighlight = highlighted && isFresh(highlighted.date, HIGHLIGHT_MAX_AGE_DAYS, buildDate) ? highlighted : undefined;
+  const now = readNow();
+  const showNow = isFresh(now.updated, NOW_MAX_AGE_DAYS, buildDate);
+  const nowMonth = new Intl.DateTimeFormat("en-US", { month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(now.updated));
 
   return (
     <div className="lab-dashboard">
@@ -22,10 +28,22 @@ export default async function Home() {
           <p className="lab-label">{siteName}</p>
           <h1>{siteTitle}</h1>
           <p className="lede">{siteDescription}</p>
-          <div className="now-preview">
-            <a href="/now">Now:</a>
-            <div dangerouslySetInnerHTML={{ __html: now }} />
-          </div>
+          {(freshHighlight || showNow) && <ul className="hero-updates" aria-label="Recent updates" role="list">
+            {freshHighlight && <li>
+              <a href={`/writing/${freshHighlight.slug}`}>
+                <span className="hero-update-label">NEW</span>
+                <span className="hero-update-text">{freshHighlight.highlightText ?? freshHighlight.title}</span>
+                <span className="hero-update-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>}
+            {showNow && <li>
+              <a href="/now">
+                <span className="hero-update-label">NOW (<time dateTime={now.updated}>{nowMonth}</time>)</span>
+                <span className="hero-update-text">{now.firstSentence}</span>
+                <span className="hero-update-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>}
+          </ul>}
         </div>
         <TheStream findings={findings.toReversed()} />
       </section>

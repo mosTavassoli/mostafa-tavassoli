@@ -34,9 +34,6 @@ h3 { font-size: 1.22rem; }
 .hero { padding-block: clamp(2.75rem, 8vw, 5rem) 2.75rem; }
 .hero h1 { margin-block: .5rem .85rem; }
 .lede { margin-top: .75rem; }
-.now-preview { margin-top: 1.4rem; border-inline-start: 2px solid var(--line); padding-inline-start: .9rem; }
-.now-preview > a { display: inline-block; font-weight: 650; }
-.now-preview p { margin-top: .2rem; color: var(--muted); }
 .event-stream { display: flex; gap: .45rem; }
 .event-stream span { flex: 1; height: .42rem; background: var(--teal); border-radius: 99px; }
 [data-verdict="failure-found"] { --verdict-color: var(--red); }
