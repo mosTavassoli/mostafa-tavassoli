@@ -6,15 +6,17 @@ export const profiles = {
 
 export const dayJob = {
   impact: [
-    "Improved a database operation from more than seven minutes to 25 seconds using set-based processing.",
-    "Worked on fail-closed file-upload security and consistent enforcement across multiple integration paths.",
-    "Built OAuth2 service authentication and Docker-backed integration tests for cross-platform confidence.",
+    "Reduced a database operation from more than seven minutes to 25 seconds using set-based processing.",
+    "Built, with my team and from scratch, patient invoice delivery through Doctolib’s patient messaging, with OAuth2 service authentication and explicit handling of every failure outcome.",
+    "Contributed to syncing clinic availability into Doctolib calendars, with staged rollout per site.",
+    "Made file uploads fail closed, with malware scanning tested against a real scanner in CI.",
+    "Made the app Kubernetes-ready: configuration from environment and Vault only, failing fast on missing settings.",
   ],
   confidentiality: "Descriptions are intentionally high-level and exclude confidential implementation details.",
 };
 
 export const experiences = [
-  { company: "Doctolib", role: "Software Engineer II", period: "2026 — Present", summary: "Backend performance, secure integrations, upload safety, and automated testing for healthcare software.", highlights: dayJob.impact, note: dayJob.confidentiality },
+  { company: "Doctolib", role: "Software Engineer II", period: "2026 — Present", summary: "Backend (.NET) for Doctolib’s clinic-management software in Italy: platform integrations, upload security, and Kubernetes readiness.", highlights: dayJob.impact, note: dayJob.confidentiality },
   { company: "Hlpy", role: "Software Engineer", period: "2024 — 2026", summary: "Backend engineering for roadside assistance.", highlights: ["Backend tools for operational workflows.", "REST APIs and partner integrations."] },
   { company: "Digit", role: "Software Developer", period: "2023 — 2024", summary: "Backend development with a focus on maintainability.", highlights: ["API contracts, backend modules, and tests.", "Production database migrations."] },
   { company: "Impakter", role: "Web Developer", period: "2022 — 2023", summary: "Web development for sustainability data.", highlights: ["Real-time metrics endpoints.", "Reusable dashboard components."] },
