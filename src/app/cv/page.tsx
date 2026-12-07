@@ -1,10 +1,12 @@
-import type { Metadata } from "next";
 import { ReportRow, UpstreamReportRows } from "@/components/upstream-reports";
 import { certifications, education, experiences, languages, location, profiles, siteName, siteUrl, skills, teaching } from "@/data/site";
 import { getProjects } from "@/lib/posts";
+import { pageMetadata } from "@/lib/seo";
 import "./cv.css";
 
-export const metadata: Metadata = { title: "CV" };
+export const metadata = pageMetadata(
+  "/cv", "CV", `${siteName}’s CV: backend engineering experience, skills, education, and selected open-source work.`,
+);
 
 export default function CVPage() {
   const streamjack = getProjects().find(({ slug }) => slug === "streamjack");

@@ -1,11 +1,28 @@
+import type { Metadata } from "next";
 import { FindingsGlance } from "@/components/findings-glance";
+import { JsonLd } from "@/components/json-ld";
 import { CaseFile, LabGrid } from "@/components/lab-dashboard";
 import { PostList } from "@/components/post-list";
 import { experiences, siteDescription, siteName, siteTitle } from "@/data/site";
 import { readNow } from "@/lib/content-source.mjs";
 import { HIGHLIGHT_MAX_AGE_DAYS, isFresh, NOW_MAX_AGE_DAYS } from "@/lib/freshness.mjs";
 import { getAllPosts, getProjects, type Finding } from "@/lib/posts";
+import { pageMetadata, personId, siteHref } from "@/lib/seo";
 import "./lab.css";
+
+export const metadata: Metadata = {
+  ...pageMetadata("/", siteTitle, siteDescription),
+  title: { absolute: `${siteTitle} — ${siteName}` },
+};
+
+const websiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": siteHref("/#website"),
+  name: siteName,
+  url: siteHref("/"),
+  creator: { "@id": personId },
+};
 
 export default function Home() {
   const posts = getAllPosts();
@@ -21,6 +38,7 @@ export default function Home() {
 
   return (
     <div className="lab-dashboard">
+      <JsonLd data={websiteJsonLd} />
       <section className="hero lab-hero">
         <LabGrid />
         <div className="lab-hero-copy">

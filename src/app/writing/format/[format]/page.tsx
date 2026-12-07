@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { WritingIndex } from "@/components/writing-index";
+import { siteName } from "@/data/site";
 import { formats, formatLabels } from "@/data/taxonomy";
 import { getAllPosts } from "@/lib/posts";
+import { pageMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => formats.map((format) => ({ format }));
@@ -13,7 +15,9 @@ async function getFormat(params: PageProps<"/writing/format/[format]">["params"]
 }
 
 export async function generateMetadata({ params }: PageProps<"/writing/format/[format]">): Promise<Metadata> {
-  return { title: `Format: ${formatLabels[await getFormat(params)]}` };
+  const format = await getFormat(params);
+  const label = formatLabels[format];
+  return pageMetadata(`/writing/format/${format}`, `Format: ${label}`, `Posts by ${siteName} in the ${label} format.`);
 }
 
 export default async function FormatPage({ params }: PageProps<"/writing/format/[format]">) {

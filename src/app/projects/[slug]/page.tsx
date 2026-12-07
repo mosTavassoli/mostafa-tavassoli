@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PostList, TagLinks } from "@/components/post-list";
 import { getAllPosts, getProjects } from "@/lib/posts";
+import { pageMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => getProjects().map(({ slug }) => ({ slug }));
@@ -13,8 +14,8 @@ async function getProject(params: PageProps<"/projects/[slug]">["params"]) {
 }
 
 export async function generateMetadata({ params }: PageProps<"/projects/[slug]">): Promise<Metadata> {
-  const { title, summary } = await getProject(params);
-  return { title, description: summary };
+  const { slug, title, summary } = await getProject(params);
+  return pageMetadata(`/projects/${slug}`, title, summary);
 }
 
 export default async function ProjectPage({ params }: PageProps<"/projects/[slug]">) {

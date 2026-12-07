@@ -3,10 +3,12 @@ import { notFound } from "next/navigation";
 import { EvidenceStrip } from "@/components/evidence-strip";
 import { FailureReplay } from "@/components/failure-replay";
 import { EvidenceLinks, FindingOutcome, OutcomeBadge } from "@/components/finding-card";
+import { JsonLd } from "@/components/json-ld";
 import { TagLinks } from "@/components/post-list";
-import { siteName, siteUrl } from "@/data/site";
+import { siteName } from "@/data/site";
 import { formatLabels } from "@/data/taxonomy";
 import { getAllPosts, getPost, getProjects, renderMarkdown } from "@/lib/posts";
+import { authorUrl, pageMetadata, personId, siteHref } from "@/lib/seo";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => getAllPosts().map(({ slug }) => ({ slug }));
@@ -15,14 +17,7 @@ export async function generateMetadata({ params }: PageProps<"/writing/[slug]">)
   const post = getPost((await params).slug);
   if (!post) notFound();
   const { title, summary, date, slug, tags } = post;
-  return {
-    title, description: summary,
-    alternates: { canonical: `/writing/${slug}` },
-    openGraph: {
-      type: "article", title, description: summary, publishedTime: date,
-      siteName, url: new URL(`/writing/${slug}`, siteUrl), tags,
-    },
-  };
+  return pageMetadata(`/writing/${slug}`, title, summary, { date, tags });
 }
 
 export default async function PostPage({ params }: PageProps<"/writing/[slug]">) {
@@ -32,21 +27,22 @@ export default async function PostPage({ params }: PageProps<"/writing/[slug]">)
   const project = post.project && getProjects().find(({ slug }) => slug === post.project);
   const articleJsonLd = {
     "@context": "https://schema.org",
-    "@type": "TechArticle",
+    "@type": "BlogPosting",
     headline: post.title,
     description: post.summary,
     datePublished: post.date,
-    url: new URL(`/writing/${post.slug}`, siteUrl).toString(),
+    url: siteHref(`/writing/${post.slug}`),
     keywords: post.tags.join(", "),
-    author: { "@id": `${siteUrl}/#person` },
+    author: { "@type": "Person", "@id": personId, name: siteName, url: authorUrl },
   };
 
   return (
     <article className="entry">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
+      <JsonLd data={articleJsonLd} />
       <header className="entry-header">
         <p className="back-link"><a href="/writing">← Writing</a></p>
         <div className="entry-meta">
+          <a className="metadata" href="/cv" rel="author">{siteName}</a>
           <time className="metadata" dateTime={post.date}>{post.date}</time>
           <a className="metadata" href={`/writing/format/${post.format}`}>{formatLabels[post.format]}</a>
           {post.format === "finding" && <><OutcomeBadge outcome={post.outcome} /><FindingOutcome finding={post} /></>}

@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { WritingIndex } from "@/components/writing-index";
+import { siteName } from "@/data/site";
 import { tags, tagLabels } from "@/data/taxonomy";
 import { getAllPosts } from "@/lib/posts";
+import { pageMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => tags.map((tag) => ({ tag }));
@@ -13,7 +15,9 @@ async function getTag(params: PageProps<"/writing/tag/[tag]">["params"]) {
 }
 
 export async function generateMetadata({ params }: PageProps<"/writing/tag/[tag]">): Promise<Metadata> {
-  return { title: `Topic: ${tagLabels[await getTag(params)]}` };
+  const tag = await getTag(params);
+  const label = tagLabels[tag];
+  return pageMetadata(`/writing/tag/${tag}`, `Topic: ${label}`, `Technical writing by ${siteName} on ${label}.`);
 }
 
 export default async function TagPage({ params }: PageProps<"/writing/tag/[tag]">) {

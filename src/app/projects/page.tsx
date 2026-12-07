@@ -1,9 +1,13 @@
 import { Icon } from "@/components/icons";
-import type { Metadata } from "next";
 import { TagLinks } from "@/components/post-list";
+import { siteName } from "@/data/site";
 import { getProjects } from "@/lib/posts";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Projects" };
+export const metadata = pageMetadata(
+  "/projects", "Projects",
+  `Open-source projects by ${siteName} for testing Kafka consumers, distributed systems, and AI agents under failure.`,
+);
 
 export default function ProjectsPage() {
   return (

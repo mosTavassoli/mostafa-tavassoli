@@ -33,6 +33,12 @@ npm run lint
 npm run build
 ```
 
+## Search and AI discovery
+
+- Pages are prerendered as HTML with links, page-specific metadata, and canonical URLs. `src/lib/seo.ts` keeps canonical and share URLs aligned. The homepage names the site with `WebSite` structured data; posts use `BlogPosting` with an author link.
+- `/robots.txt` allows all crawlers, including AI search and training crawlers, and points to `/sitemap.xml`. The sitemap lists the main pages, posts, and projects. `/feed.xml` is the RSS feed; `/llms.txt` is an optional reading map, not a Google ranking or indexing requirement.
+- After deploying metadata changes, check `/sitemap.xml` in Search Console's **Sitemaps** report. For Google AI Overviews and AI Mode, **Settings → Search generative AI** should be set to **Include** (the default). Crawl access and markup do not guarantee indexing or citation.
+
 ## Deploy on Vercel
 
 Import the GitHub repo with the **Next.js** preset and default build settings.

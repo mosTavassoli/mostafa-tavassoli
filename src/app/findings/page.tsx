@@ -1,13 +1,11 @@
-import type { Metadata } from "next";
 import { FindingsIndex } from "@/components/findings-index";
 import { UpstreamReportRows } from "@/components/upstream-reports";
 import { getAllFindings } from "@/lib/findings";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Findings",
-  description: "Tested systems, versions, observed outcomes, upstream status, and limits.",
-  alternates: { canonical: "/findings" },
-};
+export const metadata = pageMetadata(
+  "/findings", "Findings", "Tested systems, versions, observed outcomes, upstream status, and limits.",
+);
 
 export default function FindingsPage() {
   return (

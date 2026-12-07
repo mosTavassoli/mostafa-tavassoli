@@ -3,7 +3,7 @@ import { siteUrl } from "@/data/site";
 import { getFindingFamilies, matchesFindingFamily } from "@/lib/findings";
 import { getAllPosts, getProjects } from "@/lib/posts";
 
-// Every public page, so search engines find new posts without waiting for links.
+// Primary content pages; writing tag and format filters are linked from the writing index.
 export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getAllPosts();
   const findings = posts.filter((post) => post.format === "finding");
