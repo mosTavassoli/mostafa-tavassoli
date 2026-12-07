@@ -31,7 +31,7 @@ I forced the timing so that a slow worker lost its share-group lock and finished
 
 ## What I saw
 
-Every tested case ended with one row. A write that inserts or overwrites the row (a last-write-wins upsert) kept the stale decision when the stale worker wrote last. Insert-if-absent kept the stale decision when that worker wrote first. Only the epoch-checked write, which checks that the worker still holds the latest database claim, preserved the second delivery's decision in both orders. The stale worker's acknowledgement, sent after the other worker's, returned no error.
+Every tested case ended with one row. A write that inserts or overwrites the row (a last-write-wins upsert) kept the stale decision when the stale worker wrote last. Insert-if-absent kept the stale decision when that worker wrote first. Only the epoch-checked write, which checks that the worker still holds the latest database claim, preserved the second delivery's decision in both orders. The test also records each write: in both orders, the stale worker's write (epoch 1) updated no row and the newer write (epoch 2) updated one, so the stale worker was fenced out rather than merely losing the race. The stale worker's acknowledgement, sent after the other worker's, returned no error.
 
 ## What to do
 
