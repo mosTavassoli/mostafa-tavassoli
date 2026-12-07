@@ -46,6 +46,17 @@ export const upstream: UpstreamItem[] = [
     fixLabel: "PR #5017",
   },
   {
+    project: "Spring for Apache Kafka",
+    issue: "#5027",
+    url: "https://github.com/spring-projects/spring-kafka/issues/5027",
+    problem: "Async failure acked before retry",
+    kind: "issue",
+    state: "reported",
+    status: "Reported with a public reproducer; fix proposed",
+    fixUrl: "https://github.com/spring-projects/spring-kafka/pull/5028",
+    fixLabel: "PR #5028",
+  },
+  {
     project: "Quarkus LangChain4j workshop",
     issue: "PR #479",
     url: "https://github.com/quarkusio/quarkus-workshop-langchain4j/pull/479",
