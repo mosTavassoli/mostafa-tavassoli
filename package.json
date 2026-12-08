@@ -8,6 +8,7 @@
     "prebuild": "node -e \"require('fs').rmSync('.next/cache', { recursive: true, force: true })\"",
     "build": "next build",
     "start": "next start",
+    "diagrams": "node scripts/render-diagrams.mjs",
     "lint": "npm run validate && eslint",
     "validate": "node scripts/validate-content.mjs"
   },

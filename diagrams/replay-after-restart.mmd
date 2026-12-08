@@ -1,0 +1,8 @@
+sequenceDiagram
+    participant K as Kafka
+    participant C as JVM 2
+    participant P as PostgreSQL
+    K->>C: Replay 0
+    C->>P: Same key
+    P-->>C: No new row
+    C->>K: Commit 1

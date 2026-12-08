@@ -1,0 +1,2 @@
+# The diagram manifest hashes exact SVG bytes on every platform.
+*.svg text eol=lf

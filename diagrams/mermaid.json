@@ -1,0 +1,29 @@
+{
+  "theme": "base",
+  "securityLevel": "strict",
+  "deterministicIds": true,
+  "fontFamily": "Segoe UI, Helvetica, Arial, sans-serif",
+  "themeVariables": {
+    "darkMode": true,
+    "background": "#16181d",
+    "actorBkg": "#1d2027",
+    "actorBorder": "#9aa3ad",
+    "actorTextColor": "#eef0f3",
+    "actorLineColor": "#9aa3ad",
+    "signalColor": "#4fb3a9",
+    "signalTextColor": "#eef0f3",
+    "noteBkgColor": "#1d2027",
+    "noteBorderColor": "#4fb3a9",
+    "noteTextColor": "#eef0f3"
+  },
+  "sequence": {
+    "diagramMarginX": 8,
+    "diagramMarginY": 8,
+    "width": 96,
+    "height": 34,
+    "actorMargin": 26,
+    "messageMargin": 26,
+    "mirrorActors": false,
+    "useMaxWidth": true
+  }
+}

@@ -59,6 +59,46 @@ links:
 8. Tag fenced code blocks with their language (for example `sql`, `java`,
    `sh`, or `yaml`). Use `text` for plain output.
 
+## Add a static sequence diagram
+
+Put each Mermaid source in `diagrams/<name>.mmd` (lowercase kebab case).
+Use the shared `diagrams/mermaid.json` theme; reserve red for failures. Split
+long sequences into stacked panels with short labels and check them at 390px.
+On Linux, macOS, or Windows, start Docker with Linux containers and run
+`npm run diagrams`. The script uses a version- and digest-pinned Mermaid CLI
+image; Docker is only needed when authoring diagrams, not for lint or deploy.
+
+Review the SVGs, then include the `.mmd`, `public/diagrams/<name>.svg`, and
+`public/diagrams/diagrams.lock.json` together in the change. The lock records
+the renderer image, SHA-256 hashes of the shared config and sources with LF
+line endings, and SHA-256 hashes of the exact SVG bytes. Content validation
+(`npm run lint` or `npm run validate`) fails if they no longer match. Do not edit
+the SVG or lock by hand. When removing or renaming a source, also remove its old
+SVG and rerun the renderer. Other static diagrams can still be hand-authored.
+
+Embed each Mermaid panel on its own with the `"mermaid"` image title marker.
+Describe the full sequence in its alt text. A separate, italic paragraph
+immediately below the image becomes its caption:
+
+```markdown
+![Full sequence in words.](/diagrams/example.svg "mermaid")
+
+*Visible caption.*
+```
+
+The site reads `diagrams/example.mmd` at build time and adds a collapsed
+**View Mermaid source** disclosure after the figure and caption. Missing
+sources fail validation. Do not copy the Mermaid text into Markdown. Leave
+the marker off hand-made SVGs. No Mermaid JavaScript runs on the page, and
+the source can be opened and selected with JavaScript disabled.
+
+## Add a pattern box
+
+Start a Markdown blockquote with `> **Pattern:**`, then use separate quoted
+paragraphs for `**Guarantees / assumes:**`, `**Observed at the tested failure
+point:**`, and `**Runnable test:**`. It renders as a labelled aside. Link to a
+test pinned to the evidence revision.
+
 ## Add a failure replay
 
 Findings and deep dives can include optional `replay` front matter. The player
@@ -102,8 +142,8 @@ with text labels and an optional boolean `ok` for the chip accent.
 
 ## Shapes by format
 
-- **Finding:** Question → Answer → What I did → What I saw → What to do →
-  Limits → Evidence. The title can carry the question; lead the body with the answer.
+- **Finding:** Question → Setup → Diagram → Key code → Results → Why it
+  happens → What to do → Limits → Evidence. Lead the body with the answer.
 - **Decision:** Context → Options → What I chose and why → What it cost →
   When I'd decide differently.
 - **Deep dive:** Question → Mechanism (one diagram) → The trap → How to check

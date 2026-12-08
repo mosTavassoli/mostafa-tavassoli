@@ -1,14 +1,22 @@
+import { remark } from "remark";
+import gfm from "remark-gfm";
 import { listPostFiles, listProjectFiles, readNow, readPostFile, readProjectFile } from "../src/lib/content-source.mjs";
+import { readMermaidFigures } from "../src/lib/mermaid-figures.mjs";
 import { upstreamCheckedAt } from "../src/data/upstream.ts";
 import { NOW_MAX_AGE_DAYS, UPSTREAM_MAX_AGE_DAYS, utcAgeDays } from "../src/lib/freshness.mjs";
+import { validateDiagrams } from "./render-diagrams.mjs";
 
 const posts = listPostFiles();
 const projects = listProjectFiles();
+const markdown = remark().use(gfm);
+const validateFigures = (content) => readMermaidFigures(markdown.parse(content));
 const checks = [
-  ...projects.map((file) => [`projects/${file}`, () => readProjectFile(file)]),
-  ...posts.map((file) => [`posts/${file}`, () => readPostFile(file)]),
+  ["diagrams", validateDiagrams],
+  ...projects.map((file) => [`projects/${file}`, () => validateFigures(readProjectFile(file).content)]),
+  ...posts.map((file) => [`posts/${file}`, () => validateFigures(readPostFile(file).content)]),
   ["now.md", () => {
-    const { updated } = readNow();
+    const { updated, content } = readNow();
+    validateFigures(content);
     const age = utcAgeDays(updated);
     if (age > NOW_MAX_AGE_DAYS) {
       console.warn(`WARNING now.md: last updated ${updated} (${age} days ago); the homepage NOW link is hidden.`);
@@ -29,4 +37,4 @@ for (const [file, check] of checks) {
     process.exitCode = 1;
   }
 }
-if (!process.exitCode) console.log(`Validated ${posts.length} posts, ${projects.length} projects, and now.md.`);
+if (!process.exitCode) console.log(`Validated ${posts.length} posts, ${projects.length} projects, now.md, and diagrams.`);

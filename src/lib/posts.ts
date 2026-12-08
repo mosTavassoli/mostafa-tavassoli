@@ -5,6 +5,7 @@ import { defaultSchema } from "hast-util-sanitize";
 import type { Code, Root, RootContent } from "mdast";
 import { bundledLanguagesInfo, codeToTokens, type BundledLanguage } from "shiki";
 import { listPostFiles, listProjectFiles, readPostFile, readProjectFile } from "./content-source.mjs";
+import { readMermaidFigures } from "./mermaid-figures.mjs";
 
 export type PostSummary = ReturnType<typeof readPostFile>["metadata"] & { slug: string };
 export type Finding = Extract<PostSummary, { format: "finding" }>;
@@ -37,14 +38,19 @@ const codeTheme = "github-dark-default";
 
 const markdownSchema = {
   ...defaultSchema,
+  tagNames: [...(defaultSchema.tagNames ?? []), "aside", "figure", "figcaption"],
   attributes: {
     ...defaultSchema.attributes,
+    aside: [["className", "article-pattern"], ["ariaLabel", "Pattern"]],
+    details: [["className", "article-mermaid-source"]],
+    figure: [["className", "article-mermaid-figure"]],
     div: [...(defaultSchema.attributes?.div ?? []), ["className", "article-code", "article-code-header"]],
     span: [...(defaultSchema.attributes?.span ?? []), ["style", /^color:#[\da-f]{6}$/i]],
   },
 } satisfies typeof defaultSchema;
 
 export async function renderMarkdown(content: string) {
+  let figures: ReturnType<typeof readMermaidFigures>;
   const highlights = new WeakMap<Code, Awaited<ReturnType<typeof codeToTokens>>>();
   const text = (value: string) => ({ type: "text" as const, value });
   async function highlightCode(node: Root | RootContent): Promise<void> {
@@ -55,27 +61,70 @@ export async function renderMarkdown(content: string) {
       await Promise.all(node.children.map(highlightCode));
     }
   }
-  const safeHtml = (await remark().use(gfm).use(() => (tree: Root) => highlightCode(tree)).use(html, {
+  function renderCode(node: Code) {
+    const lang = node.lang?.toLowerCase() ?? "";
+    const language = languages.get(lang);
+    const highlight = highlights.get(node);
+    const children = highlight ? highlight.tokens.flatMap((line, index) => [
+      ...(index ? [text("\n")] : []),
+      ...line.map(({ content, color }) => color && color.toLowerCase() !== highlight.fg?.toLowerCase()
+        ? { type: "element" as const, tagName: "span", properties: { style: `color:${color}` }, children: [text(content)] }
+        : text(content)),
+    ]) : [text(node.value)];
+    return {
+      type: "element" as const, tagName: "div", properties: { className: ["article-code"] }, children: [
+        { type: "element" as const, tagName: "div", properties: { className: ["article-code-header"] }, children: [text(language?.name ?? (lang === "mermaid" ? "Mermaid" : "Text"))] },
+        { type: "element" as const, tagName: "pre", properties: {}, children: [
+          { type: "element" as const, tagName: "code", properties: {}, children },
+        ] },
+      ],
+    };
+  }
+  const safeHtml = (await remark().use(gfm).use(() => async (tree: Root) => {
+    figures = readMermaidFigures(tree);
+    const captions = new Set([...figures.values()].map(({ caption }) => caption));
+    tree.children = tree.children.filter((node) => node.type !== "paragraph" || !captions.has(node));
+    await Promise.all([highlightCode(tree), ...[...figures.values()].map(({ code }) => highlightCode(code))]);
+  }).use(html, {
     sanitize: markdownSchema,
     handlers: {
-      code(_, node) {
-        const language = languages.get(node.lang?.toLowerCase() ?? "");
-        const highlight = highlights.get(node);
-        const children = highlight ? highlight.tokens.flatMap((line, index) => [
-          ...(index ? [text("\n")] : []),
-          ...line.map(({ content, color }) => color && color.toLowerCase() !== highlight.fg?.toLowerCase()
-            ? { type: "element" as const, tagName: "span", properties: { style: `color:${color}` }, children: [text(content)] }
-            : text(content)),
-        ]) : [text(node.value)];
+      blockquote(state, node) {
+        const paragraph = node.children[0];
+        const label = paragraph?.type === "paragraph" ? paragraph.children[0] : undefined;
+        const pattern = label?.type === "strong" && label.children.length === 1
+          && label.children[0]?.type === "text" && label.children[0].value === "Pattern:";
         return {
-          type: "element", tagName: "div", properties: { className: ["article-code"] }, children: [
-            { type: "element", tagName: "div", properties: { className: ["article-code-header"] }, children: [text(language?.name ?? "Text")] },
-            { type: "element", tagName: "pre", properties: {}, children: [
-              { type: "element", tagName: "code", properties: {}, children },
-            ] },
-          ],
+          type: "element",
+          tagName: pattern ? "aside" : "blockquote",
+          properties: pattern ? { className: ["article-pattern"], ariaLabel: "Pattern" } : {},
+          children: state.wrap(state.all(node), true),
         };
       },
+      paragraph(state, node) {
+        const figure = figures.get(node);
+        if (!figure) {
+          const result = { type: "element" as const, tagName: "p", properties: {}, children: state.all(node) };
+          state.patch(node, result);
+          return state.applyData(node, result);
+        }
+        return [
+          {
+            type: "element", tagName: "figure", properties: { className: ["article-mermaid-figure"] }, children: [
+              { type: "element", tagName: "img", properties: { src: figure.image.url, alt: figure.image.alt ?? "" }, children: [] },
+              ...(figure.caption ? [{
+                type: "element" as const, tagName: "figcaption", properties: {}, children: state.all(figure.caption),
+              }] : []),
+            ],
+          },
+          {
+            type: "element", tagName: "details", properties: { className: ["article-mermaid-source"] }, children: [
+              { type: "element", tagName: "summary", properties: {}, children: [text("View Mermaid source")] },
+              renderCode(figure.code),
+            ],
+          },
+        ];
+      },
+      code: (_, node) => renderCode(node),
     },
   }).process(content)).toString();
   // Wrap sanitized tables without changing their native semantics.

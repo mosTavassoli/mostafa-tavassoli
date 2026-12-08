@@ -21,6 +21,14 @@ links:
 
 Yes. All six cases left exactly one refund row. In two of them, that row said `APPROVE` even though the second worker had decided `REVIEW`. That's the wrong result **if the newer delivery is supposed to decide**.
 
+> **Pattern:** Fencing token (a database epoch checked on every write).
+>
+> **Guarantees / assumes:** A write from an older claim can't replace one from a newer claim. Each delivery claims the next epoch when it receives the record, and saves its decision only while that epoch is still the latest. All writers must go through the fenced update in the same database. Epochs follow claim order, not Kafka delivery order.
+>
+> **Observed at the tested failure point:** The newer decision survived in both write orders. The stale write (epoch 1) updated 0 rows. Upsert and insert-if-absent each kept the stale decision in one of the two orders.
+>
+> **Runnable test:** [`StaleDecisionIT`](https://github.com/mosTavassoli/streamjack/blob/c9f8d5101b1012bf3d20c9e300e42b35bf7f36b7/streamjack-kafka/src/test/java/io/github/mostavassoli/streamjack/kafka/StaleDecisionIT.java).
+
 ## Question
 
 If two deliveries produce different decisions for the same ticket, does storing exactly one row tell you which decision survived?

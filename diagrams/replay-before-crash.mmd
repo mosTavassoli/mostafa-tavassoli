@@ -1,0 +1,15 @@
+---
+config:
+  themeVariables:
+    noteBkgColor: "#e5534b"
+    noteBorderColor: "#e5534b"
+    noteTextColor: "#16181d"
+---
+sequenceDiagram
+    participant K as Kafka
+    participant C as JVM 1
+    participant P as PostgreSQL
+    K->>C: Offset 0
+    C->>P: Insert row
+    P-->>C: Committed
+    Note over C: Crash · no ack

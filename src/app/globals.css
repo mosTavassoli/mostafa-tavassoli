@@ -234,6 +234,17 @@ thead th:first-child { width: 39%; }
 .article-body { margin-block: 1.4rem .8rem; overflow-wrap: anywhere; }
 .article-body h2 { margin-block: 1.25em .45em; }
 .article-body h3 { margin-block: 1em .45em; }
+.article-pattern { margin-block: 1rem; padding: .8rem 1rem; border-inline-start: 3px solid var(--teal); background: var(--panel); }
+.article-body .article-pattern p { margin-block: 0; }
+.article-body .article-pattern p + p { margin-block-start: .45rem; }
+.article-body img[src^="/diagrams/replay-"] { width: min(100%, 400px); height: auto; }
+.article-mermaid-figure { margin-block: .75em .5em; }
+.article-mermaid-figure img { display: block; width: min(100%, 400px); height: auto; }
+.article-mermaid-figure figcaption { margin-block-start: .5em; }
+.article-mermaid-source { margin-block: .5em 1em; border: 1px solid var(--line); border-radius: .4rem; background: var(--panel); }
+.article-mermaid-source > summary { padding: .5rem .8rem; cursor: pointer; }
+.article-mermaid-source > summary:hover { color: var(--teal); }
+.article-mermaid-source > .article-code { margin: 0; border: 0; border-top: 1px solid var(--line); }
 .article-body p, .article-body ul, .article-body ol, .article-body pre { margin-block: .75em; }
 .article-body ul, .article-body ol { padding-left: 1.3rem; }
 .article-body ul { list-style: disc; }
@@ -250,7 +261,7 @@ thead th:first-child { width: 39%; }
 .copy-status:empty { display: none; }
 .article-code .copy-status { position: absolute; inset-inline-end: 4.4rem; }
 .article-table-scroll { max-inline-size: 100%; margin-block: .75em; overflow-x: auto; }
-@media (max-width: 35rem) { .article-table-scroll table { min-inline-size: 29rem; } }
+@media (max-width: 35rem) { .article-table-scroll table { min-inline-size: 29rem; } .article-table-scroll table:has(thead th:nth-child(3):last-child) { min-inline-size: 0; } }
 .related-posts { padding-top: 1.2rem; }
 @page { margin: 13mm 15mm; }
 

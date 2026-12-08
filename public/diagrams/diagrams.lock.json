@@ -1,0 +1,14 @@
+{
+  "renderer": "minlag/mermaid-cli:11.12.0@sha256:bad64c9d9ad917c8dfbe9d9e9c162b96f6615ff019b37058638d16eb27ce7783",
+  "configSha256": "637b0ee724334cdb5a37264045edc1c71d1e3c956dc552e216e2a140be8df102",
+  "diagrams": {
+    "replay-after-restart.mmd": {
+      "sourceSha256": "0f690a4c104d8c784166f1f911bdd4599b11b86bbab7c8aa02b748e39d0d3f90",
+      "svgSha256": "777439beb146fa44242032c2d8aa9b91522ad8cfc201c191feca98bff8004519"
+    },
+    "replay-before-crash.mmd": {
+      "sourceSha256": "68ac5e1336036de44e32683c2e3da7e39d62d0096f6987b53b8f2954f340c22a",
+      "svgSha256": "a3b7e7b6e94e2db6facc56ffc33b83de9bf4fe0d804df1eca191e28bf7c28061"
+    }
+  }
+}
