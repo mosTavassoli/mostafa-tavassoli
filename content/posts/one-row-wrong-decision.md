@@ -44,8 +44,10 @@ The three strategies below use simplified SQL from the test. Each uses `ticket_i
 Insert a decision if the ticket has no row yet; otherwise replace the decision already there. The primary key prevents a second row, not a second write to the same row.
 
 ```sql
-INSERT INTO refund_decisions (ticket_id, decision) VALUES (?, ?)
-ON CONFLICT (ticket_id) DO UPDATE SET decision = EXCLUDED.decision;
+INSERT INTO refund_decisions (ticket_id, decision)
+VALUES (?, ?)
+ON CONFLICT (ticket_id) DO UPDATE
+SET decision = EXCLUDED.decision;
 ```
 
 ### Insert if absent
@@ -53,7 +55,8 @@ ON CONFLICT (ticket_id) DO UPDATE SET decision = EXCLUDED.decision;
 Leave an existing decision alone. The result is whichever decision was committed first, not necessarily the one from the first or the latest delivery.
 
 ```sql
-INSERT INTO refund_decisions (ticket_id, decision) VALUES (?, ?)
+INSERT INTO refund_decisions (ticket_id, decision)
+VALUES (?, ?)
 ON CONFLICT (ticket_id) DO NOTHING;
 ```
 
@@ -63,7 +66,8 @@ On receipt, claim a version number for the ticket in PostgreSQL. The first claim
 
 ```sql
 -- On receipt: claim the next epoch.
-INSERT INTO refund_decisions (ticket_id, owner_epoch) VALUES (?, 1)
+INSERT INTO refund_decisions (ticket_id, owner_epoch)
+VALUES (?, 1)
 ON CONFLICT (ticket_id) DO UPDATE
 SET owner_epoch = refund_decisions.owner_epoch + 1
 RETURNING owner_epoch;
@@ -71,6 +75,28 @@ RETURNING owner_epoch;
 -- On save: use the epoch returned by the claim.
 UPDATE refund_decisions SET decision = ?
 WHERE ticket_id = ? AND owner_epoch = ?;
+```
+
+This Java excerpt is simplified from the [full integration test](https://github.com/mosTavassoli/streamjack/blob/7de4e99094b6f7b0f7b2cfdcbb3ff760d4dd4173/streamjack-kafka/src/test/java/io/github/mostavassoli/streamjack/kafka/StaleDecisionIT.java). `claim(...)` runs the first SQL statement above and returns the epoch assigned to this delivery.
+
+```java
+// On receipt:
+String ticket = record.key();
+long epoch = claim(Store.FENCED, table, ticket);
+
+// Later, once the decision is ready:
+String sql = "UPDATE " + table + " SET decision = ?"
+        + " WHERE ticket_id = ? AND owner_epoch = ?";
+try (Connection db = connection();
+     PreparedStatement statement =
+             db.prepareStatement(sql)) {
+    statement.setString(1, decision);
+    statement.setString(2, ticket);
+    statement.setLong(3, epoch);
+    int rows = statement.executeUpdate();
+    // 1: applied; 0: stale write rejected.
+    boolean applied = rows == 1;
+}
 ```
 
 ## What I saw
@@ -114,6 +140,18 @@ The [integration test](https://github.com/mosTavassoli/streamjack/blob/c9f8d5101
 
 To run just this integration test from the Streamjack checkout, use Java 21, Maven, and Docker:
 
-```text
-mvn -pl streamjack-kafka -am verify -Dtest=none -Dsurefire.failIfNoSpecifiedTests=false -Dit.test=StaleDecisionIT -Dfailsafe.failIfNoSpecifiedTests=false
+```bash
+mvn -pl streamjack-kafka -am verify \
+  -Dtest=none \
+  -Dsurefire.failIfNoSpecifiedTests=false \
+  -Dit.test=StaleDecisionIT \
+  -Dfailsafe.failIfNoSpecifiedTests=false
+```
+
+```powershell
+mvn -pl streamjack-kafka -am verify `
+  '-Dtest=none' `
+  '-Dsurefire.failIfNoSpecifiedTests=false' `
+  '-Dit.test=StaleDecisionIT' `
+  '-Dfailsafe.failIfNoSpecifiedTests=false'
 ```

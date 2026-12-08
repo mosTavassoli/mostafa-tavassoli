@@ -56,6 +56,8 @@ links:
 6. Use plain words. Explain jargon once, at first use.
 7. During an audit, preserve facts, numbers, versions, statuses, names, and
    links. Don't add claims to fill out a format.
+8. Tag fenced code blocks with their language (for example `sql`, `java`,
+   `sh`, or `yaml`). Use `text` for plain output.
 
 ## Add a failure replay
 

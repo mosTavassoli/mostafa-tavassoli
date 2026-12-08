@@ -1,3 +1,4 @@
+import { MarkdownBody } from "@/components/markdown-body";
 import { siteName } from "@/data/site";
 import { readNow } from "@/lib/content-source.mjs";
 import { renderMarkdown } from "@/lib/posts";
@@ -12,7 +13,7 @@ export default async function NowPage() {
   return (
     <article className="entry">
       <h1>Now</h1>
-      <div className="article-body" dangerouslySetInnerHTML={{ __html: body }} />
+      <MarkdownBody html={body} />
     </article>
   );
 }

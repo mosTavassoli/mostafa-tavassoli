@@ -13,12 +13,14 @@
   },
   "dependencies": {
     "gray-matter": "^4.0.3",
+    "hast-util-sanitize": "5.0.2",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "remark": "^15.0.1",
     "remark-gfm": "^4.0.1",
-    "remark-html": "^16.0.1"
+    "remark-html": "^16.0.1",
+    "shiki": "4.6.1"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",

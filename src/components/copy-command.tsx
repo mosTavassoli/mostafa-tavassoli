@@ -1,12 +1,19 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 type Feedback = "copied" | "manual" | null;
 
-export function CopyCommand({ command }: { command: string }) {
+const subscribe = () => () => {};
+const hasClipboard = () => typeof navigator.clipboard?.writeText === "function";
+const noClipboard = () => false;
+
+export function CopyButton({ label, target }: {
+  label: string;
+  target: () => HTMLElement | null;
+}) {
+  const canCopy = useSyncExternalStore(subscribe, hasClipboard, noClipboard);
   const [feedback, setFeedback] = useState<Feedback>(null);
-  const commandText = useRef<HTMLElement>(null);
   const timer = useRef<number | undefined>(undefined);
   const request = useRef(0);
 
@@ -16,39 +23,50 @@ export function CopyCommand({ command }: { command: string }) {
   }, []);
 
   async function copy() {
+    const code = target();
+    if (!code) return;
     const attempt = ++request.current;
     let result: Feedback = "copied";
     try {
-      await navigator.clipboard.writeText(command);
+      await navigator.clipboard.writeText(code.textContent ?? "");
     } catch {
       result = "manual";
     }
     if (attempt !== request.current) return;
 
-    if (result === "manual" && commandText.current) {
+    if (result === "manual") {
       const selection = window.getSelection();
       const range = document.createRange();
-      range.selectNodeContents(commandText.current);
+      range.selectNodeContents(code);
       selection?.removeAllRanges();
       selection?.addRange(range);
     }
 
     window.clearTimeout(timer.current);
     setFeedback(result);
-    timer.current = window.setTimeout(() => setFeedback(null), 2000);
+    timer.current = window.setTimeout(() => setFeedback(null), result === "manual" ? 5000 : 2000);
   }
+
+  if (!canCopy) return null;
+
+  const status = feedback === "copied" ? "Copied" : feedback === "manual" ? "Code selected; copy manually" : "";
+  return (
+    <>
+      <span className="copy-status" role="status">{status}</span>
+      <button className="copy-button" type="button" onClick={copy} aria-label={label}>
+        Copy
+      </button>
+    </>
+  );
+}
+
+export function CopyCommand({ command }: { command: string }) {
+  const commandText = useRef<HTMLElement>(null);
 
   return (
     <>
       <pre><code ref={commandText}>{command}</code></pre>
-      <div className="copy-command">
-        <button type="button" onClick={copy} aria-label="Copy command">
-          {feedback === "copied" ? "Copied ✓" : feedback === "manual" ? "Press Ctrl+C" : "Copy"}
-        </button>
-        <span className="sr-only" role="status" aria-live="polite">
-          {feedback === "copied" ? "Copied" : feedback === "manual" ? "Press Ctrl+C" : ""}
-        </span>
-      </div>
+      <CopyButton label="Copy command" target={() => commandText.current} />
     </>
   );
 }

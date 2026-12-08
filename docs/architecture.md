@@ -14,6 +14,9 @@ The website is a content-first Next.js application.
   Upstream reports section on `/findings` share `src/data/upstream.ts`.
 - The site uses server components, plain links, and system fonts. The
   event-stream motifs are static HTML and CSS.
+- Shiki highlights Markdown code at build time. The rendered code and language
+  headers work without JavaScript; hydrated pages add copy buttons when the
+  clipboard API is available.
 - The header, main, and footer share one outer width. Reading pages cap their
   content at 68ch on the shared left edge; the home dashboard uses the full width.
 - `next/og` prerenders the site and post share cards. Their bundled

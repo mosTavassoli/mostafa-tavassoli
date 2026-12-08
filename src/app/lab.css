@@ -42,9 +42,7 @@
 .lab-case .limits { margin-block: .55rem; }
 .lab-terminal { display: grid; gap: .4rem; padding: .8rem; background: var(--panel); border: 1px solid var(--line); border-radius: .4rem; }
 .lab-terminal pre { white-space: pre-wrap; overflow-wrap: anywhere; font: .96rem/1.4 var(--mono); }
-.copy-command { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .7rem; font-size: .9rem; color: var(--muted); }
-.copy-command button { cursor: pointer; border: 1px solid var(--muted); border-radius: .3rem; padding: .18rem .65rem; color: var(--text); }
-.copy-command button:hover { border-color: var(--teal); color: var(--teal); }
+.lab-terminal .copy-button { justify-self: start; }
 .lab-upstream-status { margin-top: .7rem; color: var(--muted); font-size: .94rem; }
 
 @media (min-width: 58rem) {

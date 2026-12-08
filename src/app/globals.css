@@ -240,6 +240,15 @@ thead th:first-child { width: 39%; }
 .article-body ol { list-style: decimal; }
 .article-body code { font: .88em var(--mono); background: var(--panel); }
 .article-body pre { overflow-x: auto; padding: .8rem; background: var(--panel); }
+.article-code { margin-block: .75em; border: 1px solid var(--line); border-radius: .4rem; background: var(--panel); }
+.article-code-header { position: relative; display: flex; align-items: center; min-block-size: 2.5rem; border-bottom: 1px solid var(--line); padding-inline: .8rem; color: var(--muted); font: .8rem var(--mono); }
+.article-code pre { margin: 0; border-radius: inherit; white-space: pre; overflow-wrap: normal; }
+.copy-button { cursor: pointer; border: 1px solid var(--muted); border-radius: .3rem; padding: .18rem .65rem; color: var(--text); font-size: .9rem; }
+.copy-button:hover { border-color: var(--teal); color: var(--teal); }
+.article-code .copy-button { position: absolute; inset-inline-end: .55rem; background: var(--panel); font: .8rem/1.5 var(--sans); }
+.copy-status { color: var(--teal); font: .8rem/1.5 var(--sans); }
+.copy-status:empty { display: none; }
+.article-code .copy-status { position: absolute; inset-inline-end: 4.4rem; }
 .article-table-scroll { max-inline-size: 100%; margin-block: .75em; overflow-x: auto; }
 @media (max-width: 35rem) { .article-table-scroll table { min-inline-size: 29rem; } }
 .related-posts { padding-top: 1.2rem; }
