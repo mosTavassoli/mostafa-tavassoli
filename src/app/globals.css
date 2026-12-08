@@ -320,3 +320,5 @@ h1 a:hover, h2 a:hover, h3 a:hover, .post-title:hover, .site-nav a:hover, .meta-
   .career-list li + li { margin-top: .15rem; }
   .career-list > li > .metadata { font-size: .76rem; }
 }
+.badge-active { color: var(--teal); border-color: color-mix(in srgb, var(--teal) 55%, transparent); background: color-mix(in srgb, var(--teal) 12%, transparent); }
+.badge-active::before { content: ""; display: inline-block; width: .45rem; height: .45rem; margin-right: .35rem; border-radius: 50%; background: var(--teal); vertical-align: .08rem; }

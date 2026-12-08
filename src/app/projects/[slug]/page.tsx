@@ -20,6 +20,7 @@ export async function generateMetadata({ params }: PageProps<"/projects/[slug]">
 
 export default async function ProjectPage({ params }: PageProps<"/projects/[slug]">) {
   const project = await getProject(params);
+  const posts = getAllPosts().filter((post) => post.project === project.slug);
   return (
     <article className="entry">
       <header className="entry-header">
@@ -27,15 +28,19 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         <h1>{project.title}</h1>
         <p className="lede">{project.summary}</p>
         <div className="entry-meta entry-detail">
-          {project.status === "active" && <span className="badge kind">{project.status}</span>}
+          {project.status === "active"
+            ? <span className="badge kind badge-active">{project.status}</span>
+            : <span className="badge kind">Earlier experiment</span>}
           <a className="meta-link" href={project.repo}><Icon name="github" />GitHub</a>
         </div>
         <TagLinks tags={project.tags} />
       </header>
-      <section className="related-posts">
-        <h2>Posts about {project.title}</h2>
-        <PostList posts={getAllPosts().filter((post) => post.project === project.slug)} />
-      </section>
+      {posts.length > 0 && (
+        <section className="related-posts">
+          <h2>Posts about {project.title}</h2>
+          <PostList posts={posts} />
+        </section>
+      )}
     </article>
   );
 }

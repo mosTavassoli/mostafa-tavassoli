@@ -2,8 +2,6 @@
 .featured-projects { display: grid; gap: .8rem; }
 .featured-projects > li { padding: .8rem; background: var(--panel); border: 1px solid var(--line); border-radius: .4rem; }
 .project-title { font-weight: 650; overflow-wrap: anywhere; }
-.badge-active { color: var(--teal); border-color: color-mix(in srgb, var(--teal) 55%, transparent); background: color-mix(in srgb, var(--teal) 12%, transparent); }
-.badge-active::before { content: ""; display: inline-block; width: .45rem; height: .45rem; margin-right: .35rem; border-radius: 50%; background: var(--teal); vertical-align: .08rem; }
 .project-groups li > p { margin-top: .25rem; }
 .project-groups .earlier-projects-heading { margin-block: 1.15rem .5rem; font-size: 1.12rem; }
 .earlier-projects { display: grid; gap: .5rem; font-size: .92rem; }
