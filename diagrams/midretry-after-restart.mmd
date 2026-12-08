@@ -1,0 +1,6 @@
+sequenceDiagram
+    participant K as Kafka
+    participant C as JVM 2
+    C->>K: Rejoin the same groups
+    K-->>C: Resume from saved offset 2
+    Note over K,C: fail-slow not redelivered<br/>No fail-slow in DLT

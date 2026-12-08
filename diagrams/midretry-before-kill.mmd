@@ -1,0 +1,24 @@
+---
+config:
+  themeVariables:
+    noteBkgColor: "#e5534b"
+    noteBorderColor: "#e5534b"
+    noteTextColor: "#16181d"
+---
+sequenceDiagram
+    participant K as Kafka
+    participant C as JVM 1
+    K->>C: Source 0: fail-slow
+    K->>C: Source 1: fail-fast
+    K->>C: Source 2: fast-ok
+    K->>C: Source 3: slow-ok
+    C->>K: Forward both failures
+    par Unordered retries
+        K->>C: Retry 0: fail-slow
+        C->>C: Still running
+    and
+        K->>C: Retry 1: fail-fast
+        C->>C: Finishes first
+        C->>K: Save next offset 2
+    end
+    Note over C: Forced kill

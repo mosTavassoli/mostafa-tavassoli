@@ -2,6 +2,14 @@
   "renderer": "minlag/mermaid-cli:11.12.0@sha256:bad64c9d9ad917c8dfbe9d9e9c162b96f6615ff019b37058638d16eb27ce7783",
   "configSha256": "637b0ee724334cdb5a37264045edc1c71d1e3c956dc552e216e2a140be8df102",
   "diagrams": {
+    "midretry-after-restart.mmd": {
+      "sourceSha256": "fa7eda43de17a0b0365c2f7a22dcd1058d71777ae249925a066a78ccc98731f1",
+      "svgSha256": "042a33c979cfd84d5d5d5a4db507a22a6f9045676edc558aedf85b324824d583"
+    },
+    "midretry-before-kill.mmd": {
+      "sourceSha256": "1f9450f9a2e7e472a09c17018193927079f6f591f36f0c13923fa70841ba0de5",
+      "svgSha256": "c122e8e40b7d46b3d82047bbe473d65cb0f0720ce25828d9fe841ff8a25cb51f"
+    },
     "replay-after-restart.mmd": {
       "sourceSha256": "0f690a4c104d8c784166f1f911bdd4599b11b86bbab7c8aa02b748e39d0d3f90",
       "svgSha256": "777439beb146fa44242032c2d8aa9b91522ad8cfc201c191feca98bff8004519"
