@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="640" viewBox="0 0 400 640" role="img" aria-labelledby="title description">
+  <title id="title">How a clean restart skipped the failed record</title>
+  <desc id="description">One partition. The async listener fails offset 0. The broker already shows committed offset 1 before offset 0 is retried or recovered. The Spring context is closed normally in that gap. A new context in the same group resumes from the group's committed offset (1 by default, 2 with awaitAsyncResultsOnStop) and consumes a sentinel record. Offset 0 is never retried and never reaches the dead-letter topic. Without the close, offset 0 is retried and dead-lettered. A blocking listener closed mid-retry dead-lettered it once.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 8 4 0 8Z" fill="#9aa3ad"/>
+    </marker>
+    <marker id="ok-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 8 4 0 8Z" fill="#4fb3a9"/>
+    </marker>
+  </defs>
+  <g fill="#1d2027" stroke="#9aa3ad" stroke-opacity=".55">
+    <rect x="24" y="58" width="352" height="64" rx="8"/>
+    <rect x="24" y="148" width="352" height="64" rx="8" stroke="#e5534b" stroke-opacity="1"/>
+    <rect x="24" y="238" width="352" height="64" rx="8"/>
+    <rect x="24" y="328" width="352" height="64" rx="8"/>
+    <rect x="24" y="418" width="352" height="64" rx="8" stroke="#e5534b" stroke-opacity="1"/>
+    <rect x="24" y="532" width="352" height="84" rx="8" stroke="#4fb3a9" stroke-opacity="1" stroke-dasharray="5 4"/>
+  </g>
+  <g fill="none" stroke="#9aa3ad" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M48 122V146"/>
+    <path d="M48 212V236"/>
+    <path d="M48 302V326"/>
+    <path d="M48 392V416"/>
+  </g>
+  <g fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <!-- 1: failed record -->
+    <g stroke="#9aa3ad"><circle cx="352" cy="90" r="12"/><path d="M347 85l10 10M357 85l-10 10"/></g>
+    <!-- 2: commit marker (flag) -->
+    <g stroke="#e5534b"><path d="M344 194v-28"/><path d="M344 167h18l-4 6 4 6h-18"/></g>
+    <!-- 3: power off -->
+    <g stroke="#9aa3ad"><path d="M352 257v12"/><path d="M345 262a10 10 0 1 0 14 0"/></g>
+    <!-- 4: restart -->
+    <g stroke="#9aa3ad"><path d="M362 357a10 10 0 1 1-3-7"/><path d="M360 344v7h-7"/></g>
+    <!-- 5: missing record -->
+    <g stroke="#e5534b"><rect x="342" y="439" width="20" height="22" rx="3" stroke-dasharray="3 3"/><path d="M338 465l28-30"/></g>
+    <!-- control: recovered -->
+    <g stroke="#4fb3a9"><circle cx="352" cy="562" r="12"/><path d="M346 562l4 4 8-8"/></g>
+  </g>
+  <g fill="#eef0f3" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+    <text x="24" y="35" font-size="21" font-weight="650">Async listener, clean restart</text>
+    <g font-size="17" font-weight="650">
+      <text x="44" y="85">1 · Offset 0 fails</text>
+      <text x="44" y="175" fill="#e5534b">2 · Broker: committed offset 1</text>
+      <text x="44" y="265">3 · Context closed normally</text>
+      <text x="44" y="355">4 · New context, same group</text>
+      <text x="44" y="445" fill="#e5534b">5 · Group skips offset 0</text>
+      <text x="44" y="559" fill="#4fb3a9">Controls</text>
+    </g>
+    <g font-size="15" fill="#9aa3ad">
+      <text x="44" y="108">Retry is pending (seek-based)</text>
+      <text x="44" y="198">Before offset 0 is retried or recovered</text>
+      <text x="44" y="288">In the gap before the retry · no kill</text>
+      <text x="44" y="378">Resumes past offset 0, consumes a sentinel</text>
+      <text x="44" y="468">Never retried · not in the dead-letter topic</text>
+      <text x="44" y="582">Async, no close: retried, then dead-lettered</text>
+      <text x="44" y="603">Blocking, closed mid-retry: dead-lettered once</text>
+    </g>
+    <text x="24" y="512" font-size="14" fill="#9aa3ad">Async: skipped 9/9 · Blocking: recovered 9/9 (Windows)</text>
+  </g>
+</svg>
