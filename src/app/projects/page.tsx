@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata(
   "/projects", "Projects",
-  `Open-source projects by ${siteName} for testing Kafka consumers, distributed systems, and AI agents under failure.`,
+  `Open-source Kafka consumer crash and redelivery tests, upstream contributions, and earlier experiments by ${siteName}.`,
 );
 
 export default function ProjectsPage() {

@@ -14,7 +14,7 @@ export default function CVPage() {
     <article className="cv">
       <header className="cv-header">
         <h1>{siteName}</h1>
-        <p className="cv-tagline">Backend Engineer · Kafka · Distributed systems</p>
+        <p className="cv-tagline">Software Engineer II · Backend: C#/.NET, Java/Kotlin · Independent Kafka reliability work</p>
         <div className="cv-contact">
           <span>{location}</span>
           <ul className="links" aria-label="Profiles" role="list">

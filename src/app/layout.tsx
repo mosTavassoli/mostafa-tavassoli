@@ -24,7 +24,7 @@ const personJsonLd = {
   "@id": personId,
   name: siteName,
   url: authorUrl,
-  jobTitle: "Software Engineer",
+  jobTitle: "Software Engineer II",
   description: siteDescription,
   knowsAbout: ["Apache Kafka", "Distributed systems", "Kubernetes", "Java", "Spring", "Quarkus", "PostgreSQL", "Software architecture"],
   alumniOf: { "@type": "CollegeOrUniversity", name: "Politecnico di Torino" },

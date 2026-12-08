@@ -7,6 +7,7 @@
 .hero-updates a { display: flex; align-items: center; gap: .55rem; min-height: 2rem; font-size: .9rem; text-decoration: none; }
 .hero-update-label { flex: none; color: var(--muted); font: 600 .78rem/1.4 var(--mono); white-space: nowrap; }
 .hero-update-text { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hero-updates a[href="/now"] .hero-update-text { padding-block: .25rem; white-space: normal; }
 .hero-update-arrow { flex: none; color: var(--teal); }
 .hero-updates a:hover .hero-update-text, .hero-updates a:focus-visible .hero-update-text { text-decoration: underline; }
 .lab-grid { position: absolute; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; }

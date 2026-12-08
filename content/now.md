@@ -1,5 +1,7 @@
-Planning the next study, 'Agents under failure': what happens when an AI agent calls a tool twice after a crash.
+Preparing the January rerun of the Kubernetes consumer-shutdown study.
 
-The outbox series is published. Proposed fixes for [SmallRye #3655](https://github.com/smallrye/smallrye-reactive-messaging/issues/3655) and [Spring Kafka #5012](https://github.com/spring-projects/spring-kafka/issues/5012) are awaiting maintainer review.
+Two SmallRye pull requests are open: [#3657](https://github.com/smallrye/smallrye-reactive-messaging/pull/3657) and [#3660](https://github.com/smallrye/smallrye-reactive-messaging/pull/3660) (draft).
 
-Updated: 2026-12-06
+After the rerun: does an AI agent reading Kafka events produce the same simulated effect twice when an event is redelivered?
+
+Updated: 2026-12-08
