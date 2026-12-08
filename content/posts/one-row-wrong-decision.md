@@ -19,30 +19,101 @@ links:
   - { label: "Results", url: "https://github.com/mosTavassoli/streamjack/blob/main/docs/stale-decision.md" }
 ---
 
-Yes. The stale decision could survive even though every tested case left exactly one row.
+Yes. All six cases left exactly one refund row. In two of them, that row said `APPROVE` even though the second worker had decided `REVIEW`. That's the wrong result **if the newer delivery is supposed to decide**.
 
 ## Question
 
-If two deliveries produce different decisions, does storing exactly one row tell you which decision survived?
+If two deliveries produce different decisions for the same ticket, does storing exactly one row tell you which decision survived?
+
+An earlier crash-and-redelivery test checked for one row per customer message, but its scripted model made the same decision on every attempt. That can catch duplicate rows, not a stale decision replacing the newer one. A reader asked what happens if the original worker finishes after its lock expires and another worker has already taken over. This time I made the two answers disagree.
 
 ## What I did
 
-I forced the timing so that a slow worker lost its share-group lock and finished after the record went to a second worker, which decided differently. I compared the stored decision in both write orders.
+I sent one refund ticket to a topic with one partition. Two workers joined the same Kafka share group, with a three-second record lock. I'll call the worker that got the ticket first **A** and the one that got the redelivery **B**.
+
+1. A decided `APPROVE`. The test blocked its consumer thread before it could save `APPROVE`, standing in for a slow model call. Its record lock expired while it waited.
+2. Kafka delivered the same partition and offset to B with delivery count 2. B decided `REVIEW`. The answers were scripted by delivery attempt; no model was called.
+3. Once both workers had decided, the test let one try to save its decision and waited for that attempt to finish before releasing the other. In the **stale-writes-first** order, A attempted its write before B; in **stale-writes-last**, B went first. In the epoch-checked cases, both workers had already claimed their database epochs before either tried to save a decision.
+
+![Timeline: Kafka delivers one refund ticket to worker A, which claims epoch 1 in the epoch-checked strategy and decides APPROVE. A waits to save APPROVE. Its share-group record lock expires while it waits. Kafka redelivers the same record to worker B, which claims epoch 2 in that strategy and decides REVIEW. Both then attempt to write: A before B in the stale-first order, B before A in the stale-last order. All six cases leave one row. Stale first: upsert stores REVIEW, insert-if-absent stores APPROVE, and epoch-checked stores REVIEW. Stale last: upsert stores APPROVE, insert-if-absent stores REVIEW, and epoch-checked stores REVIEW. In both epoch-checked orders, epoch 1 updates zero rows and epoch 2 updates one.](/diagrams/stale-decision-timeline.svg)
+
+The three strategies below use simplified SQL from the test. Each uses `ticket_id` as the primary key. Only the third strategy records a database claim.
+
+### Last-write-wins upsert
+
+Insert a decision if the ticket has no row yet; otherwise replace the decision already there. The primary key prevents a second row, not a second write to the same row.
+
+```sql
+INSERT INTO refund_decisions (ticket_id, decision) VALUES (?, ?)
+ON CONFLICT (ticket_id) DO UPDATE SET decision = EXCLUDED.decision;
+```
+
+### Insert if absent
+
+Leave an existing decision alone. The result is whichever decision was committed first, not necessarily the one from the first or the latest delivery.
+
+```sql
+INSERT INTO refund_decisions (ticket_id, decision) VALUES (?, ?)
+ON CONFLICT (ticket_id) DO NOTHING;
+```
+
+### Epoch-checked write
+
+On receipt, claim a version number for the ticket in PostgreSQL. The first claim creates the row at epoch 1 without setting a decision; the next claim increments the epoch. When saving a decision, update the row only if it still has the epoch returned to that worker. That condition is the *fence*: a write with an older claim doesn't match the row.
+
+```sql
+-- On receipt: claim the next epoch.
+INSERT INTO refund_decisions (ticket_id, owner_epoch) VALUES (?, 1)
+ON CONFLICT (ticket_id) DO UPDATE
+SET owner_epoch = refund_decisions.owner_epoch + 1
+RETURNING owner_epoch;
+
+-- On save: use the epoch returned by the claim.
+UPDATE refund_decisions SET decision = ?
+WHERE ticket_id = ? AND owner_epoch = ?;
+```
 
 ## What I saw
 
-Every tested case ended with one row. A write that inserts or overwrites the row (a last-write-wins upsert) kept the stale decision when the stale worker wrote last. Insert-if-absent kept the stale decision when that worker wrote first. Only the epoch-checked write, which checks that the worker still holds the latest database claim, preserved the second delivery's decision in both orders. The test also records each write: in both orders, the stale worker's write (epoch 1) updated no row and the newer write (epoch 2) updated one, so the stale worker was fenced out rather than merely losing the race. The stale worker's acknowledgement, sent after the other worker's, returned no error.
+Every case passed the same “no duplicates” check: exactly one row for the ticket. Here is what that row actually stored:
+
+| Write strategy | Stale writes first (A → B) | Stale writes last (B → A) |
+| --- | --- | --- |
+| Last-write-wins upsert | `REVIEW` | **`APPROVE` (stale)** |
+| Insert if absent | **`APPROVE` (stale)** | `REVIEW` |
+| Epoch-checked write | `REVIEW` | `REVIEW` |
+
+With upsert and B writing first, the row held `REVIEW` until A overwrote it with `APPROVE`. With insert-if-absent and A writing first, B couldn't replace `APPROVE`. The row-count assertion missed both failures to keep the newer decision.
+
+The epoch result shows more than who won. **In both orders, A's update at epoch 1 affected 0 rows and B's update at epoch 2 affected 1.** Even when A tried to save first, B had already claimed epoch 2. A's decision never went into the row in either epoch-checked case; it wasn't saved and then overwritten.
+
+The test also checked the delivery history: it saw exactly two deliveries of the same partition and offset, on different workers, with delivery counts 1 and 2. It saw no further delivery during the four-second observation window after the acknowledgements.
+
+### Why the acknowledgement didn't help
+
+After both database write attempts finished, B acknowledged with `ACCEPT`, then A did the same. A's late `commitSync()` returned no partition error in the reported run. The test recorded that result but did not assert it. No error from Kafka was not proof that A still held the lock or that its PostgreSQL write took effect: in the epoch-checked cases, A's write had already affected zero rows.
 
 ## What to do
 
-- Check the decision stored in the row, not just the row count.
-- Test both write orders.
-- Use the database claim to block stale writes; don't rely on the acknowledgement to do it.
+**Choose the rule before choosing the SQL.** If the newer delivery is supposed to decide, `APPROVE` is wrong in the two highlighted cases. If the first committed decision is final, insert-if-absent implements that rule, and `APPROVE` is the intended result when A commits first. An unconditional upsert keeps whichever decision is written last.
+
+**Enforce the rule where the decision is stored.** If the newer claim should win, check it in the database update itself. Keep deduplication keyed by the business ID, but don't treat it as a decision rule. Kafka's delivery count helped verify redelivery in this test; the database epoch was what the update checked.
+
+**Test the decision and the writes, not just the count.** Make the two attempts disagree, force both write orders, and assert the stored decision. Where you expect a stale write to be blocked, check whether that specific write changed a row. If both attempts produce the same answer, the final value can't tell you whether the stale one overwrote the newer one.
 
 ## Limits
 
-Tested with Kafka 4.2.1, PostgreSQL 17, a plain Kafka client, a scripted model, and forced timing.
+- **Forced timing, one record, one partition.** The test shows what happens in the two controlled orders, not how often either happens in production. It did not test how a stale acknowledgement behaves when earlier records are still unacknowledged.
+- **Scripted decisions and a plain Kafka client.** The test used Kafka 4.2.1 and PostgreSQL 17.11 in Testcontainers. It did not measure how often a real model changes its answer on redelivery or test any consumer framework.
+- **The epoch tracks the order of database claims, not Kafka deliveries.** Here A claimed before it paused. If A instead paused *before* claiming and claimed after B, A would get the higher epoch. Claiming as soon as the worker receives the record narrows that window; it doesn't close it.
+- **The fence covers this row.** It does not stop a stale worker from sending an email or calling a payment API. A separate epoch check before an external call still leaves a gap. The receiving system needs to enforce its own fencing or idempotency rule.
 
 ## Evidence
 
-The results compare the stored decision across both write orders; the DEV article explains why a clean row count wasn't enough.
+The [integration test](https://github.com/mosTavassoli/streamjack/blob/c9f8d5101b1012bf3d20c9e300e42b35bf7f36b7/streamjack-kafka/src/test/java/io/github/mostavassoli/streamjack/kafka/StaleDecisionIT.java) asserts the stored decision and prints a `DECISION RESULT` line for each case, including deliveries, epochs, whether each write applied, and acknowledgement results. The [results write-up](https://github.com/mosTavassoli/streamjack/blob/c9f8d5101b1012bf3d20c9e300e42b35bf7f36b7/docs/stale-decision.md) records the late acknowledgement and the limits of that observation.
+
+To run just this integration test from the Streamjack checkout, use Java 21, Maven, and Docker:
+
+```text
+mvn -pl streamjack-kafka -am verify -Dtest=none -Dsurefire.failIfNoSpecifiedTests=false -Dit.test=StaleDecisionIT -Dfailsafe.failIfNoSpecifiedTests=false
+```

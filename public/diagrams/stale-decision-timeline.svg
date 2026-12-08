@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="776" viewBox="0 0 400 776" role="img" aria-labelledby="title description">
+  <title id="title">One refund ticket, two decisions</title>
+  <desc id="description">Kafka delivers a refund ticket to worker A, which claims epoch 1 in the epoch-checked strategy and decides APPROVE. A waits to save APPROVE. Its record lock expires while it waits. Kafka redelivers the same record to worker B, which claims epoch 2 in that strategy and decides REVIEW. The test releases both write attempts in order: A then B for stale first, or B then A for stale last. Every case leaves one row. Upsert stores REVIEW when A writes first and APPROVE when A writes last. Insert if absent stores APPROVE when A writes first and REVIEW when A writes last. The epoch-checked write stores REVIEW in both orders: epoch 1 updates zero rows and epoch 2 updates one.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 8 4 0 8Z" fill="#9aa3ad"/>
+    </marker>
+  </defs>
+  <g fill="#1d2027" stroke="#9aa3ad" stroke-opacity=".55">
+    <rect x="24" y="58" width="352" height="64" rx="8"/>
+    <rect x="24" y="148" width="352" height="64" rx="8" stroke="#e5534b" stroke-opacity="1"/>
+    <rect x="24" y="238" width="352" height="64" rx="8"/>
+    <rect x="24" y="328" width="352" height="84" rx="8"/>
+    <rect x="24" y="465" width="352" height="84" rx="8"/>
+    <rect x="24" y="563" width="352" height="84" rx="8"/>
+    <rect x="24" y="661" width="352" height="91" rx="8" stroke="#4fb3a9" stroke-opacity="1" stroke-dasharray="5 4"/>
+  </g>
+  <g fill="none" stroke="#9aa3ad" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M48 122V146"/>
+    <path d="M48 212V236"/>
+    <path d="M48 302V326"/>
+  </g>
+  <g fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <g stroke="#9aa3ad"><rect x="341" y="81" width="22" height="18" rx="3"/><path d="m342 83 10 8 10-8"/></g>
+    <g stroke="#e5534b"><circle cx="352" cy="180" r="12"/><path d="M352 173v7l5 3"/></g>
+    <g stroke="#9aa3ad"><path d="M362 269a10 10 0 1 1-3-7"/><path d="M360 256v7h-7"/></g>
+    <g stroke="#9aa3ad"><path d="M341 354h21m-5-5 5 5-5 5m5 7h-21m5-5-5 5 5 5"/></g>
+    <g stroke="#9aa3ad"><path d="M352 481v22m-5-5 5 5 5-5m-15 9h20"/></g>
+    <g stroke="#9aa3ad"><rect x="342" y="580" width="20" height="20" rx="3"/><path d="M347 590h10"/></g>
+    <g stroke="#4fb3a9"><circle cx="352" cy="690" r="12"/><path d="M346 690l4 4 8-8"/></g>
+  </g>
+  <g fill="#eef0f3" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+    <text x="24" y="35" font-size="21" font-weight="650">One refund ticket, two decisions</text>
+    <g font-size="17" font-weight="650">
+      <text x="44" y="85">1 · Kafka delivers to worker A</text>
+      <text x="44" y="175" fill="#e5534b">2 · A’s record lock expires</text>
+      <text x="44" y="265">3 · Kafka redelivers to worker B</text>
+      <text x="44" y="355">4 · Both attempt to write</text>
+      <text x="44" y="492">Last-write-wins upsert</text>
+      <text x="44" y="590">Insert if absent</text>
+      <text x="44" y="688" fill="#4fb3a9">Epoch-checked write</text>
+    </g>
+    <g font-size="15" fill="#9aa3ad">
+      <text x="44" y="108">Claims epoch 1* · decides APPROVE</text>
+      <text x="44" y="198">A waits before saving APPROVE</text>
+      <text x="44" y="288">Claims epoch 2* · decides REVIEW</text>
+      <text x="44" y="378">Stale first: A then B</text>
+      <text x="44" y="399">Stale last: B then A</text>
+      <text x="44" y="515">Stale first → <tspan fill="#4fb3a9">REVIEW</tspan></text>
+      <text x="44" y="536">Stale last → <tspan fill="#e5534b">APPROVE (stale)</tspan></text>
+      <text x="44" y="613">Stale first → <tspan fill="#e5534b">APPROVE (stale)</tspan></text>
+      <text x="44" y="634">Stale last → <tspan fill="#4fb3a9">REVIEW</tspan></text>
+      <text x="44" y="711">Both orders → <tspan fill="#4fb3a9">REVIEW</tspan></text>
+      <text x="44" y="734">Epoch 1 updates 0 rows · epoch 2 updates 1</text>
+    </g>
+    <g font-size="14" fill="#9aa3ad">
+      <text x="24" y="436">* Only the epoch-checked cases claim epochs.</text>
+      <text x="24" y="455">Stored decision · one row in every case</text>
+    </g>
+  </g>
+</svg>
