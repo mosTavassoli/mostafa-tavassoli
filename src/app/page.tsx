@@ -3,10 +3,11 @@ import { FindingsGlance } from "@/components/findings-glance";
 import { JsonLd } from "@/components/json-ld";
 import { CaseFile, LabGrid } from "@/components/lab-dashboard";
 import { PostList } from "@/components/post-list";
+import { ProjectGroups } from "@/components/project-groups";
 import { experiences, siteDescription, siteName, siteTitle } from "@/data/site";
 import { readNow } from "@/lib/content-source.mjs";
 import { HIGHLIGHT_MAX_AGE_DAYS, isFresh, NOW_MAX_AGE_DAYS } from "@/lib/freshness.mjs";
-import { getAllPosts, getProjects, type Finding } from "@/lib/posts";
+import { getAllPosts, type Finding } from "@/lib/posts";
 import { pageMetadata, personId, siteHref } from "@/lib/seo";
 import "./lab.css";
 
@@ -28,7 +29,6 @@ export default function Home() {
   const posts = getAllPosts();
   const findings = posts.filter((post): post is Finding => post.format === "finding");
   const featured = findings.find((finding) => finding.featured);
-  const projects = getProjects();
   const buildDate = new Date();
   const highlighted = posts.find((post) => post.highlight);
   const freshHighlight = highlighted && isFresh(highlighted.date, HIGHLIGHT_MAX_AGE_DAYS, buildDate) ? highlighted : undefined;
@@ -75,14 +75,7 @@ export default function Home() {
 
       <section className="home-section">
         <h2>Projects</h2>
-        <ul className="lab-projects">
-          {projects.map(({ slug, title, status, summary }) => (
-            <li key={slug}>
-              <a href={`/projects/${slug}`}>{title}</a> <span className="badge kind">{status}</span>
-              <p>{summary}</p>
-            </li>
-          ))}
-        </ul>
+        <ProjectGroups heading="h3" />
       </section>
 
       <section className="home-section">

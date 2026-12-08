@@ -18,7 +18,7 @@ import { formats, tags, verdictLabels } from "../data/taxonomy.ts";
 /** @typedef {{title: string, date: string, summary: string, links: EvidenceLink[], tags: Tag[], series?: string, project?: string, featured?: boolean, highlight?: boolean, highlightText?: string, replay?: FailureReplayData}} Common */
 /** @typedef {{before: string, after: string, reproduce: string}} CaseFile */
 /** @typedef {Common & ({format: Exclude<Format, "finding">} | {format: "finding", outcome: Outcome, outcomeText: string, outcomeHeld?: string, verdict: Verdict, limits: string, platforms?: string[], failureLine?: string, shortName?: string, system?: string, caseFile?: CaseFile})} PostData */
-/** @typedef {{title: string, summary: string, status: "active" | "paused" | "archived", repo: string, tags: Tag[], order: number}} ProjectData */
+/** @typedef {{title: string, summary: string, status: "active" | "paused" | "archived" | "folded", repo: string, tags: Tag[], order: number}} ProjectData */
 
 const root = join(process.cwd(), "content");
 const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -157,7 +157,7 @@ function readDocument(directory, file, fields) {
 
 export function readProjectFile(file) {
   const { slug, data, content, fail } = readDocument("projects", file, projectFields);
-  if (!["active", "paused", "archived"].includes(data.status)) fail("status must be active, paused, or archived");
+  if (!["active", "paused", "archived", "folded"].includes(data.status)) fail("status must be active, paused, archived, or folded");
   if (!isHttpUrl(data.repo)) fail("repo must be an absolute HTTP(S) URL");
   if (!Number.isInteger(data.order) || data.order < 1) fail("order must be a positive integer");
   return { slug, content, metadata: /** @type {ProjectData} */ (data) };

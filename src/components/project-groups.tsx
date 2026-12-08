@@ -1,0 +1,65 @@
+import { getProjects } from "@/lib/posts";
+import { upstream } from "@/data/upstream";
+import { Icon } from "@/components/icons";
+import "./project-groups.css";
+
+type Project = ReturnType<typeof getProjects>[number];
+
+function ProjectRow({ project }: { project: Project }) {
+  const { slug, title, status, summary, repo } = project;
+  return (
+    <li>
+      <div className="entry-meta">
+        <a className="project-title" href={`/projects/${slug}`}>{title}</a>
+        {status === "active" && <span className="badge kind badge-active">{status}</span>}
+        <a className="meta-link" href={repo} aria-label={`GitHub repository for ${title}`}><Icon name="github" />GitHub</a>
+      </div>
+      <p className="muted">{summary}</p>
+    </li>
+  );
+}
+
+function upstreamSummary() {
+  const issues = upstream.filter(({ kind }) => kind === "issue");
+  const projects = [...new Set(issues.map(({ project }) => project))].join(" and ");
+  const confirmed = issues.filter(({ state }) => state !== "reported").length;
+  const verified = issues.filter(({ fixVerified }) => fixVerified).length;
+  const mergedPrs = upstream.filter(({ kind, state }) => kind === "pr" && state === "merged");
+  const merged = mergedPrs.length;
+  const parts = [`${issues.length} issues reported to ${projects}`];
+  if (confirmed) parts.push(`${confirmed} confirmed by a maintainer`);
+  if (verified) parts.push(`${verified} proposed fixes verified on a real broker`);
+  if (merged) {
+    const where = [...new Set(mergedPrs.map(({ project }) => project))].join(" and ");
+    parts.push(`${merged} merged PR${merged > 1 ? "s" : ""} to ${where}`);
+  }
+  return `${parts.join(" · ")}.`;
+}
+
+export function ProjectGroups({ heading: Heading }: { heading: "h2" | "h3" }) {
+  const projects = getProjects();
+  const active = projects.filter(({ status }) => status === "active");
+  const earlier = projects.filter(({ status }) => status === "paused" || status === "archived");
+
+  return (
+    <div className="project-groups">
+      <ul className="featured-projects" role="list">
+        {active.map((project) => <ProjectRow key={project.slug} project={project} />)}
+        <li>
+          <div className="entry-meta">
+            <a className="project-title" href="/findings#upstream">Upstream contributions</a>
+          </div>
+          <p className="muted">{upstreamSummary()}</p>
+        </li>
+      </ul>
+      {earlier.length > 0 && (
+        <>
+          <Heading className="earlier-projects-heading">Earlier experiments</Heading>
+          <ul className="earlier-projects" role="list">
+            {earlier.map((project) => <ProjectRow key={project.slug} project={project} />)}
+          </ul>
+        </>
+      )}
+    </div>
+  );
+}

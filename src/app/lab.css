@@ -47,15 +47,6 @@
 .copy-command button:hover { border-color: var(--teal); color: var(--teal); }
 .lab-upstream-status { margin-top: .7rem; color: var(--muted); font-size: .94rem; }
 
-.lab-projects { display: grid; gap: .8rem; }
-.lab-projects li { padding: .8rem; background: var(--panel); border: 1px solid var(--line); border-radius: .4rem; }
-.lab-projects a { font-weight: 650; }
-.lab-projects p { margin-top: .25rem; color: var(--muted); }
-
-@media (min-width: 48rem) {
-  .lab-projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
 @media (min-width: 58rem) {
   .lab-hero { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
 }

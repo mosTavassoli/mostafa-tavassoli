@@ -27,7 +27,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         <h1>{project.title}</h1>
         <p className="lede">{project.summary}</p>
         <div className="entry-meta entry-detail">
-          <span className="badge kind">{project.status}</span>
+          {project.status === "active" && <span className="badge kind">{project.status}</span>}
           <a className="meta-link" href={project.repo}><Icon name="github" />GitHub</a>
         </div>
         <TagLinks tags={project.tags} />
