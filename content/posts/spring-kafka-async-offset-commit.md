@@ -15,7 +15,7 @@ shortName: "Async offset commit"
 system: "Spring for Apache Kafka"
 failureLine: "Offset committed before retry or recovery."
 links:
-  # - { label: "DEV", url: "TODO" }
+  - { label: "DEV", url: "https://dev.to/mostavassoli/spring-kafka-skipped-a-failed-record-after-a-clean-restart-225n" }
   - { label: "Issue #5027", url: "https://github.com/spring-projects/spring-kafka/issues/5027" }
   - { label: "Reproducer", url: "https://github.com/mosTavassoli/spring-kafka-async-commit-repro" }
   - { label: "PR #5028", url: "https://github.com/spring-projects/spring-kafka/pull/5028" }
