@@ -11,6 +11,8 @@ type UpstreamItem = {
   fixLabel?: string;
 };
 
+export const upstreamCheckedAt = "2026-12-08";
+
 export const upstream: UpstreamItem[] = [
   {
     project: "SmallRye Reactive Messaging",

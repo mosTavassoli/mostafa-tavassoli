@@ -1,5 +1,6 @@
 import { listPostFiles, listProjectFiles, readNow, readPostFile, readProjectFile } from "../src/lib/content-source.mjs";
-import { NOW_MAX_AGE_DAYS, utcAgeDays } from "../src/lib/freshness.mjs";
+import { upstreamCheckedAt } from "../src/data/upstream.ts";
+import { NOW_MAX_AGE_DAYS, UPSTREAM_MAX_AGE_DAYS, utcAgeDays } from "../src/lib/freshness.mjs";
 
 const posts = listPostFiles();
 const projects = listProjectFiles();
@@ -11,6 +12,12 @@ const checks = [
     const age = utcAgeDays(updated);
     if (age > NOW_MAX_AGE_DAYS) {
       console.warn(`WARNING now.md: last updated ${updated} (${age} days ago); the homepage NOW link is hidden.`);
+    }
+  }],
+  ["src/data/upstream.ts", () => {
+    const age = utcAgeDays(upstreamCheckedAt);
+    if (age > UPSTREAM_MAX_AGE_DAYS) {
+      console.warn(`WARNING src/data/upstream.ts: last checked ${upstreamCheckedAt} (${age} days ago); review the upstream links.`);
     }
   }],
 ];

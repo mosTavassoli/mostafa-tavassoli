@@ -144,6 +144,23 @@ to `main`, and the daily GitHub Actions workflow triggers a rebuild at
 
 Run `npm run validate` before publishing. CI also validates as part of lint.
 
+## Review upstream contributions
+
+Review every issue and fix link in `src/data/upstream.ts`. Update the status text
+and summary fields by hand; a merge is not a release, and verification needs its
+own evidence. Once the full list has been reviewed, set `upstreamCheckedAt` to
+that UTC date (`YYYY-MM-DD`), even if nothing changed. The Upstream contributions
+card shows this date, and content validation warns after 30 days.
+
+The Upstream status check runs Mondays at 07:00 UTC and can also be run manually
+from Actions. It reports closes, reopens, merges, and new comments (including PR
+line comments) on later UTC dates in one website issue, or adds a comment to the
+existing open review issue. It never rewrites the site. Run
+`node scripts/check-upstream.mjs --dry-run` locally to see the report without
+writing to GitHub; no token is required for public links. Keep `url` and `fixUrl`
+as plain quoted literals on their own lines so the no-build checker can read
+them; URL fragments are ignored.
+
 ## Main audiences
 
 - Engineers interested in backend and distributed systems

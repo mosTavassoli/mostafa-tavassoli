@@ -1,5 +1,6 @@
 export const HIGHLIGHT_MAX_AGE_DAYS = 14;
 export const NOW_MAX_AGE_DAYS = 60;
+export const UPSTREAM_MAX_AGE_DAYS = 30;
 
 /** @param {string} date Validated YYYY-MM-DD. */
 export function utcAgeDays(date, now = new Date()) {

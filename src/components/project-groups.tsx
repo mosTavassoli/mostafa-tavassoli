@@ -1,9 +1,13 @@
 import { getProjects } from "@/lib/posts";
-import { upstream } from "@/data/upstream";
+import { upstream, upstreamCheckedAt } from "@/data/upstream";
 import { Icon } from "@/components/icons";
 import "./project-groups.css";
 
 type Project = ReturnType<typeof getProjects>[number];
+
+const checkedDate = new Intl.DateTimeFormat("en-US", {
+  month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
+}).format(new Date(upstreamCheckedAt));
 
 function ProjectRow({ project }: { project: Project }) {
   const { slug, title, status, summary, repo } = project;
@@ -50,6 +54,7 @@ export function ProjectGroups({ heading: Heading }: { heading: "h2" | "h3" }) {
             <a className="project-title" href="/findings#upstream">Upstream contributions</a>
           </div>
           <p className="muted">{upstreamSummary()}</p>
+          <p className="muted"><small>Checked <time dateTime={upstreamCheckedAt}>{checkedDate}</time></small></p>
         </li>
       </ul>
       {earlier.length > 0 && (
