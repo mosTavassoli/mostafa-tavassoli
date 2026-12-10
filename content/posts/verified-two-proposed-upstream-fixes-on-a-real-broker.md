@@ -9,4 +9,4 @@ links:
   - { label: "Spring Kafka PR #5017", url: "https://github.com/spring-projects/spring-kafka/pull/5017" }
 ---
 
-I verified both proposed fixes on a real broker and posted before-and-after results on each PR. ChiradeepDhar proposed the SmallRye fix and karanratra proposed the Spring Kafka fix. Both PRs are awaiting maintainer review.
+I verified both proposed fixes on a real broker and posted before-and-after results on each PR. ChiradeepDhar proposed the SmallRye fix, which is still open. karanratra authored the Spring Kafka fix for #5012. Confirmed as a bug; fix merged for 4.2.1 (not yet released).

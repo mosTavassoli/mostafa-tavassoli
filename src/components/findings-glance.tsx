@@ -6,7 +6,7 @@ function UpstreamProof() {
   if (!upstreamIssues.length) return null;
   const projects = [...new Set(upstreamIssues.map(({ project }) => project))];
   const names = new Intl.ListFormat("en", { type: "conjunction" }).formatToParts(projects);
-  const confirmed = upstreamIssues.filter(({ state }) => state === "confirmed" || state === "fixed").length;
+  const confirmed = upstreamIssues.filter(({ state }) => state !== "reported").length;
   const verified = upstreamIssues.filter(({ fixVerified }) => fixVerified).length;
   const fixed = upstreamIssues.filter(({ state }) => state === "fixed").length;
 
@@ -14,7 +14,7 @@ function UpstreamProof() {
     <p className="lab-glance-proof">
       Bugs found in {names.map(({ type, value }, i) => type === "element" ? <span key={i}>{value}</span> : value)}
       {confirmed > 0 && ` · ${confirmed} confirmed by a maintainer`}
-      {verified > 0 && ` · ${verified} proposed ${verified === 1 ? "fix" : "fixes"} verified on a real broker`}
+      {verified > 0 && ` · ${verified} ${verified === 1 ? "fix" : "fixes"} verified on a real broker`}
       {fixed > 0 && ` · ${fixed} fixed upstream`}
     </p>
   );

@@ -42,4 +42,4 @@ Tested with Spring Kafka 4.2.0 and Kafka 4.4.0, using one record, a three-second
 
 ## Evidence
 
-I reported issue #5012. karanratra proposed PR #5017, which is not merged. I verified on a real broker that the proposed fix logs an error per failed partition on the default synchronous path. The callback case was unchanged, with no double logging.
+I reported issue #5012. Confirmed as a bug; fix merged for 4.2.1 (not yet released). karanratra authored PR #5017. I verified on a real broker on Windows that the fix logs an error per failed partition on the default synchronous path. The callback case was unchanged, with no double logging.

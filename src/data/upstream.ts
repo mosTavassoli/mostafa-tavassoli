@@ -11,7 +11,7 @@ type UpstreamItem = {
   fixLabel?: string;
 };
 
-export const upstreamCheckedAt = "2026-12-08";
+export const upstreamCheckedAt = "2026-12-10";
 
 export const upstream: UpstreamItem[] = [
   {
@@ -41,11 +41,11 @@ export const upstream: UpstreamItem[] = [
     url: "https://github.com/spring-projects/spring-kafka/issues/5012",
     problem: "Silent sync ack failures",
     kind: "issue",
-    state: "reported",
+    state: "merged",
     fixVerified: true,
-    status: "Reported; proposed fix verified on a real broker",
+    status: "Confirmed as a bug; fix merged for 4.2.1 (not yet released)",
     fixUrl: "https://github.com/spring-projects/spring-kafka/pull/5017",
-    fixLabel: "PR #5017",
+    fixLabel: "PR #5017 by karanratra (verified on a real broker)",
   },
   {
     project: "Spring for Apache Kafka",

@@ -32,7 +32,7 @@ function upstreamSummary() {
   const merged = mergedPrs.length;
   const parts = [`${issues.length} issues reported to ${projects}`];
   if (confirmed) parts.push(`${confirmed} confirmed by a maintainer`);
-  if (verified) parts.push(`${verified} proposed fixes verified on a real broker`);
+  if (verified) parts.push(`${verified} ${verified === 1 ? "fix" : "fixes"} verified on a real broker`);
   if (merged) {
     const where = [...new Set(mergedPrs.map(({ project }) => project))].join(" and ");
     parts.push(`${merged} merged PR${merged > 1 ? "s" : ""} to ${where}`);
