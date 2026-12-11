@@ -4,6 +4,8 @@ My SmallRye pull request [#3657](https://github.com/smallrye/smallrye-reactive-m
 
 Spring for Apache Kafka [#5012](https://github.com/spring-projects/spring-kafka/issues/5012): confirmed as a bug; fix merged for 4.2.1 (not yet released). karanratra authored [PR #5017](https://github.com/spring-projects/spring-kafka/pull/5017); I verified it before and after on a real broker on Windows.
 
+Micronaut Kafka [#1449](https://github.com/micronaut-projects/micronaut-kafka/issues/1449) (reported by someone else): I [reproduced it on a real broker](https://github.com/micronaut-projects/micronaut-kafka/issues/1449#issuecomment-7610919224) in 3/3 runs. When sending a failed record to the dead-letter topic also fails, the offset is still committed, so the record is lost. My fix, [PR #1450](https://github.com/micronaut-projects/micronaut-kafka/pull/1450), makes single-record listeners go back and retry instead of skipping the record; a maintainer approved it on Dec 11, and it is not merged yet.
+
 Next: does an AI agent reading Kafka events produce the same simulated effect twice when an event is redelivered? I'm turning that question into a short live demo: a simulated refund, a consumer stopped at the wrong moment, and a ledger that shows whether the refund was recorded once or twice.
 
 Updated: 2026-12-11
