@@ -11,7 +11,7 @@ type UpstreamItem = {
   fixLabel?: string;
 };
 
-export const upstreamCheckedAt = "2026-12-10";
+export const upstreamCheckedAt = "2026-12-12";
 
 export const upstream: UpstreamItem[] = [
   {
@@ -58,6 +58,36 @@ export const upstream: UpstreamItem[] = [
     status: "Reported; proposed fix verified on a real broker",
     fixUrl: "https://github.com/spring-projects/spring-kafka/pull/5028",
     fixLabel: "PR #5028",
+  },
+  {
+    project: "Spring for Apache Kafka",
+    issue: "#5090",
+    url: "https://github.com/spring-projects/spring-kafka/issues/5090",
+    problem: "Share listener accepts before its future completes",
+    kind: "issue",
+    state: "reported",
+    status: "Reported",
+  },
+  {
+    project: "Spring Cloud Stream",
+    issue: "#3373",
+    url: "https://github.com/spring-cloud/spring-cloud-stream/issues/3373",
+    problem: "Polled record committed when the DLQ send fails",
+    kind: "issue",
+    state: "reported",
+    fixVerified: true,
+    status: "Reported; my proposed fix verified on a real broker",
+    fixUrl: "https://github.com/spring-cloud/spring-cloud-stream/pull/3374",
+    fixLabel: "PR #3374",
+  },
+  {
+    project: "Micronaut Kafka",
+    issue: "PR #1450",
+    url: "https://github.com/micronaut-projects/micronaut-kafka/pull/1450",
+    problem: "Fix for #1449 (reported by someone else): record lost when the dead-letter send fails",
+    kind: "pr",
+    state: "reported",
+    status: "Approved by a maintainer; not yet merged",
   },
   {
     project: "Quarkus LangChain4j workshop",
