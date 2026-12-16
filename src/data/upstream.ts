@@ -11,7 +11,7 @@ type UpstreamItem = {
   fixLabel?: string;
 };
 
-export const upstreamCheckedAt = "2026-12-12";
+export const upstreamCheckedAt = "2026-12-16";
 
 export const upstream: UpstreamItem[] = [
   {
@@ -86,8 +86,8 @@ export const upstream: UpstreamItem[] = [
     url: "https://github.com/micronaut-projects/micronaut-kafka/pull/1450",
     problem: "Fix for #1449 (reported by someone else): record lost when the dead-letter send fails",
     kind: "pr",
-    state: "reported",
-    status: "Approved by a maintainer; not yet merged",
+    state: "merged",
+    status: "Merged; released in Micronaut Kafka 6.3.2",
   },
   {
     project: "Quarkus LangChain4j workshop",
