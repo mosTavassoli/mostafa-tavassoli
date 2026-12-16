@@ -8,6 +8,6 @@ Micronaut Kafka [#1449](https://github.com/micronaut-projects/micronaut-kafka/is
 
 Still open: Spring Kafka [#5090](https://github.com/spring-projects/spring-kafka/issues/5090) (a share-group listener's offset is accepted before its returned future finishes), Spring Cloud Stream [#3373](https://github.com/spring-cloud/spring-cloud-stream/issues/3373) with my proposed fix [#3374](https://github.com/spring-cloud/spring-cloud-stream/pull/3374), and my SmallRye pull request [#3657](https://github.com/smallrye/smallrye-reactive-messaging/pull/3657). The Spring Kafka [#5012](https://github.com/spring-projects/spring-kafka/issues/5012) fix, which I verified on a real broker, is merged for 4.2.1 but not yet released.
 
-[streamjack](/projects/streamjack) is paused. I'm looking for one Kafka developer who has never seen it to check whether its reports are understandable without me.
+For [streamjack](/projects/streamjack), I'm looking for one Kafka developer who has never seen it to check whether its reports are understandable without me.
 
 Updated: 2026-12-16
