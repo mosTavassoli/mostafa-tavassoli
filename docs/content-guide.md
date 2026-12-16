@@ -169,6 +169,10 @@ Add the slug to `tags` and its display name to `tagLabels` in
 `src/data/taxonomy.ts`. Unknown or duplicate tags fail validation. A static
 filter page is generated for every tag, even before a post uses it.
 
+Each tag also has an RSS feed at `/writing/tag/<tag>/feed.xml`. Use the
+`postgresql` tag for posts specifically about PostgreSQL and use that feed
+for Planet PostgreSQL; `databases` covers a broader set of posts.
+
 ## Update the homepage strip
 
 Set `highlight: true` on a post to nominate it for NEW. The latest highlighted

@@ -1,6 +1,6 @@
 export const tags = [
   "distributed-systems", "kafka", "kubernetes", "java", "spring", "quarkus",
-  "databases", "architecture", "ai-systems", "security", "testing", "leadership",
+  "databases", "postgresql", "architecture", "ai-systems", "security", "testing", "leadership",
 ] as const;
 
 export const formats = ["finding", "deep-dive", "decision", "note", "log"] as const;
@@ -22,6 +22,7 @@ export const tagLabels = {
   spring: "Spring",
   quarkus: "Quarkus",
   databases: "Databases",
+  postgresql: "PostgreSQL",
   architecture: "Architecture",
   "ai-systems": "AI systems",
   security: "Security",
