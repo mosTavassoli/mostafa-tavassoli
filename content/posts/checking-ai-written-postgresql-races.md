@@ -41,4 +41,4 @@ I used [pgrace](https://github.com/mosTavassoli/pgrace), an Apache-2.0 Java libr
 
 These are small samples with fixed workloads, not a model ranking or a general failure rate. The prompts and fixtures gave cues about concurrency, even without the explicit sentence in Arm B. Passing does not prove correctness.
 
-I collected the answers and ran every VM step. Claude helped build the fixture, harness and scripts and draft the write-up. GPT-6.3 Astra and GPT-6.2 Sol reviewed the work. The results links above go live after the study branch is pushed.
+I collected the answers and ran every VM step. Claude helped build the fixture, harness and scripts and draft the write-up. GPT-6.3 Astra and GPT-6.2 Sol reviewed the work.
