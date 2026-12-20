@@ -11,14 +11,14 @@ verdict: held
 limits: "Tested: two tasks, 28 runnable answers, fixed PostgreSQL workloads"
 system: "PostgreSQL 17.9"
 links:
-  - { label: "Stock results (Arm A)", url: "https://github.com/mosTavassoli/pgrace/tree/arm-c/results/ai-code-race/RESULTS.md" }
-  - { label: "Stock follow-up (Arm B)", url: "https://github.com/mosTavassoli/pgrace/tree/arm-c/results/ai-code-race-b/RESULTS.md" }
-  - { label: "Room-booking results (Arm C)", url: "https://github.com/mosTavassoli/pgrace/tree/arm-c/case-studies/ai-code-race-c/RESULTS-2026-12-20.md" }
+  - { label: "Stock results (Arm A)", url: "https://github.com/mosTavassoli/pgrace/tree/master/results/ai-code-race/RESULTS.md" }
+  - { label: "Stock follow-up (Arm B)", url: "https://github.com/mosTavassoli/pgrace/tree/master/results/ai-code-race-b/RESULTS.md" }
+  - { label: "Room-booking results (Arm C)", url: "https://github.com/mosTavassoli/pgrace/tree/master/case-studies/ai-code-race-c/RESULTS-2026-12-20.md" }
 ---
 
 `synchronized` can keep two threads apart in one JVM. It can't stop two app instances sharing a database from double-booking a room. In the final room-booking run, our handwritten JVM-local control committed overlaps across instances in **95 of 100 trials**. The ordinary check-then-insert control committed overlaps in **100 of 100**. A control that locked the room row, checked for overlap, then inserted in the same transaction had none.
 
-The database can also keep the right rows while the app gives the wrong answer. In the [18 December host gate](https://github.com/mosTavassoli/pgrace/tree/arm-c/case-studies/ai-code-race-c#full-host-gate-rerun-18-december-2026), a handwritten PostgreSQL exclusion constraint blocked every committed overlap, but **22 of 100 overlap trials** leaked a deadlock (`40P01`) to callers instead of returning `RoomUnavailable`. The data held. The API contract didn't.
+The database can also keep the right rows while the app gives the wrong answer. In the [18 December host gate](https://github.com/mosTavassoli/pgrace/tree/master/case-studies/ai-code-race-c#full-host-gate-rerun-18-december-2026), a handwritten PostgreSQL exclusion constraint blocked every committed overlap, but **22 of 100 overlap trials** leaked a deadlock (`40P01`) to callers instead of returning `RoomUnavailable`. The data held. The API contract didn't.
 
 ## What the AI answers did
 
