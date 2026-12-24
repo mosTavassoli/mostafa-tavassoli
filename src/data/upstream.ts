@@ -11,7 +11,7 @@ type UpstreamItem = {
   fixLabel?: string;
 };
 
-export const upstreamCheckedAt = "2026-12-16";
+export const upstreamCheckedAt = "2026-12-24";
 
 export const upstream: UpstreamItem[] = [
   {
@@ -41,9 +41,9 @@ export const upstream: UpstreamItem[] = [
     url: "https://github.com/spring-projects/spring-kafka/issues/5012",
     problem: "Silent sync ack failures",
     kind: "issue",
-    state: "merged",
+    state: "fixed",
     fixVerified: true,
-    status: "Confirmed as a bug; fix merged for 4.2.1 (not yet released)",
+    status: "Confirmed as a bug; fix released in 4.2.1",
     fixUrl: "https://github.com/spring-projects/spring-kafka/pull/5017",
     fixLabel: "PR #5017 by karanratra (verified on a real broker)",
   },
@@ -81,6 +81,23 @@ export const upstream: UpstreamItem[] = [
     fixLabel: "PR #3374",
   },
   {
+    project: "alf.io",
+    issue: "#1561",
+    url: "https://github.com/alfio-event/alf.io/issues/1561",
+    problem: "Promo code limit exceeded when two multi-ticket reservations are paid at once",
+    kind: "issue",
+    state: "reported",
+    status: "Reported; reproduced with pgrace in service-level tests",
+  },
+  {
+    project: "YAS",
+    issue: "#1614",
+    url: "https://github.com/nashtech-garage/yas/issues/1614",
+    problem: "Concurrent service calls lose stock and coupon updates",
+    kind: "issue",
+    state: "reported",
+    status: "Reported; reproduced with pgrace in service-level tests, probably not reached by checkout today",
+  },  {
     project: "Micronaut Kafka",
     issue: "PR #1450",
     url: "https://github.com/micronaut-projects/micronaut-kafka/pull/1450",

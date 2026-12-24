@@ -23,9 +23,12 @@ function ProjectRow({ project }: { project: Project }) {
   );
 }
 
+const nameList = (names: string[]) =>
+  new Intl.ListFormat("en", { type: "conjunction" }).format([...new Set(names)]);
+
 function upstreamSummary() {
   const issues = upstream.filter(({ kind }) => kind === "issue");
-  const projects = [...new Set(issues.map(({ project }) => project))].join(" and ");
+  const projects = nameList(issues.map(({ project }) => project));
   const confirmed = issues.filter(({ state }) => state !== "reported").length;
   const verified = issues.filter(({ fixVerified }) => fixVerified).length;
   const mergedPrs = upstream.filter(({ kind, state }) => kind === "pr" && state === "merged");
@@ -34,7 +37,7 @@ function upstreamSummary() {
   if (confirmed) parts.push(`${confirmed} confirmed by a maintainer`);
   if (verified) parts.push(`${verified} ${verified === 1 ? "fix" : "fixes"} verified on a real broker`);
   if (merged) {
-    const where = [...new Set(mergedPrs.map(({ project }) => project))].join(" and ");
+    const where = nameList(mergedPrs.map(({ project }) => project));
     parts.push(`${merged} merged PR${merged > 1 ? "s" : ""} to ${where}`);
   }
   return `${parts.join(" · ")}.`;
