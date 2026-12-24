@@ -90,6 +90,15 @@ export const upstream: UpstreamItem[] = [
     status: "Reported; reproduced with pgrace in service-level tests",
   },
   {
+    project: "Urlaubsverwaltung",
+    issue: "#7258",
+    url: "https://github.com/urlaubsverwaltung/urlaubsverwaltung/issues/7258",
+    problem: "Simultaneous leave requests overlap or exceed the remaining vacation days",
+    kind: "issue",
+    state: "reported",
+    status: "Reported; reproduced with pgrace through the web form handler, expected to be rare",
+  },
+  {
     project: "YAS",
     issue: "#1614",
     url: "https://github.com/nashtech-garage/yas/issues/1614",
