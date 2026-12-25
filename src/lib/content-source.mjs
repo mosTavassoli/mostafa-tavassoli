@@ -232,6 +232,8 @@ export function readNow() {
   if (!firstParagraph || firstParagraph.startsWith("Updated:") || !updated || !isDate(updated)) {
     throw new Error("now.md: expected a first paragraph and an Updated: YYYY-MM-DD line");
   }
-  const [sentence] = new Intl.Segmenter("en", { granularity: "sentence" }).segment(firstParagraph.replace(/\s+/g, " "));
+  // The homepage shows this sentence as plain text inside a link, so Markdown links keep only their text.
+  const plainText = firstParagraph.replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/\s+/g, " ");
+  const [sentence] = new Intl.Segmenter("en", { granularity: "sentence" }).segment(plainText);
   return { content, firstSentence: sentence.segment.trim(), updated };
 }

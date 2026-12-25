@@ -11,7 +11,7 @@ type UpstreamItem = {
   fixLabel?: string;
 };
 
-export const upstreamCheckedAt = "2026-12-24";
+export const upstreamCheckedAt = "2026-12-25";
 
 export const upstream: UpstreamItem[] = [
   {
@@ -115,7 +115,17 @@ export const upstream: UpstreamItem[] = [
     kind: "issue",
     state: "reported",
     status: "Reported; reproduced with pgrace in service-level tests, probably not reached by checkout today",
-  },  {
+  },
+  {
+    project: "Svix",
+    issue: "#2926",
+    url: "https://github.com/svix/svix-webhooks/issues/2926",
+    problem: "Retries blocked for up to 5 minutes after a dropped request; one message can be stored twice",
+    kind: "issue",
+    state: "reported",
+    status: "Reported; the blocked retries have a standalone reproducer, the double message was seen in the streamjack experiment",
+  },
+  {
     project: "Micronaut Kafka",
     issue: "PR #1450",
     url: "https://github.com/micronaut-projects/micronaut-kafka/pull/1450",
