@@ -10,6 +10,8 @@ Micronaut Kafka [#1449](https://github.com/micronaut-projects/micronaut-kafka/is
 
 Still open: Spring Kafka [#5090](https://github.com/spring-projects/spring-kafka/issues/5090) (a share-group listener's offset is accepted before its returned future finishes), Spring Cloud Stream [#3373](https://github.com/spring-cloud/spring-cloud-stream/issues/3373) with my proposed fix [#3374](https://github.com/spring-cloud/spring-cloud-stream/pull/3374), and my SmallRye pull request [#3657](https://github.com/smallrye/smallrye-reactive-messaging/pull/3657). The Spring Kafka [#5012](https://github.com/spring-projects/spring-kafka/issues/5012) fix, which I verified on a real broker, was released in 4.2.1 on Dec 17.
 
-For [streamjack](/projects/streamjack), I'm looking for one Kafka developer who has never seen it to check whether its reports are understandable without me.
+[streamjack](/projects/streamjack) [0.6.0](https://github.com/mosTavassoli/streamjack/releases/tag/v0.6.0) can start a throwaway Kafka for each run, so you can try it without setting one up. I also used an experimental version to kill [five open-source Kafka apps](https://github.com/mosTavassoli/streamjack/blob/main/studies/outside-apps/README.md) that I didn't write, right at their offset commits. None lost a record. Four gave correct final results, and Svix Bridge sometimes stored a message twice ([#2926](https://github.com/svix/svix-webhooks/issues/2926), reported, not confirmed by a maintainer yet). Five apps are a small sample, and I haven't shown that killing exactly at a commit matters.
+
+I'm looking for five Kafka developers to try streamjack on their own app and tell me what's unclear.
 
 Updated: 2026-12-25
