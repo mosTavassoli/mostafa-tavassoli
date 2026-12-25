@@ -90,6 +90,15 @@ export const upstream: UpstreamItem[] = [
     status: "Reported; reproduced with pgrace in service-level tests",
   },
   {
+    project: "OpenOLAT",
+    issue: "#114",
+    url: "https://github.com/OpenOLAT/OpenOLAT/issues/114",
+    problem: "Simultaneous bookings exceed the maximum number of participants of an appointment",
+    kind: "issue",
+    state: "reported",
+    status: "Reported; reproduced with pgrace at service level, a row lock stopped it in the test",
+  },
+  {
     project: "Urlaubsverwaltung",
     issue: "#7258",
     url: "https://github.com/urlaubsverwaltung/urlaubsverwaltung/issues/7258",
