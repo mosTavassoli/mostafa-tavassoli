@@ -27,7 +27,7 @@ export function getPost(slug: string) {
 export function getProjects() {
   return listProjectFiles()
     .map(readProjectFile)
-    .map(({ slug, metadata }) => ({ slug, ...metadata }))
+    .map(({ slug, metadata, content }) => ({ slug, ...metadata, content }))
     .sort((a, b) => a.order - b.order || a.slug.localeCompare(b.slug));
 }
 

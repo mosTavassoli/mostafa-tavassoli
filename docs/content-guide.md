@@ -160,6 +160,7 @@ Add a kebab-case Markdown file in `content/projects/` with `title`, `summary`,
 `status` (`active`, `paused`, `archived`, or `folded`), an absolute HTTP(S) `repo` URL,
 `tags`, and a positive integer `order` (lower numbers come first). Assign the
 slug to a post’s `project` field to list it automatically on the project page.
+Optional Markdown below the front matter appears as a short intro above those posts.
 The homepage and `/projects` feature active projects and group paused or archived
 projects under “Earlier experiments.” For a folded project, name the successor
 in the summary. Its detail URL stays live, but it does not appear in either list.
