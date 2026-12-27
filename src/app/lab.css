@@ -18,20 +18,16 @@
 .lab-grid > div:last-child > span { border-block-start: 1px solid var(--line); opacity: .38; }
 
 .lab-glance { min-width: 0; padding: clamp(.85rem, 2vw, 1.3rem); background: var(--panel); border: 1px solid var(--line); border-radius: .55rem; }
-.lab-glance-header { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .7rem; }
-.lab-glance-header h2 { font-size: 1.18rem; }
-.lab-glance-header p { margin-inline-start: auto; text-align: end; }
+.lab-glance h2 { font-size: 1.18rem; }
 .lab-glance-proof { margin-top: .55rem; color: var(--muted); font-size: .88rem; line-height: 1.45; }
-.lab-glance-proof span { color: var(--text); }
 .lab-glance-list { margin-top: .65rem; border-top: 1px solid var(--line); }
 .lab-glance-list li + li { border-top: 1px solid var(--line); }
 .lab-glance-more { margin-top: .5rem; padding-top: .65rem; border-top: 1px solid var(--line); font-size: .9rem; }
 .lab-glance-row { display: grid; gap: .12rem .65rem; padding: .5rem .15rem; text-decoration: none; font-size: .9rem; line-height: 1.32; overflow-wrap: anywhere; }
 .lab-glance-subject { font-weight: 650; }
-.lab-glance-upstream { color: var(--muted); font-size: .84rem; }
 .lab-glance-row:hover .lab-glance-subject, .lab-glance-row:focus-visible .lab-glance-subject { text-decoration: underline; }
 @media (min-width: 48rem) {
-  .lab-glance-row { grid-template-columns: minmax(0, .85fr) minmax(0, 1.25fr) minmax(0, 1fr); align-items: baseline; }
+  .lab-glance-row { grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); align-items: baseline; }
 }
 
 .lab-case { border-top: 0; }

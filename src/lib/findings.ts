@@ -13,16 +13,6 @@ export function getFindingIssue(finding: Finding) {
   return finding.links.map(({ url }) => issueByUrl.get(issueKey(url))).find((issue) => issue !== undefined);
 }
 
-export function upstreamIssueStatus(issue: UpstreamIssue) {
-  const states = {
-    reported: "Bug reported",
-    confirmed: "Bug confirmed by maintainer",
-    fixed: "Fixed upstream",
-    merged: "Fix merged",
-  };
-  return `${states[issue.state]}${issue.fixVerified ? " · fix verified" : ""}`;
-}
-
 export function upstreamLedgerStatus(issue: UpstreamIssue) {
   const states = {
     reported: "reported",

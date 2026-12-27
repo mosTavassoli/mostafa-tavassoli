@@ -29,7 +29,8 @@ links:
   `outcomeText`: a plain-language result of at most 45 characters. The verdict
   sets the outcome marker color in Findings at a glance and other listings.
   Credit the fix author separately from the verifier.
-- Use optional `featured: true` to feature a post, `series` to name a series,
+- Use optional `featured: true` to feature a post (featured findings are the
+  rows in Findings at a glance on the homepage), `series` to name a series,
   and `project` to reference an existing project slug. `failureLine` is only
   for `failure-found`; it appears in red under the title.
 - Findings may set `shortName` for Findings at a glance and `system` for the findings
