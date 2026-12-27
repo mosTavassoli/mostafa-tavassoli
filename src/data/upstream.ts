@@ -11,7 +11,7 @@ type UpstreamItem = {
   fixLabel?: string;
 };
 
-export const upstreamCheckedAt = "2026-12-25";
+export const upstreamCheckedAt = "2026-12-27";
 
 export const upstream: UpstreamItem[] = [
   {
@@ -55,7 +55,7 @@ export const upstream: UpstreamItem[] = [
     kind: "issue",
     state: "reported",
     fixVerified: true,
-    status: "Reported; proposed fix verified on a real broker",
+    status: "Reported; proposed fix verified on a real broker, but a maintainer asked for changes",
     fixUrl: "https://github.com/spring-projects/spring-kafka/pull/5028",
     fixLabel: "PR #5028",
   },
@@ -105,7 +105,7 @@ export const upstream: UpstreamItem[] = [
     problem: "Simultaneous leave requests overlap or exceed the remaining vacation days",
     kind: "issue",
     state: "reported",
-    status: "Reported; reproduced with pgrace through the web form handler, expected to be rare",
+    status: "Reported; reproduced with pgrace through the web form handler, and later in a real browser with automated clicks",
   },
   {
     project: "YAS",
