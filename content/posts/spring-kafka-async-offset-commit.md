@@ -11,7 +11,7 @@ outcomeText: "Async skipped the record in 9/9 trials"
 verdict: failure-found
 limits: "Spring Kafka 4.1.3 and 4.2.0 · one partition · chosen normal close point · Windows 11 and Linux CI for the reproducer"
 featured: true
-shortName: "Async offset commit"
+shortName: "Spring Kafka async"
 system: "Spring for Apache Kafka"
 failureLine: "Offset committed before retry or recovery."
 links:

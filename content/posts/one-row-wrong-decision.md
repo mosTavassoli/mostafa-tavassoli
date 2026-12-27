@@ -11,7 +11,7 @@ outcomeText: "One row can keep the wrong decision"
 verdict: failure-found
 limits: "Tested: Kafka 4.2.1 · PostgreSQL 17 · plain Kafka client · scripted model · forced timing"
 featured: true
-shortName: "Stale decision"
+shortName: "Kafka + PostgreSQL"
 system: "Kafka 4.2.1 + PostgreSQL 17"
 failureLine: "One row. Wrong decision."
 links:
