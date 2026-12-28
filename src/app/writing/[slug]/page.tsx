@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { EvidenceStrip } from "@/components/evidence-strip";
 import { FailureReplay } from "@/components/failure-replay";
 import { EvidenceLinks, FindingOutcome, OutcomeBadge } from "@/components/finding-card";
 import { JsonLd } from "@/components/json-ld";
@@ -58,7 +57,6 @@ export default async function PostPage({ params }: PageProps<"/writing/[slug]">)
         <TagLinks tags={post.tags} />
       </header>
       {post.replay && <FailureReplay replay={post.replay} />}
-      {!post.replay && post.format === "finding" && post.outcome === "reproduced" && <EvidenceStrip finding={post} />}
       <MarkdownBody key={post.slug} html={body} />
       <EvidenceLinks links={post.links} />
     </article>

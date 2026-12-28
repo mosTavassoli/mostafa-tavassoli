@@ -13,13 +13,14 @@ The website is a content-first Next.js application.
 - The homepage and `/now` share one Markdown file. The responsive, A4-printable
   `/cv` uses shared career and project data; its open-source rows and the
   Upstream reports section on `/findings` share `src/data/upstream.ts`.
-- The site uses server components, plain links, and system fonts. The
-  event-stream motifs are static HTML and CSS.
+- The site uses server components, plain links, and system fonts.
+- Format chips stay neutral so their color is not mistaken for a red or teal verdict.
 - Shiki highlights Markdown code at build time. The rendered code and language
   headers work without JavaScript; hydrated pages add copy buttons when the
   clipboard API is available.
 - The header, main, and footer share one outer width. Reading pages cap their
-  content at 68ch on the shared left edge; the home dashboard uses the full width.
+  content at 68ch on the shared left edge; the home dashboard uses
+  the full width, with its text lists capped at 70ch.
 - `next/og` prerenders the site and post share cards. Their bundled
   [Fragment Mono](https://github.com/google/fonts/tree/4662aa00aa3cbe69de11428b65ead922c2ab9683/ofl/fragmentmono)
   asset and its license live in `src/assets`; image generation makes no font requests.

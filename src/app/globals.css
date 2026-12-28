@@ -34,12 +34,9 @@ h3 { font-size: 1.22rem; }
 .hero { padding-block: clamp(2.75rem, 8vw, 5rem) 2.75rem; }
 .hero h1 { margin-block: .5rem .85rem; }
 .lede { margin-top: .75rem; }
-.event-stream { display: flex; gap: .45rem; }
-.event-stream span { flex: 1; height: .42rem; background: var(--teal); border-radius: 99px; }
 [data-verdict="failure-found"] { --verdict-color: var(--red); }
 [data-verdict="held"] { --verdict-color: var(--teal); }
 [data-verdict="inconclusive"] { --verdict-color: var(--muted); }
-.event-stream span[data-verdict] { background: var(--verdict-color); }
 
 .home-section { padding-block: 1.85rem; border-top: 1px solid var(--line); }
 .home-section h2 { margin-bottom: 1rem; }
@@ -79,12 +76,9 @@ thead th:first-child { width: 39%; }
 .entry-detail { margin-top: .5rem; }
 .kind { text-transform: capitalize; }
 .entry-header { padding-bottom: 1.2rem; border-bottom: 1px solid var(--line); }
-.entry-header h1 { margin-top: .6rem; }
+.entry-header h1 { margin-top: .6rem; font-size: clamp(2.15rem, 4.5vw, 2.65rem); letter-spacing: -.035em; text-wrap: balance; }
 .back-link { margin-bottom: 1rem; font-size: .92rem; }
 .failure-line { display: block; color: var(--red); }
-.evidence-strip { padding: .85rem 1rem; margin-top: 1rem; background: var(--panel); border: 1px solid var(--line); border-radius: .6rem; }
-.evidence-strip .event-stream { max-width: 9rem; margin: 0 0 .45rem; }
-.evidence-strip .event-stream span { height: .3rem; }
 .entry:has(> .failure-replay) { max-inline-size: none; }
 .entry:has(> .failure-replay) > :not(.failure-replay) { max-inline-size: 68ch; }
 .failure-replay {
@@ -307,12 +301,10 @@ h1 a:hover, h2 a:hover, h3 a:hover, .post-title:hover, .site-nav a:hover, .meta-
 .note-list { margin-top: .6rem; }
 .note-list > li { padding-block: .85rem; }
 
-/* Latest posts: a hook line and a format chip make each item worth clicking. */
+/* Latest posts: a hook line and a format chip make each item worth clicking.
+   Chips stay neutral so they do not read as verdicts. */
 .post-hook { margin: .2rem 0 .35rem; color: var(--muted); font-size: .93rem; line-height: 1.45; }
 .format-chip { display: inline-block; padding: .02rem .5rem; border: 1px solid var(--line); border-radius: 99px; font-size: .74rem; font-weight: 600; color: var(--muted); text-decoration: none; }
-.format-chip[data-format="finding"] { color: var(--red); border-color: rgba(229, 83, 75, .45); }
-.format-chip[data-format="decision"] { color: var(--teal); border-color: rgba(79, 179, 169, .45); }
-.format-chip[data-format="deep-dive"] { color: #c9a227; border-color: rgba(201, 162, 39, .45); }
 .format-chip:hover { color: var(--text); }
 .entry-meta { align-items: center; }
 .finding-outcomes { display: inline-flex; flex-wrap: wrap; gap: .1rem .7rem; }
