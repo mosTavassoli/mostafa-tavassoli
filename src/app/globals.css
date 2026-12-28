@@ -256,6 +256,7 @@ thead th:first-child { width: 39%; }
 .article-code .copy-status { position: absolute; inset-inline-end: 4.4rem; }
 .article-table-scroll { max-inline-size: 100%; margin-block: .75em; overflow-x: auto; }
 @media (max-width: 35rem) { .article-table-scroll table { min-inline-size: 29rem; } .article-table-scroll table:has(thead th:nth-child(3):last-child) { min-inline-size: 0; } }
+.now-page .article-body li + li { margin-block-start: .55em; }
 .project-intro img { inline-size: min(100%, 26rem); block-size: auto; border-radius: .6rem; }
 .related-posts { padding-top: 1.2rem; }
 @page { margin: 13mm 15mm; }

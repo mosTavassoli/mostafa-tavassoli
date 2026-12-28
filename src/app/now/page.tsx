@@ -9,10 +9,13 @@ export const metadata = pageMetadata(
 );
 
 export default async function NowPage() {
-  const body = await renderMarkdown(readNow().content);
+  const { content, updated } = readNow();
+  const body = await renderMarkdown(content.replace(/^Updated: .*$/m, ""));
+  const updatedLabel = new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" }).format(new Date(updated));
   return (
-    <article className="entry">
+    <article className="entry now-page">
       <h1>Now</h1>
+      <p className="metadata entry-detail">Updated <time dateTime={updated}>{updatedLabel}</time></p>
       <MarkdownBody html={body} />
     </article>
   );
