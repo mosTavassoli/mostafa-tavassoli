@@ -13,9 +13,8 @@
 }
 .finding-filters a:hover, .finding-filters a[aria-current="page"] { color: var(--text); border-color: var(--teal); }
 .findings-table th, .findings-table td { padding: .65rem .6rem; }
-.findings-table thead th { width: 18%; color: var(--muted); font: 600 .8rem/1.35 var(--mono); }
-.findings-table thead th:nth-child(2) { width: 33%; }
-.findings-table thead th:nth-child(5) { width: 13%; }
+.findings-table thead th { width: 20%; color: var(--muted); font: 600 .8rem/1.35 var(--mono); }
+.findings-table thead th:nth-child(2) { width: 38%; }
 .findings-table tbody th { font-weight: 400; }
 .findings-table tbody tr { position: relative; }
 .findings-table tbody tr:hover, .findings-table tbody tr:focus-within { background: var(--panel); }
@@ -23,9 +22,11 @@
 .finding-question { color: var(--text); font-weight: 650; text-decoration: none; }
 .finding-question::after { position: absolute; z-index: 1; inset: 0; content: ""; }
 .findings-table tbody tr:hover .finding-question,
-.findings-table tbody tr:focus-within .finding-question { text-decoration: underline; }
+.finding-question:focus-visible { text-decoration: underline; }
+/* The whole row opens the post; the issue link sits above that overlay. */
+.finding-issue { position: relative; z-index: 2; }
 .finding-limits { margin-top: .25rem; color: var(--muted); font-size: .83rem; }
-.finding-field { display: none; }
+.findings-summary { margin-top: .5rem; font-size: .94rem; }
 
 @media (max-width: 57.99rem) {
   .findings-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -33,5 +34,6 @@
   .findings-table tbody { display: grid; gap: .65rem; }
   .findings-table tbody tr { padding: .65rem .8rem; border: 1px solid var(--line); border-radius: .45rem; background: var(--panel); }
   .findings-table tbody td, .findings-table tbody th { padding: .2rem 0; border: 0; }
-  .finding-field { display: block; color: var(--muted); font: .78rem/1.35 var(--mono); }
+  .findings-table .finding-system { color: var(--muted); font: .78rem/1.5 var(--mono); }
+  .findings-table .finding-no-issue { display: none; }
 }

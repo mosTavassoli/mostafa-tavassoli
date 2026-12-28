@@ -1,17 +1,15 @@
-import { upstreamIssues } from "@/lib/findings";
+import { summarizeFindings } from "@/lib/findings";
 import type { Finding } from "@/lib/posts";
 import { FindingOutcome } from "./finding-card";
 
 export function FindingsGlance({ findings }: { findings: Finding[] }) {
-  const failures = findings.filter(({ verdict }) => verdict === "failure-found").length;
-  const held = findings.filter(({ verdict }) => verdict === "held").length;
-  const confirmed = upstreamIssues.filter(({ state }) => state !== "reported").length;
+  const summary = summarizeFindings(findings);
 
   return (
     <section className="lab-glance" aria-labelledby="findings-glance">
       <h2 id="findings-glance">Findings at a glance</h2>
       <p className="lab-glance-proof">
-        {findings.length} findings: {failures} failures, {held} held. {upstreamIssues.length} issues reported upstream, {confirmed} confirmed.
+        {summary.results} {summary.upstream}
       </p>
       <ol className="lab-glance-list" role="list" aria-label="Featured findings, newest first">
         {findings.filter(({ featured }) => featured).map((finding) => (

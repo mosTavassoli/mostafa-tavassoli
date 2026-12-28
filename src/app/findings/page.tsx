@@ -1,5 +1,5 @@
 import { FindingsIndex } from "@/components/findings-index";
-import { UpstreamReportRows } from "@/components/upstream-reports";
+import { UpstreamReportGroups } from "@/components/upstream-reports";
 import { getAllFindings } from "@/lib/findings";
 import { pageMetadata } from "@/lib/seo";
 
@@ -13,7 +13,7 @@ export default function FindingsPage() {
       <FindingsIndex findings={getAllFindings()} />
       <section className="home-section" aria-labelledby="upstream">
         <h2 id="upstream">Upstream reports</h2>
-        <ul role="list"><UpstreamReportRows /></ul>
+        <UpstreamReportGroups />
       </section>
     </>
   );

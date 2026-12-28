@@ -20,8 +20,18 @@ export function upstreamLedgerStatus(issue: UpstreamIssue) {
     fixed: "fixed upstream",
     merged: "fix merged",
   };
-  const state = issue.fixVerified && issue.state === "reported" ? "" : ` · ${states[issue.state]}`;
-  return `Issue ${issue.issue}${state}${issue.fixVerified ? " · fix verified" : ""}`;
+  if (!issue.fixVerified) return states[issue.state];
+  return issue.state === "reported" ? "fix verified" : `${states[issue.state]} · fix verified`;
+}
+
+export function summarizeFindings(findings: Finding[]) {
+  const failures = findings.filter(({ verdict }) => verdict === "failure-found").length;
+  const held = findings.filter(({ verdict }) => verdict === "held").length;
+  const confirmed = upstreamIssues.filter(({ state }) => state !== "reported").length;
+  return {
+    results: `${findings.length} findings: ${failures} failures, ${held} held.`,
+    upstream: `${upstreamIssues.length} issues reported upstream, ${confirmed} confirmed.`,
+  };
 }
 
 const findingFamilies = [
