@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { FindingsGlance } from "@/components/findings-glance";
 import { JsonLd } from "@/components/json-ld";
-import { CaseFile, LabGrid } from "@/components/lab-dashboard";
+import { CaseFile } from "@/components/lab-dashboard";
 import { PostList } from "@/components/post-list";
 import { ProjectGroups } from "@/components/project-groups";
 import { experiences, siteDescription, siteName, siteTitle } from "@/data/site";
@@ -40,7 +40,6 @@ export default function Home() {
     <div className="lab-dashboard">
       <JsonLd data={websiteJsonLd} />
       <section className="hero lab-hero">
-        <LabGrid />
         <div className="lab-hero-copy">
           <h1>{siteTitle}</h1>
           <p className="lede">{siteDescription}</p>
@@ -61,8 +60,9 @@ export default function Home() {
             </li>}
           </ul>}
         </div>
-        <FindingsGlance findings={findings} />
       </section>
+
+      <FindingsGlance findings={findings} />
 
       {featured && <CaseFile finding={featured} />}
 
