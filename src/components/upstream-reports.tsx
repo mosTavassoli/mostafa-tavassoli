@@ -16,11 +16,47 @@ export function ReportRow({ project, problem, status, children }: {
   );
 }
 
-export function UpstreamReportRows() {
-  return upstream.map(({ project, issue, url, problem, status, fixUrl, fixLabel }) => (
-    <ReportRow key={url} project={project} problem={problem} status={status}>
+type UpstreamItem = (typeof upstream)[number];
+
+function ReportLinks({ item: { url, issue, fixUrl, fixLabel } }: { item: UpstreamItem }) {
+  return (
+    <>
       <a href={url}>{issue}</a>
       {fixUrl && <> · <a href={fixUrl}>{fixLabel ?? "Proposed fix"}</a></>}
+    </>
+  );
+}
+
+export function UpstreamReportRows() {
+  return upstream.map((item) => (
+    <ReportRow key={item.url} project={item.project} problem={item.problem} status={item.status}>
+      <ReportLinks item={item} />
     </ReportRow>
   ));
+}
+
+const reportGroups: { label: string; states: UpstreamItem["state"][] }[] = [
+  { label: "Fixed or merged", states: ["fixed", "merged"] },
+  { label: "Confirmed by a maintainer", states: ["confirmed"] },
+  { label: "Reported", states: ["reported"] },
+];
+
+export function UpstreamReportGroups() {
+  return reportGroups.map(({ label, states }) => {
+    const items = upstream.filter(({ state }) => states.includes(state));
+    if (!items.length) return null;
+    return (
+      <div className="report-group" key={label}>
+        <h3>{label} <span className="report-count">({items.length})</span></h3>
+        <ul role="list">
+          {items.map((item) => (
+            <li key={item.url}>
+              <p><strong>{item.project}</strong> · {item.problem}</p>
+              <p className="report-detail">{item.status} · <ReportLinks item={item} /></p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  });
 }

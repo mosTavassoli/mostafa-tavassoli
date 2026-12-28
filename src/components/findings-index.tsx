@@ -1,4 +1,4 @@
-import { getFindingFamilies, getFindingIssue, matchesFindingFamily, upstreamLedgerStatus, type FindingFamily } from "@/lib/findings";
+import { getFindingFamilies, getFindingIssue, matchesFindingFamily, summarizeFindings, upstreamLedgerStatus, type FindingFamily } from "@/lib/findings";
 import type { Finding } from "@/lib/posts";
 import { FindingOutcome } from "./finding-card";
 import "./findings-index.css";
@@ -7,10 +7,13 @@ export function FindingsIndex({ findings, family }: { findings: Finding[]; famil
   const families = getFindingFamilies(findings);
   const rows = family ? findings.filter((finding) => matchesFindingFamily(finding, family)) : findings;
 
+  const summary = summarizeFindings(findings);
+
   return (
     <section className="findings-index">
       <h1>{family ? `Findings: ${family.label}` : "Findings"}</h1>
       <p className="lede">Tested systems, observed outcomes, and the limits of each result.</p>
+      {!family && <p className="findings-summary">{summary.results} <a href="#upstream">{summary.upstream}</a></p>}
       <nav aria-label="Filter findings by system">
         <ul className="finding-filters" role="list">
           <li><a href="/findings" aria-current={!family ? "page" : undefined}>All systems</a></li>
@@ -27,7 +30,6 @@ export function FindingsIndex({ findings, family }: { findings: Finding[]; famil
             <th scope="col" role="columnheader">Question</th>
             <th scope="col" role="columnheader">Outcome</th>
             <th scope="col" role="columnheader">Upstream</th>
-            <th scope="col" role="columnheader">Tested on</th>
           </tr>
         </thead>
         <tbody role="rowgroup">
@@ -35,26 +37,18 @@ export function FindingsIndex({ findings, family }: { findings: Finding[]; famil
             const issue = getFindingIssue(finding);
             return (
               <tr key={finding.slug} role="row">
-                <td role="cell">
-                  <span className="finding-field" aria-hidden="true">System + version</span>
+                <td className="finding-system" role="cell">
                   {finding.system ?? "—"}
                 </td>
                 <th scope="row" role="rowheader">
-                  <span className="finding-field" aria-hidden="true">Question</span>
                   <a className="finding-question" href={`/writing/${finding.slug}`}>{finding.title}</a>
                   <p className="finding-limits">{finding.limits}</p>
                 </th>
                 <td role="cell">
-                  <span className="finding-field" aria-hidden="true">Outcome</span>
                   <FindingOutcome finding={finding} />
                 </td>
-                <td role="cell">
-                  <span className="finding-field" aria-hidden="true">Upstream</span>
-                  {issue ? upstreamLedgerStatus(issue) : "—"}
-                </td>
-                <td role="cell">
-                  <span className="finding-field" aria-hidden="true">Tested on</span>
-                  {finding.platforms?.join(" · ") ?? "—"}
+                <td className={issue ? undefined : "finding-no-issue"} role="cell">
+                  {issue ? <><a className="finding-issue" href={issue.url}>Issue {issue.issue}</a> · {upstreamLedgerStatus(issue)}</> : "—"}
                 </td>
               </tr>
             );

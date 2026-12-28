@@ -35,14 +35,15 @@ links:
   for `failure-found`; it appears in red under the title.
 - Findings may set `shortName` for Findings at a glance and `system` for the findings
   ledger at `/findings`; include the version when stated in the post. The ledger’s
-  static system filters use `system` and the linked upstream project. List
-  `platforms` only when the post states where the test ran. The first featured
+  static system filters use `system` and the linked upstream project. Name the
+  test platforms in `limits` only when the post states them. The first featured
   finding may set `caseFile` with three single-line
   strings: `before`, `after`, and `reproduce`. Use only recorded results and
   a reproduction command that belongs to the finding.
 - Track upstream threads in `src/data/upstream.ts`; distinguish proposed,
   independently verified, merged, and released fixes. Keep the public status
   text and the dashboard's `kind`, `state`, and `fixVerified` fields in sync.
+  `state` also decides the item's group under Upstream reports on `/findings`.
 
 ## Writing rules
 
