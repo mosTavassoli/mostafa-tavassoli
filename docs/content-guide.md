@@ -185,7 +185,8 @@ its title in the strip.
 Edit `content/now.md` for NOW. Start with a plain-text sentence and include an
 `Updated: YYYY-MM-DD` line. The strip shows the first sentence up to 60 days
 after that date; validation warns when it is older. `/now` always shows the
-entire file, including the date.
+entire file, with the date under the title. Keep it scannable: short sections and
+one- to three-sentence bullets, with details behind links.
 
 Both limits use the UTC calendar date at build time. Vercel rebuilds on pushes
 to `main`, and the daily GitHub Actions workflow triggers a rebuild at
