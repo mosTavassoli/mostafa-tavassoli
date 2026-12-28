@@ -6,8 +6,11 @@ export function FindingsGlance({ findings }: { findings: Finding[] }) {
   const summary = summarizeFindings(findings);
 
   return (
-    <section className="lab-glance" aria-labelledby="findings-glance">
-      <h2 id="findings-glance">Findings at a glance</h2>
+    <section className="home-section lab-glance" aria-labelledby="findings-glance">
+      <div className="lab-glance-heading">
+        <h2 id="findings-glance">Findings at a glance</h2>
+        <a href="/findings">All {findings.length} findings →</a>
+      </div>
       <p className="lab-glance-proof">
         {summary.results} {summary.upstream}
       </p>
@@ -21,7 +24,6 @@ export function FindingsGlance({ findings }: { findings: Finding[] }) {
           </li>
         ))}
       </ol>
-      <p className="lab-glance-more"><a href="/findings">All {findings.length} findings →</a></p>
     </section>
   );
 }

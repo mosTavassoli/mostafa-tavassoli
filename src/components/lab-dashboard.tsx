@@ -7,15 +7,6 @@ function issueLink(finding: Finding) {
   return finding.links.find(({ url }) => /\/issues\/\d+\/?$/.test(new URL(url).pathname));
 }
 
-export function LabGrid() {
-  return (
-    <div className="lab-grid" aria-hidden="true">
-      <div>{Array.from({ length: 40 }, (_, index) => <span key={index} />)}</div>
-      <div>{Array.from({ length: 40 }, (_, index) => <span key={index} />)}</div>
-    </div>
-  );
-}
-
 export function CaseFile({ finding }: { finding: Finding }) {
   if (!finding.caseFile) return null;
   const { before, after, reproduce } = finding.caseFile;

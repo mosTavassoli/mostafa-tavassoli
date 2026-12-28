@@ -310,13 +310,6 @@ h1 a:hover, h2 a:hover, h3 a:hover, .post-title:hover, .site-nav a:hover, .meta-
 .entry-meta { align-items: center; }
 .finding-outcomes { display: inline-flex; flex-wrap: wrap; gap: .1rem .7rem; }
 
-/* Findings rows: calm by default; on hover the row lifts and its dot grows. No blinking. */
-.lab-glance-row { border-radius: .35rem; transition: background-color .15s ease; }
-.lab-glance-row:hover, .lab-glance-row:focus-visible { background: rgba(255, 255, 255, .035); }
-.lab-glance-row .finding-outcome-dot { transition: transform .15s ease; }
-.lab-glance-row:hover .finding-outcome-dot, .lab-glance-row:focus-visible .finding-outcome-dot { transform: scale(1.5); }
-@media (prefers-reduced-motion: reduce) { .lab-glance-row, .lab-glance-row .finding-outcome-dot { transition: none; } }
-
 /* Laptop and desktop: a slim sticky header keeps navigation one click away on long pages.
    Phones keep it in the flow so the reading area stays as large as possible. */
 @media (min-width: 48rem) {
