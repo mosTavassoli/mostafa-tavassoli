@@ -19,6 +19,12 @@
 /* The dot carries the verdict color; the text stays calm and readable. */
 .lab-glance-row .finding-outcome { font-size: 1rem; font-weight: 600; }
 .lab-glance-row .finding-outcome > span:last-child { color: var(--text); }
+@media (max-width: 39.99rem) {
+  .lab-glance-list { gap: .45rem; margin-top: .75rem; }
+  .lab-glance-row { gap: .05rem; padding: .5rem .8rem; line-height: 1.35; }
+  .lab-glance-subject { font-size: .82rem; }
+  .lab-glance-row .finding-outcome { font-size: .94rem; }
+}
 @media (min-width: 40rem) { .lab-glance-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 64rem) { .lab-glance-list { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
