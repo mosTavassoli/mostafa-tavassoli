@@ -9,6 +9,11 @@
 .hero-update-text { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hero-updates a[href="/now"] .hero-update-text { padding-block: .25rem; white-space: normal; }
 .hero-update-arrow { flex: none; color: var(--teal); }
+@media (max-width: 47.99rem) {
+  .hero-updates a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .1rem .75rem; padding-block: .55rem; }
+  .hero-update-label { grid-column: 1 / -1; }
+  .hero-updates .hero-update-text { padding-block: 0; white-space: normal; }
+}
 .hero-updates a:hover .hero-update-text, .hero-updates a:focus-visible .hero-update-text { text-decoration: underline; }
 .lab-grid { position: absolute; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; }
 .lab-grid > div { position: absolute; inset: 0; display: grid; }
@@ -28,6 +33,12 @@
 .lab-glance-row:hover .lab-glance-subject, .lab-glance-row:focus-visible .lab-glance-subject { text-decoration: underline; }
 @media (min-width: 48rem) {
   .lab-glance-row { grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); align-items: baseline; }
+}
+
+/* Homepage text keeps a readable line length inside the wide column. */
+.lab-dashboard .note-list, .lab-dashboard .earlier-projects { max-inline-size: 70ch; }
+@media (min-width: 58rem) {
+  .lab-dashboard .featured-projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 .lab-case { border-top: 0; }

@@ -42,7 +42,6 @@ export default function Home() {
       <section className="hero lab-hero">
         <LabGrid />
         <div className="lab-hero-copy">
-          <p className="lab-label">{siteName}</p>
           <h1>{siteTitle}</h1>
           <p className="lede">{siteDescription}</p>
           {(freshHighlight || showNow) && <ul className="hero-updates" aria-label="Recent updates" role="list">
