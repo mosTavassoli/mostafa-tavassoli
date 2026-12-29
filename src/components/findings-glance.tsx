@@ -1,4 +1,5 @@
 import { summarizeFindings } from "@/lib/findings";
+import { pickHighlights } from "@/lib/highlights";
 import type { Finding } from "@/lib/posts";
 import { FindingOutcome } from "./finding-card";
 
@@ -14,12 +15,13 @@ export function FindingsGlance({ findings }: { findings: Finding[] }) {
       <p className="lab-glance-proof">
         {summary.results} {summary.upstream}
       </p>
-      <ol className="lab-glance-list" role="list" aria-label="Featured findings, newest first">
-        {findings.filter(({ featured }) => featured).map((finding) => (
-          <li key={finding.slug}>
-            <a href={`/writing/${finding.slug}`} className="lab-glance-row">
-              <span className="lab-glance-subject">{finding.shortName ?? finding.system ?? finding.title}</span>
-              <FindingOutcome finding={finding} />
+      <ol className="lab-glance-list" role="list" aria-label="Selected findings and fixes">
+        {pickHighlights(findings).map(({ key, href, subject, outcome, note }) => (
+          <li key={key}>
+            <a href={href} className="lab-glance-row">
+              <span className="lab-glance-subject">{subject}</span>
+              <FindingOutcome finding={outcome} />
+              {note && <span className="lab-glance-note">{note}</span>}
             </a>
           </li>
         ))}

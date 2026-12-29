@@ -1,4 +1,4 @@
-import { upstream } from "@/data/upstream";
+import { upstream } from "@/lib/upstream";
 import { getAllPosts, type Finding } from "@/lib/posts";
 
 export const upstreamIssues = upstream.filter(({ kind }) => kind === "issue");
@@ -13,13 +13,15 @@ export function getFindingIssue(finding: Finding) {
   return finding.links.map(({ url }) => issueByUrl.get(issueKey(url))).find((issue) => issue !== undefined);
 }
 
+export const upstreamStateLabels = {
+  reported: "reported",
+  confirmed: "confirmed by maintainer",
+  fixed: "fixed upstream",
+  merged: "fix merged",
+};
+
 export function upstreamLedgerStatus(issue: UpstreamIssue) {
-  const states = {
-    reported: "reported",
-    confirmed: "confirmed by maintainer",
-    fixed: "fixed upstream",
-    merged: "fix merged",
-  };
+  const states = upstreamStateLabels;
   if (!issue.fixVerified) return states[issue.state];
   return issue.state === "reported" ? "fix verified" : `${states[issue.state]} · fix verified`;
 }
@@ -50,6 +52,10 @@ export function getAllFindings() {
 export function matchesFindingFamily(finding: Finding, family: FindingFamily) {
   // The linked issue can identify an implementation also tested in a cross-system finding.
   return family.pattern.test(`${finding.system ?? ""} ${getFindingIssue(finding)?.project ?? ""}`);
+}
+
+export function matchedFamilies(finding: Finding) {
+  return findingFamilies.filter((family) => matchesFindingFamily(finding, family)).map(({ label }) => label);
 }
 
 export function getFindingFamilies(findings: Finding[]) {

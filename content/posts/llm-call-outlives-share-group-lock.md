@@ -10,7 +10,6 @@ outcome: reproduced
 outcomeText: "Same record delivered 5×"
 verdict: failure-found
 limits: "Tested: plain Kafka client and SmallRye share groups · slow scripted handler"
-featured: true
 shortName: "Kafka share groups"
 system: "Kafka share groups"
 links:
@@ -47,4 +46,4 @@ Tested with a plain Kafka client and SmallRye share groups using a slow scripted
 
 ## Evidence
 
-The results document the delivery tests. A SmallRye maintainer confirmed issue #3636 as a bug; a fix has not yet been released.
+The results document the delivery tests. A SmallRye maintainer confirmed issue #3636 as a bug; on Dec 5 a fix had not been released.

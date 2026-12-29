@@ -9,8 +9,12 @@ type UpstreamItem = {
   fixVerified?: boolean;
   fixUrl?: string;
   fixLabel?: string;
+  /** At most 45 characters. Lets merged work without its own post appear in the homepage boxes. */
+  boxText?: string;
 };
 
+// Facts such as open, closed and merged come from github-facts.json (see src/lib/upstream.ts).
+// This is the day a person last reviewed the wording below; the weekly reminder starts from it.
 export const upstreamCheckedAt = "2026-12-27";
 
 export const upstream: UpstreamItem[] = [
@@ -133,6 +137,7 @@ export const upstream: UpstreamItem[] = [
     kind: "pr",
     state: "merged",
     status: "Merged; released in Micronaut Kafka 6.3.2",
+    boxText: "My lost-record fix was merged",
   },
   {
     project: "Quarkus LangChain4j workshop",

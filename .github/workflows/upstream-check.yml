@@ -2,18 +2,46 @@ name: Upstream status check
 
 on:
   schedule:
+    - cron: "47 2 * * *"
     - cron: "0 7 * * 1"
   workflow_dispatch:
 
-permissions:
-  contents: read
-  issues: write
+permissions: {}
 
 concurrency: upstream-status-check
 
 jobs:
-  check:
+  # Daily: refresh the facts the site shows. It may only change src/data/github-facts.json.
+  facts:
+    if: github.event.schedule != '0 7 * * 1'
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node scripts/update-github-facts.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Save the facts when they changed
+        run: |
+          if git diff --quiet -- src/data/github-facts.json; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update GitHub facts" -- src/data/github-facts.json
+          git push
+
+  # Weekly: remind about what needs a person, such as new maintainer comments.
+  review:
+    if: github.event.schedule == '0 7 * * 1' || (github.event_name == 'workflow_dispatch' && github.ref_name == 'main')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
     steps:
       - uses: actions/checkout@v7
         with:

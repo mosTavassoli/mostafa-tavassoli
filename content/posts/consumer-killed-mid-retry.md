@@ -10,7 +10,6 @@ outcome: reproduced
 outcomeText: "Record lost on crash"
 verdict: failure-found
 limits: "Tested: Quarkus 4.0.1 · SmallRye 5.0.0 · Kafka 4.2.1 · one partition · one forced-kill schedule"
-featured: true
 shortName: "SmallRye retry"
 system: "SmallRye Reactive Messaging 5.0.0"
 caseFile:
@@ -156,7 +155,7 @@ The fuzzer used Quarkus 4.0.1, SmallRye 5.0.0, Kafka 4.2.1, one partition per to
 
 ## Evidence
 
-I reported [issue #3655][issue]; it is open and awaiting maintainer review. [PR #3656][pr] is open and unmerged. I [offered to adapt a broker-backed commit-window test][offer]; that was an offer, not a submitted integration test.
+I reported [issue #3655][issue]; on Dec 8 it was awaiting maintainer review, and [PR #3656][pr] was not merged. I [offered to adapt a broker-backed commit-window test][offer]; that was an offer, not a submitted integration test.
 
 In a [separate Windows comparison][verification] against real Kafka, the [standalone reproducer][repro] used a three-record workload. Its slow retry (`slow-A`, the counterpart to `fail-slow`) didn't return in the one upstream-main run (`800ca9896`); it was processed again after restart in all three runs with the proposed fix (`e21037659`). The DLT was empty in both comparisons. The [four-record fuzzer run with the PR][duplicate] is the one that recorded the duplicate.
 

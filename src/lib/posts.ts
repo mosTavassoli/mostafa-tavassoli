@@ -5,6 +5,7 @@ import { defaultSchema } from "hast-util-sanitize";
 import type { Code, Root, RootContent } from "mdast";
 import { bundledLanguagesInfo, codeToTokensWithThemes, type BundledLanguage } from "shiki";
 import { listPostFiles, listProjectFiles, readPostFile, readProjectFile } from "./content-source.mjs";
+import { getThread } from "./upstream";
 import { readMermaidFigures } from "./mermaid-figures.mjs";
 
 export type PostSummary = ReturnType<typeof readPostFile>["metadata"] & { slug: string };
@@ -72,7 +73,8 @@ const markdownSchema = {
   },
 } satisfies typeof defaultSchema;
 
-export async function renderMarkdown(content: string) {
+/** Set liveStates to false where the text already says what is open or merged. */
+export async function renderMarkdown(content: string, { liveStates = true } = {}) {
   let figures: ReturnType<typeof readMermaidFigures>;
   const highlights = new WeakMap<Code, Awaited<ReturnType<typeof codeToTokensWithThemes>>>();
   const text = (value: string) => ({ type: "text" as const, value });
@@ -164,6 +166,12 @@ export async function renderMarkdown(content: string) {
   return safeHtml.replaceAll("<pre>", '<pre tabindex="0">').replace(/<table>[\s\S]*?<\/table>/g,
     (table) => `<div class="article-table-scroll" role="region" aria-label="Table" tabindex="0">${table}</div>`)
     .replace(/<h2>([\s\S]*?)<\/h2>/g, (_heading, inner) => `<h2 id="${headingId(inner)}">${inner}</h2>`)
+    // Show the live state beside the last mention of each tracked GitHub issue or pull request.
+    .replace(/<a href="(https:\/\/github\.com\/[^"#?]+)">[\s\S]*?<\/a>/g, (link, url, offset, all: string) => {
+      const thread = liveStates ? getThread(url) : undefined;
+      if (!thread || all.includes(`<a href="${url}">`, offset + link.length)) return link;
+      return `${link} <span class="live-state">${thread.state}</span>`;
+    })
     // Diagrams have a light version; CSS shows the one that matches the page.
     .replace(/<img\b[^>]*\bsrc="\/diagrams\/[a-z0-9-]+\.svg"[^>]*>/g, (img) =>
       img.replace("<img", '<img class="dark-only"')

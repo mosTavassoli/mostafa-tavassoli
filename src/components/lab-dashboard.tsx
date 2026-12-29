@@ -1,4 +1,4 @@
-import { upstream } from "@/data/upstream";
+import { upstream } from "@/lib/upstream";
 import type { Finding } from "@/lib/posts";
 import { CopyCommand } from "./copy-command";
 import { FindingOutcome } from "./finding-card";

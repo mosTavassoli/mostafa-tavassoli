@@ -1,17 +1,14 @@
 import { getProjects, hasProjectPage } from "@/lib/posts";
-import { upstream, upstreamCheckedAt } from "@/data/upstream";
+import { factsCheckedAt, formatDate, getRelease, upstream } from "@/lib/upstream";
 import { Icon } from "@/components/icons";
 import "./project-groups.css";
 
 type Project = ReturnType<typeof getProjects>[number];
 
-const checkedDate = new Intl.DateTimeFormat("en-US", {
-  month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
-}).format(new Date(upstreamCheckedAt));
-
 function ProjectRow({ project }: { project: Project }) {
   const { slug, title, status, summary, repo } = project;
   const ownPage = hasProjectPage(project);
+  const release = status === "active" ? getRelease(repo) : undefined;
   return (
     <li>
       <div className="entry-meta">
@@ -22,6 +19,7 @@ function ProjectRow({ project }: { project: Project }) {
           : <span className="meta-link"><Icon name="github" />GitHub</span>}
       </div>
       <p className="muted">{summary}</p>
+      {release && <p className="muted project-release">Latest: <a href={release.url}>{release.version}</a>, {formatDate(release.date)}</p>}
     </li>
   );
 }
@@ -58,7 +56,7 @@ export function ProjectGroups({ heading: Heading }: { heading: "h2" | "h3" }) {
       </ul>
       <Heading className="project-group-heading">Open-source contributions</Heading>
       <p className="muted upstream-summary">{upstreamSummary()}</p>
-      <p className="muted upstream-summary"><a href="/findings#upstream">All upstream reports</a> · <small>checked <time dateTime={upstreamCheckedAt}>{checkedDate}</time></small></p>
+      <p className="muted upstream-summary"><a href="/findings#upstream">All upstream reports</a>{factsCheckedAt && <> · <small>checked <time dateTime={factsCheckedAt}>{formatDate(factsCheckedAt)}</time></small></>}</p>
       {earlier.length > 0 && (
         <>
           <Heading className="project-group-heading">Earlier experiments</Heading>

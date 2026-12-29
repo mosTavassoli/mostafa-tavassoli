@@ -1,6 +1,7 @@
 export const HIGHLIGHT_MAX_AGE_DAYS = 14;
 export const NOW_MAX_AGE_DAYS = 60;
-export const UPSTREAM_MAX_AGE_DAYS = 30;
+// The daily job moves the date at least weekly, so an older one means that it stopped working.
+export const FACTS_MAX_AGE_DAYS = 10;
 
 /** @param {string} date Validated YYYY-MM-DD. */
 export function utcAgeDays(date, now = new Date()) {
