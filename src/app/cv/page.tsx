@@ -1,5 +1,5 @@
-import { AcceptedReportRows, ReportRow } from "@/components/upstream-reports";
-import { certifications, education, experiences, languages, location, profiles, siteName, siteUrl, skills, teaching } from "@/data/site";
+import { AcceptedReports } from "@/components/upstream-reports";
+import { certifications, cvProjects, education, experiences, languages, location, profiles, siteName, siteUrl, skills, teaching } from "@/data/site";
 import { getProjects } from "@/lib/posts";
 import { pageMetadata } from "@/lib/seo";
 import "./cv.css";
@@ -10,12 +10,9 @@ export const metadata = pageMetadata(
 
 export default function CVPage() {
   const projects = getProjects();
-  const ownProjects = [
-    { slug: "streamjack", purpose: "Kafka consumer crash testing" },
-    { slug: "pgrace", purpose: "PostgreSQL race-condition testing for Java" },
-  ].flatMap(({ slug, purpose }) => {
+  const ownProjects = cvProjects.flatMap(({ slug, description }) => {
     const project = projects.find((item) => item.slug === slug);
-    return project ? [{ ...project, purpose }] : [];
+    return project ? [{ ...project, description }] : [];
   });
   return (
     <article className="cv">
@@ -50,15 +47,22 @@ export default function CVPage() {
             </ul>
           </section>
           <section>
-            <h2>Selected open source</h2>
-            <ul role="list">
-              {ownProjects.map(({ slug, title, purpose, status, repo }) => (
-                <ReportRow key={slug} project={title} problem={purpose} status={status}>
-                  <a href={repo}>GitHub</a>
-                </ReportRow>
+            <h2>Personal projects</h2>
+            <ul className="cv-entries" role="list">
+              {ownProjects.map(({ slug, title, description, repo }) => (
+                <li key={slug}>
+                  <div className="cv-dated">
+                    <h3>{title}</h3>
+                    <a className="cv-date" href={repo} aria-label={`${title} on GitHub`}>GitHub</a>
+                  </div>
+                  <p>{description}</p>
+                </li>
               ))}
-              <AcceptedReportRows />
             </ul>
+          </section>
+          <section>
+            <h2>Open-source contributions</h2>
+            <AcceptedReports />
           </section>
         </div>
         <div className="cv-stack">

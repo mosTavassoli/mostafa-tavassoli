@@ -33,6 +33,9 @@
 }
 .cv-date { flex: none; color: var(--muted); font-size: .86em; font-variant-numeric: tabular-nums; }
 .cv-entries > li + li { margin-block-start: .85rem; }
+.cv .report-list li { margin-block-start: .5rem; }
+.cv .report-list li:first-child { margin-block-start: 0; }
+.cv .report-more { margin-block-start: .5rem; }
 .cv-note { margin-block-start: .15rem; color: var(--muted); font-size: .88em; }
 .cv-bullets { list-style: disc; padding-inline-start: 1.2em; }
 .cv-entries .cv-bullets { margin-block-start: .15rem; }

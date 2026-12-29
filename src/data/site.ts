@@ -54,3 +54,15 @@ export const siteUrl = "https://mostafatavassoli.com";
 export const siteName = "Mostafa Tavassoli";
 export const siteTitle = "Systems, tested and explained.";
 export const siteDescription = "I’m Mostafa, a Software Engineer II at Doctolib. I find out how real systems behave, from Kafka and Kubernetes to Java and databases, and write it down so you don’t have to learn it the hard way.";
+
+// Own projects on the CV, in order. Slugs match files in content/projects.
+export const cvProjects = [
+  {
+    slug: "streamjack",
+    description: "Java tool that tests whether Kafka consumers lose records or process them twice after a crash, using a real broker.",
+  },
+  {
+    slug: "pgrace",
+    description: "Java library for JUnit that races real operations against PostgreSQL and checks the committed data against business rules. Published on Maven Central.",
+  },
+];
