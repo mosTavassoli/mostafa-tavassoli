@@ -31,9 +31,15 @@ const personJsonLd = {
   sameAs: [profiles.github, profiles.linkedin, profiles.dev],
 };
 
+// Runs before the page is drawn, so a saved choice doesn't flash the other mode first.
+const applySavedTheme = `try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: applySavedTheme }} />
+      </head>
       <body>
         <JsonLd data={personJsonLd} />
         <Header />

@@ -11,9 +11,34 @@
   --muted: #9aa3ad;
   --teal: #4fb3a9;
   --red: #e5534b;
+  --failure-ink: #f06b63;
   --sans: "Segoe UI", Helvetica, Arial, sans-serif;
   --mono: "Cascadia Code", Consolas, monospace;
 }
+
+/* Follow the device's light or dark setting, unless the reader picked one with the header button.
+   Browsers without light-dark() keep the dark colors above and don't get the button. */
+@supports (color: light-dark(#000, #fff)) {
+  :root {
+    color-scheme: light dark;
+    --bg: light-dark(#fafbfc, #16181d);
+    --panel: light-dark(#f3f5f7, #1d2027);
+    --line: light-dark(#d3d8df, #2c313b);
+    --text: light-dark(#333a44, #c9ced6);
+    --heading: light-dark(#171a1f, #e6e9ed);
+    --muted: light-dark(#57606b, #9aa3ad);
+    --teal: light-dark(#0f6f67, #4fb3a9);
+    --red: light-dark(#c2362e, #e5534b);
+    --failure-ink: light-dark(#b3302a, #f06b63);
+  }
+  :root[data-theme="light"] { color-scheme: light; }
+  :root[data-theme="dark"] { color-scheme: dark; }
+  :root[data-theme="light"] .dark-only, :root[data-theme="dark"] .light-only { display: none !important; }
+  @media (prefers-color-scheme: light) { :root:not([data-theme]) .dark-only { display: none !important; } }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme]) .light-only { display: none !important; } }
+}
+@supports not (color: light-dark(#000, #fff)) { .light-only, .theme-toggle { display: none !important; } }
+@media (scripting: none) { .theme-toggle { display: none !important; } }
 
 body { background: var(--bg); color: var(--text); font: 1.0625rem/1.65 var(--sans); }
 a { text-decoration: underline; text-underline-offset: .2em; }
@@ -34,10 +59,19 @@ h3 { font-size: 1.22rem; }
 .header-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .2rem 1.5rem; padding-block: .9rem; font-size: .94rem; }
 .brand { font-weight: 700; text-decoration: none; }
 .site-nav { color: var(--muted); }
+.header-tools { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
+.theme-toggle { display: grid; place-items: center; flex: none; width: 2.25rem; height: 2.25rem; margin-block: -.4rem; margin-inline-end: -.55rem; color: var(--muted); cursor: pointer; }
+.theme-toggle > span { display: block; }
+.theme-toggle:hover { color: var(--teal); }
+/* On phones the button sits beside the name, so the links keep one line. */
+@media (max-width: 40rem) {
+  .header-row { position: relative; }
+  .theme-toggle { position: absolute; inset-block-start: .45rem; inset-inline-end: 0; margin-block: 0; }
+}
 .hero { padding-block: clamp(2.75rem, 8vw, 5rem) 2.75rem; }
 .hero h1 { margin-block: .5rem .85rem; }
 .lede { margin-top: .75rem; }
-[data-verdict="failure-found"] { --verdict-color: var(--red); --verdict-ink: #f06b63; }
+[data-verdict="failure-found"] { --verdict-color: var(--red); --verdict-ink: var(--failure-ink); }
 [data-verdict="held"] { --verdict-color: var(--teal); }
 [data-verdict="inconclusive"] { --verdict-color: var(--muted); }
 
@@ -318,7 +352,7 @@ h1 a:hover, h2 a:hover, h3 a:hover, .post-title:hover, .site-nav a:hover, .meta-
 /* Laptop and desktop: a slim sticky header keeps navigation one click away on long pages.
    Phones keep it in the flow so the reading area stays as large as possible. */
 @media (min-width: 48rem) {
-  .site-header { position: sticky; top: 0; z-index: 50; background: rgba(22, 24, 29, .86); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .site-header { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 86%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
   .site-header .header-row { padding-block: .65rem; }
   html { scroll-padding-top: 4rem; }
 }

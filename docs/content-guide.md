@@ -71,6 +71,10 @@ On Linux, macOS, or Windows, start Docker with Linux containers and run
 `npm run diagrams`. The script uses a version- and digest-pinned Mermaid CLI
 image; Docker is only needed when authoring diagrams, not for lint or deploy.
 
+Draw every diagram, including hand-made SVGs, with the dark palette. The build
+makes the light version by swapping those colors in
+`src/app/diagrams-light/[file]/route.ts`; add any new color there and check both.
+
 Review the SVGs, then include the `.mmd`, `public/diagrams/<name>.svg`, and
 `public/diagrams/diagrams.lock.json` together in the change. The lock records
 the renderer image, SHA-256 hashes of the shared config and sources with LF

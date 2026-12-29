@@ -14,6 +14,11 @@ The website is a content-first Next.js application.
   `/cv` uses shared career and project data; its accepted open-source contributions and the
   Upstream reports section on `/findings` share `src/data/upstream.ts`.
 - The site uses server components, plain links, and system fonts.
+- The site follows the device's light or dark setting. The header button overrides
+  it with `data-theme` on `<html>`, saved only in the reader's own browser
+  (`localStorage`). Both palettes are in `src/app/globals.css`; code and colors use
+  `light-dark()`, and SVG diagrams have a light version generated at build time.
+  Without JavaScript the button is hidden and the device setting still applies.
 - Format chips stay neutral so their color is not mistaken for a red or teal verdict.
 - Shiki highlights Markdown code at build time. The rendered code and language
   headers work without JavaScript; hydrated pages add copy buttons when the

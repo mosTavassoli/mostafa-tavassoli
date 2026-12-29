@@ -3,7 +3,7 @@ import gfm from "remark-gfm";
 import html from "remark-html";
 import { defaultSchema } from "hast-util-sanitize";
 import type { Code, Root, RootContent } from "mdast";
-import { bundledLanguagesInfo, codeToTokens, type BundledLanguage } from "shiki";
+import { bundledLanguagesInfo, codeToTokensWithThemes, type BundledLanguage } from "shiki";
 import { listPostFiles, listProjectFiles, readPostFile, readProjectFile } from "./content-source.mjs";
 import { readMermaidFigures } from "./mermaid-figures.mjs";
 
@@ -39,7 +39,7 @@ export function hasProjectPage({ slug, content }: ReturnType<typeof getProjects>
 const languages = new Map(bundledLanguagesInfo.flatMap(({ id, name, aliases }) =>
   [id, ...(aliases ?? [])].map((tag) =>
     [tag, { id: id as BundledLanguage, name: tag === "bash" ? "Bash" : name }] as const)));
-const codeTheme = "github-dark-default";
+const codeThemes = { light: "github-light-high-contrast", dark: "github-dark-default" } as const;
 
 const markdownSchema = {
   ...defaultSchema,
@@ -50,18 +50,18 @@ const markdownSchema = {
     details: [["className", "article-mermaid-source"]],
     figure: [["className", "article-mermaid-figure"]],
     div: [...(defaultSchema.attributes?.div ?? []), ["className", "article-code", "article-code-header"]],
-    span: [...(defaultSchema.attributes?.span ?? []), ["style", /^color:#[\da-f]{6}$/i]],
+    span: [...(defaultSchema.attributes?.span ?? []), ["style", /^color:light-dark\(#[\da-f]{6},#[\da-f]{6}\)$/i]],
   },
 } satisfies typeof defaultSchema;
 
 export async function renderMarkdown(content: string) {
   let figures: ReturnType<typeof readMermaidFigures>;
-  const highlights = new WeakMap<Code, Awaited<ReturnType<typeof codeToTokens>>>();
+  const highlights = new WeakMap<Code, Awaited<ReturnType<typeof codeToTokensWithThemes>>>();
   const text = (value: string) => ({ type: "text" as const, value });
   async function highlightCode(node: Root | RootContent): Promise<void> {
     if (node.type === "code") {
       const language = languages.get(node.lang?.toLowerCase() ?? "");
-      if (language) highlights.set(node, await codeToTokens(node.value, { lang: language.id, theme: codeTheme }));
+      if (language) highlights.set(node, await codeToTokensWithThemes(node.value, { lang: language.id, themes: codeThemes }));
     } else if ("children" in node) {
       await Promise.all(node.children.map(highlightCode));
     }
@@ -70,10 +70,11 @@ export async function renderMarkdown(content: string) {
     const lang = node.lang?.toLowerCase() ?? "";
     const language = languages.get(lang);
     const highlight = highlights.get(node);
-    const children = highlight ? highlight.tokens.flatMap((line, index) => [
+    const children = highlight ? highlight.flatMap((line, index) => [
       ...(index ? [text("\n")] : []),
-      ...line.map(({ content, color }) => color && color.toLowerCase() !== highlight.fg?.toLowerCase()
-        ? { type: "element" as const, tagName: "span", properties: { style: `color:${color}` }, children: [text(content)] }
+      ...line.map(({ content, variants: { light, dark } }) => light.color && dark.color
+        // light-dark() follows the page's color-scheme; older browsers fall back to plain text color.
+        ? { type: "element" as const, tagName: "span", properties: { style: `color:light-dark(${light.color},${dark.color})` }, children: [text(content)] }
         : text(content)),
     ]) : [text(node.value)];
     return {
@@ -135,5 +136,9 @@ export async function renderMarkdown(content: string) {
   // Code blocks can scroll sideways, so keyboard users need to be able to focus them.
   // Wrap sanitized tables without changing their native semantics.
   return safeHtml.replaceAll("<pre>", '<pre tabindex="0">').replace(/<table>[\s\S]*?<\/table>/g,
-    (table) => `<div class="article-table-scroll" role="region" aria-label="Table" tabindex="0">${table}</div>`);
+    (table) => `<div class="article-table-scroll" role="region" aria-label="Table" tabindex="0">${table}</div>`)
+    // Diagrams have a light version; CSS shows the one that matches the page.
+    .replace(/<img\b[^>]*\bsrc="\/diagrams\/[a-z0-9-]+\.svg"[^>]*>/g, (img) =>
+      img.replace("<img", '<img class="dark-only"')
+      + img.replace("<img", '<img class="light-only"').replace('src="/diagrams/', 'src="/diagrams-light/'));
 }
