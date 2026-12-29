@@ -137,7 +137,8 @@ export async function renderMarkdown(content: string) {
   // Wrap sanitized tables without changing their native semantics.
   return safeHtml.replaceAll("<pre>", '<pre tabindex="0">').replace(/<table>[\s\S]*?<\/table>/g,
     (table) => `<div class="article-table-scroll" role="region" aria-label="Table" tabindex="0">${table}</div>`)
-    // Diagrams have a light version for readers who prefer one.
-    .replace(/<img\b[^>]*\bsrc="\/diagrams\/([a-z0-9-]+\.svg)"[^>]*>/g,
-      (img, file) => `<picture><source media="(prefers-color-scheme: light)" srcset="/diagrams-light/${file}">${img}</picture>`);
+    // Diagrams have a light version; CSS shows the one that matches the page.
+    .replace(/<img\b[^>]*\bsrc="\/diagrams\/[a-z0-9-]+\.svg"[^>]*>/g, (img) =>
+      img.replace("<img", '<img class="dark-only"')
+      + img.replace("<img", '<img class="light-only"').replace('src="/diagrams/', 'src="/diagrams-light/'));
 }

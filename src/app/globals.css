@@ -16,21 +16,29 @@
   --mono: "Cascadia Code", Consolas, monospace;
 }
 
-/* Follow the reader's own light or dark setting. Dark is the default. */
-@media (prefers-color-scheme: light) {
+/* Follow the device's light or dark setting, unless the reader picked one with the header button.
+   Browsers without light-dark() keep the dark colors above and don't get the button. */
+@supports (color: light-dark(#000, #fff)) {
   :root {
-    color-scheme: light;
-    --bg: #fafbfc;
-    --panel: #f3f5f7;
-    --line: #d3d8df;
-    --text: #333a44;
-    --heading: #171a1f;
-    --muted: #57606b;
-    --teal: #0f6f67;
-    --red: #c2362e;
-    --failure-ink: #b3302a;
+    color-scheme: light dark;
+    --bg: light-dark(#fafbfc, #16181d);
+    --panel: light-dark(#f3f5f7, #1d2027);
+    --line: light-dark(#d3d8df, #2c313b);
+    --text: light-dark(#333a44, #c9ced6);
+    --heading: light-dark(#171a1f, #e6e9ed);
+    --muted: light-dark(#57606b, #9aa3ad);
+    --teal: light-dark(#0f6f67, #4fb3a9);
+    --red: light-dark(#c2362e, #e5534b);
+    --failure-ink: light-dark(#b3302a, #f06b63);
   }
+  :root[data-theme="light"] { color-scheme: light; }
+  :root[data-theme="dark"] { color-scheme: dark; }
+  :root[data-theme="light"] .dark-only, :root[data-theme="dark"] .light-only { display: none !important; }
+  @media (prefers-color-scheme: light) { :root:not([data-theme]) .dark-only { display: none !important; } }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme]) .light-only { display: none !important; } }
 }
+@supports not (color: light-dark(#000, #fff)) { .light-only, .theme-toggle { display: none !important; } }
+@media (scripting: none) { .theme-toggle { display: none !important; } }
 
 body { background: var(--bg); color: var(--text); font: 1.0625rem/1.65 var(--sans); }
 a { text-decoration: underline; text-underline-offset: .2em; }
@@ -51,6 +59,15 @@ h3 { font-size: 1.22rem; }
 .header-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .2rem 1.5rem; padding-block: .9rem; font-size: .94rem; }
 .brand { font-weight: 700; text-decoration: none; }
 .site-nav { color: var(--muted); }
+.header-tools { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
+.theme-toggle { display: grid; place-items: center; flex: none; width: 2.25rem; height: 2.25rem; margin-block: -.4rem; margin-inline-end: -.55rem; color: var(--muted); cursor: pointer; }
+.theme-toggle > span { display: block; }
+.theme-toggle:hover { color: var(--teal); }
+/* On phones the button sits beside the name, so the links keep one line. */
+@media (max-width: 40rem) {
+  .header-row { position: relative; }
+  .theme-toggle { position: absolute; inset-block-start: .45rem; inset-inline-end: 0; margin-block: 0; }
+}
 .hero { padding-block: clamp(2.75rem, 8vw, 5rem) 2.75rem; }
 .hero h1 { margin-block: .5rem .85rem; }
 .lede { margin-top: .75rem; }
