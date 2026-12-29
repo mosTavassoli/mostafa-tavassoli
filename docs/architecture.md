@@ -21,8 +21,8 @@ The website is a content-first Next.js application.
   Without JavaScript the button is hidden and the device setting still applies.
 - Wide screens use one layout rule: main content on the left (`.page-main`, about
   68 characters), helpful links on the right (`.page-aside`), one column below
-  64rem. Posts and `/now` list their sections there when they have three or more;
-  posts end with up to three related posts from `getRelatedPosts`.
+  64rem. Posts and `/now` list their sections there when they have three or more,
+  and a small script marks the section being read. Posts end with up to three related posts from `getRelatedPosts`.
 - Format chips stay neutral so their color is not mistaken for a red or teal verdict.
 - Shiki highlights Markdown code at build time. The rendered code and language
   headers work without JavaScript; hydrated pages add copy buttons when the
