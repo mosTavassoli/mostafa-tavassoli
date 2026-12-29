@@ -64,6 +64,8 @@
   body:has(.cv) .site-header { display: none; }
   body:has(.cv) main.column { width: auto; }
   .cv {
+    --text: black;
+    --heading: black;
     --muted: black;
     --line: black;
     page: cv;
