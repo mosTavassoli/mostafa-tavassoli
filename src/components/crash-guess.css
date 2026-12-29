@@ -23,7 +23,7 @@
 @media (min-width: 48rem) {
   .crash-guess-setup { min-block-size: 0; }
   .crash-guess-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-inline-size: 24rem; }
-  .crash-guess-options button { padding-inline: .3rem; }
+  .crash-guess-options button { padding-inline: .2rem; font-size: .9rem; white-space: nowrap; }
   .crash-guess-stage { display: flex; flex-direction: column; margin-top: 1rem; }
   .crash-guess-stage .replay-diagram-frame { order: -1; }
   .crash-guess .replay-node-labels { min-block-size: 5.2rem; }
