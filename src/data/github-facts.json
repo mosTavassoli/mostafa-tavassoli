@@ -1,5 +1,76 @@
 {
-  "checkedAt": null,
-  "links": {},
-  "releases": {}
+  "checkedAt": "2026-12-29",
+  "links": {
+    "alfio-event/alf.io#1561": {
+      "state": "open"
+    },
+    "micronaut-projects/micronaut-kafka#1450": {
+      "state": "merged",
+      "date": "2026-12-16"
+    },
+    "nashtech-garage/yas#1614": {
+      "state": "open"
+    },
+    "openolat/openolat#114": {
+      "state": "open"
+    },
+    "quarkusio/quarkus-workshop-langchain4j#479": {
+      "state": "merged",
+      "date": "2026-12-04"
+    },
+    "smallrye/smallrye-reactive-messaging#3636": {
+      "state": "open"
+    },
+    "smallrye/smallrye-reactive-messaging#3655": {
+      "state": "open"
+    },
+    "smallrye/smallrye-reactive-messaging#3656": {
+      "state": "open"
+    },
+    "smallrye/smallrye-reactive-messaging#3657": {
+      "state": "open"
+    },
+    "spring-cloud/spring-cloud-stream#3373": {
+      "state": "open"
+    },
+    "spring-cloud/spring-cloud-stream#3374": {
+      "state": "open"
+    },
+    "spring-projects/spring-kafka#5012": {
+      "state": "closed",
+      "date": "2026-12-09",
+      "reason": "completed"
+    },
+    "spring-projects/spring-kafka#5017": {
+      "state": "merged",
+      "date": "2026-12-09"
+    },
+    "spring-projects/spring-kafka#5027": {
+      "state": "open"
+    },
+    "spring-projects/spring-kafka#5028": {
+      "state": "open"
+    },
+    "spring-projects/spring-kafka#5090": {
+      "state": "open"
+    },
+    "svix/svix-webhooks#2926": {
+      "state": "open"
+    },
+    "urlaubsverwaltung/urlaubsverwaltung#7258": {
+      "state": "open"
+    }
+  },
+  "releases": {
+    "mosTavassoli/pgrace": {
+      "version": "v0.2.1",
+      "date": "2026-12-27",
+      "url": "https://github.com/mosTavassoli/pgrace/releases/tag/v0.2.1"
+    },
+    "mosTavassoli/streamjack": {
+      "version": "v0.7.0",
+      "date": "2026-12-27",
+      "url": "https://github.com/mosTavassoli/streamjack/releases/tag/v0.7.0"
+    }
+  }
 }
