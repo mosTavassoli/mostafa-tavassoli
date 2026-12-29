@@ -66,10 +66,14 @@ async function inspect({ repo, isPr, number, link }, cutoff) {
 
   let latestMaintainer = null;
   let newComments = 0;
+  const quotes = [];
   async function checkComments(path, count, anchor) {
     if (!count) return;
     for await (const comment of pages(path)) {
-      if (afterCheck(comment.created_at)) newComments++;
+      if (afterCheck(comment.created_at)) {
+        newComments++;
+        if (maintainerRoles.has(comment.author_association) && comment.user?.type !== "Bot") quotes.push(comment);
+      }
       if (maintainerRoles.has(comment.author_association)
         && (!latestMaintainer || comment.created_at > latestMaintainer.date)) {
         latestMaintainer = {
@@ -84,6 +88,10 @@ async function inspect({ repo, isPr, number, link }, cutoff) {
   if (isPr) await checkComments(`${prPath}/comments`, item.review_comments, "discussion_r");
   if (newComments) changes.add(`${newComments} new comment${newComments === 1 ? "" : "s"}`);
 
+  // Inside a code block GitHub doesn't notify the people a comment mentions.
+  const quoted = quotes.slice(-3).map(({ user, created_at: date, body }) =>
+    `${user?.login} on ${date.slice(0, 10)}: ${(body ?? "").replace(/`/g, "'").replace(/\s+/g, " ").trim().slice(0, 400)}`);
+  const quoteBlock = quoted.length ? `\n\n  \`\`\`text\n${quoted.map((quote) => `  ${quote}`).join("\n")}\n  \`\`\`\n` : "";
   const maintainer = latestMaintainer
     ? `[${latestMaintainer.author}](${latestMaintainer.link}) on ${latestMaintainer.date}`
     : "none";
@@ -92,7 +100,7 @@ async function inspect({ repo, isPr, number, link }, cutoff) {
   const snapshot = `state: ${item.state}${merged}, closed: ${item.closed_at ?? "no"}, comments: ${comments}, updated: ${item.updated_at}, latest maintainer comment: ${maintainer}`;
   return {
     changed: changes.size > 0,
-    line: `- [${repo}#${number}](${link}): ${changes.size ? `${[...changes].join("; ")} — ` : ""}${snapshot}`,
+    line: `- [${repo}#${number}](${link}): ${changes.size ? `${[...changes].join("; ")} — ` : ""}${snapshot}${quoteBlock}`,
   };
 }
 
