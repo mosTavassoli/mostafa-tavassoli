@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { MarkdownBody } from "@/components/markdown-body";
 import { PostList, TagLinks } from "@/components/post-list";
+import { ProjectAside } from "@/components/project-aside";
 import { getAllPosts, getProjects, renderMarkdown } from "@/lib/posts";
 import { pageMetadata } from "@/lib/seo";
 
@@ -37,13 +38,16 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         </div>
         <TagLinks tags={project.tags} />
       </header>
-      {intro && <div className="project-intro"><MarkdownBody html={intro} /></div>}
-      {posts.length > 0 && (
-        <section className="related-posts">
-          <h2>Posts about {project.title}</h2>
-          <PostList posts={posts} />
-        </section>
-      )}
+      <div className="page-columns project-columns">
+        {intro && <div className="page-main project-intro"><MarkdownBody html={intro} /></div>}
+        <ProjectAside slug={project.slug} repo={project.repo} posts={posts} />
+        {posts.length > 0 && (
+          <section className="page-main related-posts" id="posts">
+            <h2>Posts about {project.title}</h2>
+            <PostList posts={posts} />
+          </section>
+        )}
+      </div>
     </article>
   );
 }

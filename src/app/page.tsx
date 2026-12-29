@@ -8,6 +8,7 @@ import { experiences, siteDescription, siteName, siteTitle } from "@/data/site";
 import { readNow } from "@/lib/content-source.mjs";
 import { HIGHLIGHT_MAX_AGE_DAYS, isFresh, NOW_MAX_AGE_DAYS } from "@/lib/freshness.mjs";
 import { getAllPosts, type Finding } from "@/lib/posts";
+import { formatShortDate, whatsNew } from "@/lib/recent-work";
 import { pageMetadata, personId, siteHref } from "@/lib/seo";
 import "./lab.css";
 
@@ -32,6 +33,10 @@ export default function Home() {
   const buildDate = new Date();
   const highlighted = posts.find((post) => post.highlight);
   const freshHighlight = highlighted && isFresh(highlighted.date, HIGHLIGHT_MAX_AGE_DAYS, buildDate) ? highlighted : undefined;
+  // A highlighted post stays on top for its first two weeks; otherwise the newest post, release or merge shows.
+  const latest = freshHighlight
+    ? { date: freshHighlight.date, text: freshHighlight.highlightText ?? freshHighlight.title, href: `/writing/${freshHighlight.slug}` }
+    : whatsNew(buildDate);
   const now = readNow();
   const showNow = isFresh(now.updated, NOW_MAX_AGE_DAYS, buildDate);
   const nowMonth = new Intl.DateTimeFormat("en-US", { month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(now.updated));
@@ -43,11 +48,11 @@ export default function Home() {
         <div className="lab-hero-copy">
           <h1>{siteTitle}</h1>
           <p className="lede">{siteDescription}</p>
-          {(freshHighlight || showNow) && <ul className="hero-updates" aria-label="Recent updates" role="list">
-            {freshHighlight && <li>
-              <a href={`/writing/${freshHighlight.slug}`}>
-                <span className="hero-update-label">NEW</span>
-                <span className="hero-update-text">{freshHighlight.highlightText ?? freshHighlight.title}</span>
+          {(latest || showNow) && <ul className="hero-updates" aria-label="Recent updates" role="list">
+            {latest && <li>
+              <a href={latest.href}>
+                <span className="hero-update-label">NEW (<time dateTime={latest.date}>{formatShortDate(latest.date)}</time>)</span>
+                <span className="hero-update-text">{latest.text}</span>
                 <span className="hero-update-arrow" aria-hidden="true">→</span>
               </a>
             </li>}

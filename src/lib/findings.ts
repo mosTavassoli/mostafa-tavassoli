@@ -31,7 +31,7 @@ export function summarizeFindings(findings: Finding[]) {
   const held = findings.filter(({ verdict }) => verdict === "held").length;
   const confirmed = upstreamIssues.filter(({ state }) => state !== "reported").length;
   return {
-    results: `${findings.length} findings: ${failures} failures, ${held} held.`,
+    results: `${findings.length} findings: ${[failures && `${failures} failures`, held && `${held} held`].filter(Boolean).join(", ")}.`,
     upstream: `${upstreamIssues.length} issues reported upstream, ${confirmed} confirmed.`,
   };
 }

@@ -1,0 +1,4 @@
+.project-aside { display: grid; gap: 1.3rem; margin-block-start: 1.6rem; font-size: .94rem; line-height: 1.45; }
+.project-aside h2 { margin: 0 0 .4rem; line-height: 1.4; }
+.project-aside li + li { margin-block-start: .75rem; }
+.project-aside li .muted { font-size: .88rem; }
