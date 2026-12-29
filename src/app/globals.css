@@ -34,7 +34,7 @@ h3 { font-size: 1.22rem; }
 .hero { padding-block: clamp(2.75rem, 8vw, 5rem) 2.75rem; }
 .hero h1 { margin-block: .5rem .85rem; }
 .lede { margin-top: .75rem; }
-[data-verdict="failure-found"] { --verdict-color: var(--red); }
+[data-verdict="failure-found"] { --verdict-color: var(--red); --verdict-ink: #f06b63; }
 [data-verdict="held"] { --verdict-color: var(--teal); }
 [data-verdict="inconclusive"] { --verdict-color: var(--muted); }
 
@@ -67,16 +67,18 @@ thead th:first-child { width: 39%; }
 .compact-list { margin-top: 0; border-top: 0; }
 .compact-list > li { padding-block: .45rem; }
 .compact-list .post-title { font-size: 1.02rem; }
-.writing-filters { margin-top: 1.1rem; padding: .75rem 1rem; border: 1px solid var(--line); border-radius: .55rem; background: var(--panel); font-size: .93rem; }
-.writing-filters p { font-weight: 650; }
-.writing-filters .links + p { margin-top: .65rem; }
+.writing-filters { margin-top: 1.1rem; }
+.writing-filters details { margin-top: .6rem; }
+.writing-filters summary { width: fit-content; color: var(--muted); font-size: .88rem; cursor: pointer; }
+.writing-filters summary:hover { color: var(--text); }
+.writing-filters details .links { margin-top: .4rem; }
 .tag-links { font-size: .9rem; color: var(--muted); margin-top: .4rem; }
-.writing-filters .tag-links { margin-top: 0; }
 .entry-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .8rem; }
 .entry-detail { margin-top: .5rem; }
 .kind { text-transform: capitalize; }
 .entry-header { padding-bottom: 1.2rem; border-bottom: 1px solid var(--line); }
 .entry-header h1 { margin-top: .6rem; font-size: clamp(2.15rem, 4.5vw, 2.65rem); letter-spacing: -.035em; text-wrap: balance; }
+.not-found-links { margin-top: 1.2rem; }
 .back-link { margin-bottom: 1rem; font-size: .92rem; }
 .failure-line { display: block; color: var(--red); }
 .entry:has(> .failure-replay) { max-inline-size: none; }
@@ -295,7 +297,7 @@ h1 a:hover, h2 a:hover, h3 a:hover, .post-title:hover, .site-nav a:hover, .meta-
 /* Tags and filters as quiet chips. */
 .tag-links, .writing-filters .links { gap: .35rem .4rem; }
 .tag-links a, .writing-filters .links a { display: inline-block; padding: .05rem .55rem; border: 1px solid var(--line); border-radius: 99px; font-size: .8rem; color: var(--muted); }
-.tag-links a:hover, .writing-filters .links a:hover { color: var(--text); border-color: var(--teal); }
+.tag-links a:hover, .writing-filters .links a:hover, .writing-filters .links a[aria-current="page"] { color: var(--text); border-color: var(--teal); }
 
 /* Lists: separate items with space, not lines. Lines are kept for major sections only. */
 .note-list, .note-list > li { border: 0; }

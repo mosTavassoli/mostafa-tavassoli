@@ -11,7 +11,7 @@ The website is a content-first Next.js application.
   the writing pages, `/feed.xml`, and the static topic feeds at
   `/writing/tag/<tag>/feed.xml`.
 - The homepage and `/now` share one Markdown file. The responsive, A4-printable
-  `/cv` uses shared career and project data; its open-source rows and the
+  `/cv` uses shared career and project data; its accepted open-source rows and the
   Upstream reports section on `/findings` share `src/data/upstream.ts`.
 - The site uses server components, plain links, and system fonts.
 - Format chips stay neutral so their color is not mistaken for a red or teal verdict.

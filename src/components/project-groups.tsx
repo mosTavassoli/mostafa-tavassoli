@@ -1,4 +1,4 @@
-import { getProjects } from "@/lib/posts";
+import { getProjects, hasProjectPage } from "@/lib/posts";
 import { upstream, upstreamCheckedAt } from "@/data/upstream";
 import { Icon } from "@/components/icons";
 import "./project-groups.css";
@@ -11,12 +11,15 @@ const checkedDate = new Intl.DateTimeFormat("en-US", {
 
 function ProjectRow({ project }: { project: Project }) {
   const { slug, title, status, summary, repo } = project;
+  const ownPage = hasProjectPage(project);
   return (
     <li>
       <div className="entry-meta">
-        <a className="project-title" href={`/projects/${slug}`}>{title}</a>
+        <a className="project-title" href={ownPage ? `/projects/${slug}` : repo}>{title}</a>
         {status === "active" && <span className="badge kind badge-active">{status}</span>}
-        <a className="meta-link" href={repo} aria-label={`GitHub repository for ${title}`}><Icon name="github" />GitHub</a>
+        {ownPage
+          ? <a className="meta-link" href={repo} aria-label={`GitHub repository for ${title}`}><Icon name="github" />GitHub</a>
+          : <span className="meta-link"><Icon name="github" />GitHub</span>}
       </div>
       <p className="muted">{summary}</p>
     </li>

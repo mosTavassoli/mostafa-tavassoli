@@ -44,6 +44,7 @@ links:
   independently verified, merged, and released fixes. Keep the public status
   text and the dashboard's `kind`, `state`, and `fixVerified` fields in sync.
   `state` also decides the item's group under Upstream reports on `/findings`.
+  The CV lists only items past `reported`.
 
 ## Writing rules
 
@@ -162,6 +163,7 @@ Add a kebab-case Markdown file in `content/projects/` with `title`, `summary`,
 `tags`, and a positive integer `order` (lower numbers come first). Assign the
 slug to a post’s `project` field to list it automatically on the project page.
 Optional Markdown below the front matter appears as a short intro above those posts.
+Until a project has an intro or a post, project lists link its name to the repository.
 The homepage and `/projects` feature active projects and group paused or archived
 projects under “Earlier experiments.” For a folded project, name the successor
 in the summary. Its detail URL stays live, but it does not appear in either list.

@@ -4,7 +4,7 @@ With my library [pgrace](/projects/pgrace), AI sessions reproduced race conditio
 
 - **[pgrace](/projects/pgrace)** is a small JUnit library that checks whether your code still saves correct data when many requests reach PostgreSQL at the same moment. Version 0.2.1 is on [Maven Central](https://central.sonatype.com/artifact/io.github.mostavassoli/pgrace).
 - **[streamjack](/projects/streamjack)** kills your Kafka consumer and checks what was lost. [Version 0.7.0](https://github.com/mosTavassoli/streamjack/releases/tag/v0.7.0) can look for crash windows by itself. A clean run only covers the windows it tested.
-- **[Second Truck](/projects/second-truck)** is a simulated warehouse where a program tests each way to move workers before a person decides. There is no result yet.
+- **[Second Truck](https://github.com/mosTavassoli/second-truck)** is a simulated warehouse where a program tests each way to move workers before a person decides. There is no result yet.
 
 ## Can you help?
 

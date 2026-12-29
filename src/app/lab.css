@@ -1,4 +1,3 @@
-.lab-dashboard [data-verdict="failure-found"] { --verdict-ink: #f06b63; }
 .lab-label { color: var(--muted); font: 600 .82rem/1.5 var(--mono); letter-spacing: .09em; text-transform: uppercase; }
 .lab-hero .lede { max-width: 58ch; font-size: 1.13rem; }
 .hero-updates { max-width: 62ch; margin-top: 1.5rem; }

@@ -22,5 +22,5 @@ export async function generateMetadata({ params }: PageProps<"/writing/format/[f
 
 export default async function FormatPage({ params }: PageProps<"/writing/format/[format]">) {
   const format = await getFormat(params);
-  return <WritingIndex title={`Format: ${formatLabels[format]}`} posts={getAllPosts().filter((post) => post.format === format)} />;
+  return <WritingIndex format={format} title={`Format: ${formatLabels[format]}`} posts={getAllPosts().filter((post) => post.format === format)} />;
 }
