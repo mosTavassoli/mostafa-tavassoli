@@ -9,6 +9,8 @@ type UpstreamItem = {
   fixVerified?: boolean;
   fixUrl?: string;
   fixLabel?: string;
+  /** The first version that contains the fix, once someone checked it. */
+  releasedIn?: string;
   /** At most 45 characters. Lets merged work without its own post appear in the homepage boxes. */
   boxText?: string;
 };
@@ -48,6 +50,7 @@ export const upstream: UpstreamItem[] = [
     state: "fixed",
     fixVerified: true,
     status: "Confirmed as a bug; fix released in 4.2.1",
+    releasedIn: "4.2.1",
     fixUrl: "https://github.com/spring-projects/spring-kafka/pull/5017",
     fixLabel: "PR #5017 by karanratra (verified on a real broker)",
   },
@@ -137,6 +140,7 @@ export const upstream: UpstreamItem[] = [
     kind: "pr",
     state: "merged",
     status: "Merged; released in Micronaut Kafka 6.3.2",
+    releasedIn: "6.3.2",
     boxText: "My lost-record fix was merged",
   },
   {

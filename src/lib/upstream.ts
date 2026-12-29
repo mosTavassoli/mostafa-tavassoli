@@ -51,3 +51,18 @@ function withFacts(entry: (typeof entries)[number]) {
 
 export const upstream = entries.map(withFacts);
 export type UpstreamItem = (typeof upstream)[number];
+
+/**
+ * The steps shown for an entry. A merge implies that the project accepted the problem, but it is not a release:
+ * "Released" needs a hand-written releasedIn. A thread closed without a fix ends at "Closed".
+ */
+export function fixSteps({ kind, state, closed, releasedIn }: UpstreamItem) {
+  const step = (label: string, reached: boolean, ended = false) => ({ label, reached, ended });
+  const merged = state === "fixed" || state === "merged";
+  const accepted = merged || state === "confirmed";
+  const start = kind === "pr" ? [step("Opened", true)] : [step("Reported", true), step("Confirmed", accepted)];
+  if (closed && !merged) return [...start.filter(({ reached }) => reached), step("Closed", true, true)];
+  // Not everything has releases, such as a workshop, so a merged pull request may end at "Merged".
+  const release = kind === "issue" || releasedIn ? [step(releasedIn ? `Released ${releasedIn}` : "Released", Boolean(releasedIn))] : [];
+  return [...start, step(kind === "pr" ? "Merged" : "Fix merged", merged), ...release];
+}
