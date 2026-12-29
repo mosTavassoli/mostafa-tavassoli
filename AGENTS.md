@@ -27,7 +27,6 @@ This repository contains Mostafa Tavassoli's personal website. It presents profe
 - Markdown parsing lives in `src/lib/posts.ts`.
 - `content/now.md` supplies the homepage's current focus and the Now page.
 - Product and content guidance lives in `docs`.
-- The site review skill lives in `.claude/skills/site-review`.
 
 ## Rules
 
