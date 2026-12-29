@@ -1,0 +1,9 @@
+.fix-progress { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); max-inline-size: 22rem; font-size: .8rem; line-height: 1.3; color: var(--muted); }
+.report-list .fix-progress li { position: relative; margin: 0; padding-block-start: 1.05rem; line-height: 1.3; }
+.fix-progress li::before { content: ""; position: absolute; z-index: 1; inset-block-start: .15rem; inset-inline-start: 0; width: .65rem; height: .65rem; border: 2px solid var(--muted); border-radius: 50%; background: var(--bg); }
+/* The line leads from each dot to the next one. */
+.fix-progress li:not(:last-child)::after { content: ""; position: absolute; inset-block-start: calc(.475rem - 1px); inset-inline: .65rem 0; height: 2px; background: var(--line); }
+.fix-progress li[data-reached="true"] { color: var(--text); }
+.fix-progress li[data-reached="true"]::before { border-color: var(--teal); background: var(--teal); }
+.fix-progress li[data-reached="true"]:has(+ [data-reached="true"])::after { background: var(--teal); }
+.fix-progress li[data-ended="true"]::before { border-color: var(--muted); background: var(--muted); }

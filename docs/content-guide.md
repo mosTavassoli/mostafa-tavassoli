@@ -213,7 +213,9 @@ Facts and judgement are kept apart:
   moves the "checked" date about once a week. Don't edit that file by hand.
 - **Judgement is written by hand** in `src/data/upstream.ts`: the problem, whether a
   maintainer confirmed it, whether a fix was released or verified, and who wrote it.
-  A merge is not a release, and verification needs its own evidence.
+  A merge is not a release, and verification needs its own evidence. Set
+  `releasedIn` once a version contains the fix; it completes the progress line on
+  `/findings` (`fixSteps` in `src/lib/upstream.ts`).
 
 `src/lib/upstream.ts` combines the two. A merge moves an entry forward before anyone
 edits it; a closed issue is shown as closed, never as fixed. This feeds the homepage

@@ -1,4 +1,11 @@
-.report-group { max-inline-size: 70ch; margin-block-start: 1.6rem; }
+.report-group { margin-block-start: 1.6rem; }
+.report-group .report-with-progress { margin-block-start: 1.1rem; }
+.report-with-progress > div { max-inline-size: 70ch; }
+.report-with-progress .fix-progress { margin-block-start: .5rem; }
+@media (min-width: 64rem) {
+  .report-with-progress { display: grid; grid-template-columns: minmax(0, 70ch) minmax(0, 22rem); justify-content: space-between; column-gap: 2.5rem; }
+  .report-with-progress .fix-progress { inline-size: 100%; margin-block-start: .3rem; }
+}
 .report-group h3 { font-size: 1.12rem; }
 .report-count { color: var(--muted); font-weight: 400; }
 .report-list li { margin-block-start: .8rem; line-height: 1.5; }

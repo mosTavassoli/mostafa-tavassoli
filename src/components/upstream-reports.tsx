@@ -1,4 +1,5 @@
 import { upstream, type UpstreamItem } from "@/lib/upstream";
+import { FixProgress } from "./fix-progress";
 import "./upstream-reports.css";
 
 function ReportLinks({ item: { url, issue, fixUrl, fixLabel } }: { item: UpstreamItem }) {
@@ -10,11 +11,14 @@ function ReportLinks({ item: { url, issue, fixUrl, fixLabel } }: { item: Upstrea
   );
 }
 
-function ReportItem({ item }: { item: UpstreamItem }) {
+function ReportItem({ item, progress = false }: { item: UpstreamItem; progress?: boolean }) {
   return (
-    <li>
-      <p><strong>{item.project}</strong> · {item.problem}</p>
-      <p className="report-detail">{item.status} · <ReportLinks item={item} /></p>
+    <li className={progress ? "report-with-progress" : undefined}>
+      <div>
+        <p><strong>{item.project}</strong> · {item.problem}</p>
+        <p className="report-detail">{item.status} · <ReportLinks item={item} /></p>
+      </div>
+      {progress && <FixProgress item={item} />}
     </li>
   );
 }
@@ -48,7 +52,7 @@ export function UpstreamReportGroups() {
       <div className="report-group" key={label}>
         <h3>{label} <span className="report-count">({items.length})</span></h3>
         <ul className="report-list" role="list">
-          {items.map((item) => <ReportItem key={item.url} item={item} />)}
+          {items.map((item) => <ReportItem key={item.url} item={item} progress />)}
         </ul>
       </div>
     );
