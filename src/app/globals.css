@@ -59,10 +59,12 @@ h3 { font-size: 1.22rem; }
 .header-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .2rem 1.5rem; padding-block: .9rem; font-size: .94rem; }
 .brand { font-weight: 700; text-decoration: none; }
 .site-nav { color: var(--muted); }
+.site-nav a[aria-current] { color: var(--heading); text-decoration: underline 2px var(--teal); text-underline-offset: .4em; }
 .header-tools { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
 .theme-toggle { display: grid; place-items: center; flex: none; width: 2.25rem; height: 2.25rem; margin-block: -.4rem; margin-inline-end: -.55rem; color: var(--muted); cursor: pointer; }
 .theme-toggle > span { display: block; }
 .theme-toggle:hover { color: var(--teal); }
+.theme-toggle:focus-visible { outline-offset: -4px; border-radius: 8px; }
 /* On phones the button sits beside the name, so the links keep one line. */
 @media (max-width: 40rem) {
   .header-row { position: relative; }
@@ -96,7 +98,24 @@ thead th:first-child { width: 39%; }
 .career-list .metadata { margin-inline-start: .35rem; }
 .career-list li + li { margin-top: .3rem; }
 
-.notes-index, .entry { max-inline-size: 68ch; padding-block: clamp(2rem, 6vw, 3.5rem) 3.5rem; }
+.notes-index, .entry { padding-block: clamp(2rem, 6vw, 3.5rem) 3.5rem; }
+.entry > :not(.failure-replay, .page-columns) { max-inline-size: 68ch; }
+
+/* One rule for every page: main content on the left, helpful links on the right, one column on small screens. */
+.page-main { min-inline-size: 0; max-inline-size: 68ch; }
+.aside-title { color: var(--muted); font-size: .8rem; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; }
+.on-this-page, .writing-filters .aside-title, .wide-topics { display: none; }
+.on-this-page ul { display: grid; gap: .45rem; margin-block-start: .7rem; font-size: .9rem; line-height: 1.4; }
+.on-this-page a { color: var(--muted); text-decoration: none; }
+.on-this-page a:hover { color: var(--text); text-decoration: underline; }
+@media screen and (min-width: 64rem) {
+  .page-columns { display: grid; grid-template: auto 1fr / minmax(0, 68ch) minmax(0, 1fr); column-gap: clamp(2.5rem, 5vw, 4.5rem); }
+  .page-columns > .page-main { grid-column: 1; }
+  .page-columns > .page-aside { grid-area: 1 / 2 / span 2; align-self: start; position: sticky; inset-block-start: 5rem; max-block-size: calc(100vh - 6rem); overflow-y: auto; margin-block: 1.6rem 0; padding: .2rem 0 .2rem 1.25rem; border-inline-start: 1px solid var(--line); }
+  .on-this-page, .writing-filters .aside-title, .wide-topics { display: block; }
+  .writing-filters details { display: none; }
+  .writing-filters .links { margin-block: .6rem 1.5rem; }
+}
 .note-list { margin-top: 1.3rem; border-top: 1px solid var(--line); }
 .note-list > li { padding-block: 1.1rem; border-bottom: 1px solid var(--line); }
 .note-list h2 { font-size: 1.22rem; }
@@ -118,8 +137,6 @@ thead th:first-child { width: 39%; }
 .not-found-links { margin-top: 1.2rem; }
 .back-link { margin-bottom: 1rem; font-size: .92rem; }
 .failure-line { display: block; color: var(--red); }
-.entry:has(> .failure-replay) { max-inline-size: none; }
-.entry:has(> .failure-replay) > :not(.failure-replay) { max-inline-size: 68ch; }
 .failure-replay {
   max-inline-size: 74rem;
   margin-top: 1.25rem;
@@ -298,6 +315,8 @@ thead th:first-child { width: 39%; }
 .now-page .article-body li + li { margin-block-start: .55em; }
 .project-intro img { inline-size: min(100%, 26rem); block-size: auto; border-radius: .6rem; }
 .related-posts { padding-top: 1.2rem; }
+.read-next { margin-block-start: 2.2rem; padding-block-start: 1.4rem; border-top: 1px solid var(--line); }
+.read-next h2 { font-size: 1.3rem; }
 @page { margin: 13mm 15mm; }
 
 /* Profile links with icons (footer on every page). */

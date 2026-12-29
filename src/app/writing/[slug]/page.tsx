@@ -4,10 +4,11 @@ import { FailureReplay } from "@/components/failure-replay";
 import { EvidenceLinks, FindingOutcome, OutcomeBadge } from "@/components/finding-card";
 import { JsonLd } from "@/components/json-ld";
 import { MarkdownBody } from "@/components/markdown-body";
-import { TagLinks } from "@/components/post-list";
+import { WithOnThisPage } from "@/components/on-this-page";
+import { PostList, TagLinks } from "@/components/post-list";
 import { siteName } from "@/data/site";
 import { formatLabels } from "@/data/taxonomy";
-import { getAllPosts, getPost, getProjects, renderMarkdown } from "@/lib/posts";
+import { getAllPosts, getPost, getProjects, getRelatedPosts, renderMarkdown } from "@/lib/posts";
 import { authorUrl, pageMetadata, personId, siteHref } from "@/lib/seo";
 
 export const dynamicParams = false;
@@ -24,6 +25,7 @@ export default async function PostPage({ params }: PageProps<"/writing/[slug]">)
   const post = getPost((await params).slug);
   if (!post) notFound();
   const body = await renderMarkdown(post.content);
+  const related = getRelatedPosts(post);
   const project = post.project && getProjects().find(({ slug }) => slug === post.project);
   const articleJsonLd = {
     "@context": "https://schema.org",
@@ -57,8 +59,16 @@ export default async function PostPage({ params }: PageProps<"/writing/[slug]">)
         <TagLinks tags={post.tags} />
       </header>
       {post.replay && <FailureReplay replay={post.replay} />}
-      <MarkdownBody key={post.slug} html={body} />
-      <EvidenceLinks links={post.links} />
+      <WithOnThisPage html={body}>
+        <MarkdownBody key={post.slug} html={body} />
+        <EvidenceLinks links={post.links} />
+        {related.length > 0 && (
+          <section className="read-next">
+            <h2>Read next</h2>
+            <PostList posts={related} compact />
+          </section>
+        )}
+      </WithOnThisPage>
     </article>
   );
 }

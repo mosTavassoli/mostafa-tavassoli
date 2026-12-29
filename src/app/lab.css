@@ -28,9 +28,9 @@
 @media (min-width: 64rem) { .lab-glance-list { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 /* Homepage text keeps a readable line length inside the wide column. */
-.lab-dashboard .note-list, .lab-dashboard .earlier-projects { max-inline-size: 70ch; }
+.lab-dashboard .note-list { max-inline-size: 70ch; }
 @media (min-width: 58rem) {
-  .lab-dashboard .featured-projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lab-dashboard .note-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem 3rem; max-inline-size: none; }
 }
 
 .lab-case { border-top: 0; }

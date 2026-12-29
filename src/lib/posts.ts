@@ -24,6 +24,24 @@ export function getPost(slug: string) {
   return { slug, ...metadata, content };
 }
 
+/** Up to three posts to read next: same series first, then same project, then shared topics; newer posts win ties. */
+export function getRelatedPosts(post: PostSummary) {
+  const score = (other: PostSummary) =>
+    (post.series && other.series === post.series ? 4 : 0)
+    + (post.project && other.project === post.project ? 2 : 0)
+    + other.tags.filter((tag) => post.tags.includes(tag)).length;
+  return getAllPosts()
+    .filter((other) => other.slug !== post.slug && other.format !== "log" && score(other) > 0)
+    .sort((a, b) => score(b) - score(a))
+    .slice(0, 3);
+}
+
+/** The h2 sections of rendered Markdown; labels are safe HTML with inner tags removed. */
+export function getHeadings(html: string) {
+  return [...html.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)]
+    .map(([, id, inner]) => ({ id, label: inner.replace(/<[^>]+>/g, "") }));
+}
+
 export function getProjects() {
   return listProjectFiles()
     .map(readProjectFile)
@@ -133,10 +151,19 @@ export async function renderMarkdown(content: string) {
       code: (_, node) => renderCode(node),
     },
   }).process(content)).toString();
+  // Section links need stable ids; repeated headings get a number.
+  const usedIds = new Map<string, number>();
+  const headingId = (inner: string) => {
+    const slug = inner.replace(/<[^>]+>|&[^;\s]+;/g, "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "") || "section";
+    const count = (usedIds.get(slug) ?? 0) + 1;
+    usedIds.set(slug, count);
+    return count === 1 ? slug : `${slug}-${count}`;
+  };
   // Code blocks can scroll sideways, so keyboard users need to be able to focus them.
   // Wrap sanitized tables without changing their native semantics.
   return safeHtml.replaceAll("<pre>", '<pre tabindex="0">').replace(/<table>[\s\S]*?<\/table>/g,
     (table) => `<div class="article-table-scroll" role="region" aria-label="Table" tabindex="0">${table}</div>`)
+    .replace(/<h2>([\s\S]*?)<\/h2>/g, (_heading, inner) => `<h2 id="${headingId(inner)}">${inner}</h2>`)
     // Diagrams have a light version; CSS shows the one that matches the page.
     .replace(/<img\b[^>]*\bsrc="\/diagrams\/[a-z0-9-]+\.svg"[^>]*>/g, (img) =>
       img.replace("<img", '<img class="dark-only"')

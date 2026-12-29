@@ -68,7 +68,7 @@ export default function Home() {
 
       <section className="home-section">
         <h2>Latest posts</h2>
-        <PostList posts={posts.slice(0, 5)} compact />
+        <PostList posts={posts.slice(0, 4)} compact />
         <p className="section-link"><a href="/writing">All writing →</a></p>
       </section>
 

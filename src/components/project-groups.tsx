@@ -55,17 +55,13 @@ export function ProjectGroups({ heading: Heading }: { heading: "h2" | "h3" }) {
     <div className="project-groups">
       <ul className="featured-projects" role="list">
         {active.map((project) => <ProjectRow key={project.slug} project={project} />)}
-        <li>
-          <div className="entry-meta">
-            <a className="project-title" href="/findings#upstream">Upstream contributions</a>
-          </div>
-          <p className="muted">{upstreamSummary()}</p>
-          <p className="muted"><small>Checked <time dateTime={upstreamCheckedAt}>{checkedDate}</time></small></p>
-        </li>
       </ul>
+      <Heading className="project-group-heading">Open-source contributions</Heading>
+      <p className="muted upstream-summary">{upstreamSummary()}</p>
+      <p className="muted upstream-summary"><a href="/findings#upstream">All upstream reports</a> · <small>checked <time dateTime={upstreamCheckedAt}>{checkedDate}</time></small></p>
       {earlier.length > 0 && (
         <>
-          <Heading className="earlier-projects-heading">Earlier experiments</Heading>
+          <Heading className="project-group-heading">Earlier experiments</Heading>
           <ul className="earlier-projects" role="list">
             {earlier.map((project) => <ProjectRow key={project.slug} project={project} />)}
           </ul>

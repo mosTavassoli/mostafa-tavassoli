@@ -1,4 +1,5 @@
 import { MarkdownBody } from "@/components/markdown-body";
+import { WithOnThisPage } from "@/components/on-this-page";
 import { siteName } from "@/data/site";
 import { readNow } from "@/lib/content-source.mjs";
 import { renderMarkdown } from "@/lib/posts";
@@ -16,7 +17,7 @@ export default async function NowPage() {
     <article className="entry now-page">
       <h1>Now</h1>
       <p className="metadata entry-detail">Updated <time dateTime={updated}>{updatedLabel}</time></p>
-      <MarkdownBody html={body} />
+      <WithOnThisPage html={body}><MarkdownBody html={body} /></WithOnThisPage>
     </article>
   );
 }
