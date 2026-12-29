@@ -19,6 +19,10 @@ The website is a content-first Next.js application.
   (`localStorage`). Both palettes are in `src/app/globals.css`; code and colors use
   `light-dark()`, and SVG diagrams have a light version generated at build time.
   Without JavaScript the button is hidden and the device setting still applies.
+- Wide screens use one layout rule: main content on the left (`.page-main`, about
+  68 characters), helpful links on the right (`.page-aside`), one column below
+  64rem. Posts and `/now` list their sections there when they have three or more;
+  posts end with up to three related posts from `getRelatedPosts`.
 - Format chips stay neutral so their color is not mistaken for a red or teal verdict.
 - Shiki highlights Markdown code at build time. The rendered code and language
   headers work without JavaScript; hydrated pages add copy buttons when the
