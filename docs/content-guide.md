@@ -114,12 +114,6 @@ choose a step in the failure trace. The trace starts open on wider screens and
 collapsed on smaller screens. Keep the evidence and conclusions in the article
 as well.
 
-Optional `guess` inside `replay` turns tested scenarios into the homepage's guessing
-game; the newest post that has it is used. Give it a `title`, `intro`, `question`,
-`options`, and `rounds`. Each round has a `setup`, the `scenario` name, the first and
-last step (`steps: [1, 3]`, ending in a result), and the `answer`. Only use results
-the post reports.
-
 ```yaml
 replay:
   title: "Failure replay"
