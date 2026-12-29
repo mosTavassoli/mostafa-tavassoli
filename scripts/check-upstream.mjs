@@ -96,6 +96,19 @@ async function inspect({ repo, isPr, number, link }, cutoff) {
   };
 }
 
+// Counts new public contributions that the site doesn't mention. The report is public, so it gives a
+// number and a search link and never names a project that may still be private work.
+async function untrackedWork(since) {
+  const owner = websiteRepo?.split("/")[0];
+  if (!owner) return "";
+  const query = `author:${owner} -user:${owner} is:public created:>${since}`;
+  const facts = JSON.parse(await readFile(new URL("../src/data/github-facts.json", import.meta.url), "utf8"));
+  const { items } = await github(`/search/issues?q=${encodeURIComponent(query)}&per_page=100`);
+  const key = ({ repository_url: repo, number }) => `${repo.split("/repos/")[1]}#${number}`.toLowerCase();
+  const count = items.filter((item) => !facts.links[key(item)]).length;
+  return count && `- ${count} new issue${count === 1 ? " or pull request isn't" : "s or pull requests aren't"} on the site yet: [see them](https://github.com/search?type=issues&q=${encodeURIComponent(query)})`;
+}
+
 async function main() {
   if (!dryRun && (!token || !websiteRepo)) {
     throw new Error("Set GITHUB_TOKEN and GITHUB_REPOSITORY, or use --dry-run.");
@@ -113,13 +126,14 @@ async function main() {
   const results = [];
   for (const target of targets) results.push(await inspect(target, +checkedDay));
   const changed = results.filter((result) => result.changed);
+  const newWork = await untrackedWork(checkedAt);
   const summary = `Upstream check: ${changed.length} of ${targets.length} tracked links changed after ${checkedAt} (UTC).`;
-  const report = `${summary}\n\n${changed.map(({ line }) => line).join("\n")}`;
+  const report = `${summary}\n\n${[...changed.map(({ line }) => line), newWork].filter(Boolean).join("\n")}`;
   if (dryRun) {
-    console.log(`${summary}\n\n${results.map(({ line }) => line).join("\n")}`);
+    console.log(`${summary}\n\n${[...results.map(({ line }) => line), newWork].filter(Boolean).join("\n")}`);
     return;
   }
-  if (!changed.length) return;
+  if (!changed.length && !newWork) return;
 
   const issues = `/repos/${websiteRepo}/issues`;
   for await (const issue of pages(issues, "&state=open")) {

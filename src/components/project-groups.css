@@ -10,3 +10,4 @@
   .earlier-projects { column-gap: 2rem; }
 }
 .earlier-projects { display: grid; gap: .5rem; font-size: .92rem; }
+.project-release { font-size: .88rem; }

@@ -1,7 +1,5 @@
-import { upstream } from "@/data/upstream";
+import { upstream, type UpstreamItem } from "@/lib/upstream";
 import "./upstream-reports.css";
-
-type UpstreamItem = (typeof upstream)[number];
 
 function ReportLinks({ item: { url, issue, fixUrl, fixLabel } }: { item: UpstreamItem }) {
   return (

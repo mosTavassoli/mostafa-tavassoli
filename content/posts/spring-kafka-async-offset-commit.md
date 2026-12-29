@@ -10,7 +10,6 @@ outcome: reproduced
 outcomeText: "Async skipped the record in 9/9 trials"
 verdict: failure-found
 limits: "Spring Kafka 4.1.3 and 4.2.0 · one partition · chosen normal close point · Windows 11 and Linux CI for the reproducer"
-featured: true
 shortName: "Spring Kafka async"
 system: "Spring for Apache Kafka"
 failureLine: "Offset committed before retry or recovery."
@@ -36,7 +35,7 @@ Without a restart, my failed Kafka record was retried and sent to a dead-letter 
 
 If a Spring Kafka listener returns a `CompletableFuture` for work that finishes later, such as a slow HTTP or model call, what happens when the app shuts down after the future fails but before the record is retried or recovered?
 
-I reported the result as [Spring for Apache Kafka #5027](https://github.com/spring-projects/spring-kafka/issues/5027). A proposed fix is open, not merged.
+I reported the result as [Spring for Apache Kafka #5027](https://github.com/spring-projects/spring-kafka/issues/5027). On Dec 8, a proposed fix was open and not merged.
 
 ## What I tested
 

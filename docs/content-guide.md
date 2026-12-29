@@ -29,8 +29,8 @@ links:
   `outcomeText`: a plain-language result of at most 45 characters. The verdict
   sets the outcome marker color in Findings at a glance and other listings.
   Credit the fix author separately from the verifier.
-- Use optional `featured: true` to feature a post (featured findings are the
-  rows in Findings at a glance on the homepage), `series` to name a series,
+- Use optional `featured: true` to pin a finding to the homepage boxes, which are
+  otherwise chosen automatically (see Homepage boxes), `series` to name a series,
   and `project` to reference an existing project slug. `failureLine` is only
   for `failure-found`; it appears in red under the title.
 - Findings may set `shortName` for Findings at a glance and `system` for the findings
@@ -201,22 +201,40 @@ to `main`, and the daily GitHub Actions workflow triggers a rebuild at
 
 Run `npm run validate` before publishing. CI also validates as part of lint.
 
-## Review upstream contributions
+## GitHub facts and upstream contributions
 
-Review every issue and fix link in `src/data/upstream.ts`. Update the status text
-and summary fields by hand; a merge is not a release, and verification needs its
-own evidence. Once the full list has been reviewed, set `upstreamCheckedAt` to
-that UTC date (`YYYY-MM-DD`), even if nothing changed. The Upstream contributions
-card shows this date, and content validation warns after 30 days.
+Facts and judgement are kept apart:
 
-The Upstream status check runs Mondays at 07:00 UTC and can also be run manually
-from Actions. It reports closes, reopens, merges, and new comments (including PR
-line comments) on later UTC dates in one website issue, or adds a comment to the
-existing open review issue. It never rewrites the site. Run
-`node scripts/check-upstream.mjs --dry-run` locally to see the report without
-writing to GitHub; no token is required for public links. Keep `url` and `fixUrl`
-as plain quoted literals on their own lines so the no-build checker can read
-them; URL fragments are ignored.
+- **Facts update themselves.** The Upstream status check workflow runs
+  `scripts/update-github-facts.mjs` every day at 02:47 UTC. It reads every GitHub
+  issue and pull request linked from `src/data/upstream.ts`, posts, projects and
+  `now.md`, plus the latest release of each project, and commits
+  `src/data/github-facts.json` to `main` when something changed. Without changes it
+  moves the "checked" date about once a week. Don't edit that file by hand.
+- **Judgement is written by hand** in `src/data/upstream.ts`: the problem, whether a
+  maintainer confirmed it, whether a fix was released or verified, and who wrote it.
+  A merge is not a release, and verification needs its own evidence.
+
+`src/lib/upstream.ts` combines the two. A merge moves an entry forward before anyone
+edits it; a closed issue is shown as closed, never as fixed. This feeds the homepage
+totals and boxes, `/findings`, `/projects`, the CV, the last two lists on `/now`, and
+the small open, merged or closed labels beside links in posts. In posts, date any
+sentence about a status ("On Dec 8, the fix was open") so it stays true.
+
+Every Monday at 07:00 UTC the same workflow reports closes, reopens, merges, new
+comments, and the number of new contributions missing from the site in one website
+issue. After handling it, set `upstreamCheckedAt` to that UTC date. Run
+`node scripts/check-upstream.mjs --dry-run` to see the report without writing to
+GitHub. Keep `url` and `fixUrl` as plain quoted literals on their own lines.
+Validation warns when the facts are older than 10 days, which means the job stopped.
+
+## Homepage boxes
+
+`src/lib/highlights.ts` picks the four boxes at build time from findings and merged
+work. Merged or fixed counts most, then confirmed, then reported; new work gains
+points that fade over 45 days; and each box about the same topic costs a point.
+Set `featured: true` on a finding to pin it. Add `boxText` (at most 45 characters) to
+an entry in `src/data/upstream.ts` to let merged work without its own post take part.
 
 ## Main audiences
 

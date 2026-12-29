@@ -87,6 +87,7 @@ h3 { font-size: 1.22rem; }
 .badge[data-outcome="not-reproduced"] { color: var(--teal); }
 .finding-outcome { display: inline-flex; align-items: flex-start; gap: .4em; color: var(--verdict-ink, var(--verdict-color)); font-size: .9rem; }
 .finding-outcome-dot { flex: none; width: .42rem; height: .42rem; margin-top: .52em; border-radius: 50%; background: currentColor; }
+.live-state { padding: .02rem .42rem; border: 1px solid var(--line); border-radius: 99px; color: var(--muted); font-size: .76rem; font-weight: 600; white-space: nowrap; }
 .evidence-links { font-size: .92rem; color: var(--muted); }
 .section-link, .bio .links { margin-top: .7rem; }
 .bio { padding-bottom: 3rem; }

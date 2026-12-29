@@ -1,4 +1,5 @@
 import type { Finding, PostSummary } from "@/lib/posts";
+import { getThread } from "@/lib/upstream";
 
 const outcomeLabels = {
   reproduced: "Reproduced",
@@ -23,11 +24,16 @@ export function FindingOutcome({ finding }: { finding: Pick<Finding, "outcomeTex
   </span>;
 }
 
+function LiveState({ url }: { url: string }) {
+  const thread = getThread(url);
+  return thread ? <> <span className="live-state">{thread.state}</span></> : null;
+}
+
 export function EvidenceLinks({ links }: { links: PostSummary["links"] }) {
   if (!links.length) return null;
   return (
     <ul className="links evidence-links" aria-label="Evidence links">
-      {links.map(({ label, url }) => <li key={url}><a href={url}>{label}</a></li>)}
+      {links.map(({ label, url }) => <li key={url}><a href={url}>{label}</a><LiveState url={url} /></li>)}
     </ul>
   );
 }

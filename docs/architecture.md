@@ -23,6 +23,9 @@ The website is a content-first Next.js application.
   68 characters), helpful links on the right (`.page-aside`), one column below
   64rem. Posts and `/now` list their sections there when they have three or more,
   and a small script marks the section being read. Posts end with up to three related posts from `getRelatedPosts`.
+- A daily GitHub Actions job is the only automated writer to `main`, and it changes
+  only `src/data/github-facts.json`. Pages read it at build time through
+  `src/lib/upstream.ts`; visitors' browsers never call GitHub.
 - Format chips stay neutral so their color is not mistaken for a red or teal verdict.
 - Shiki highlights Markdown code at build time. The rendered code and language
   headers work without JavaScript; hydrated pages add copy buttons when the

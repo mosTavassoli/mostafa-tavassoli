@@ -2,8 +2,8 @@ import { remark } from "remark";
 import gfm from "remark-gfm";
 import { listPostFiles, listProjectFiles, readNow, readPostFile, readProjectFile } from "../src/lib/content-source.mjs";
 import { readMermaidFigures } from "../src/lib/mermaid-figures.mjs";
-import { upstreamCheckedAt } from "../src/data/upstream.ts";
-import { NOW_MAX_AGE_DAYS, UPSTREAM_MAX_AGE_DAYS, utcAgeDays } from "../src/lib/freshness.mjs";
+import { readFileSync } from "node:fs";
+import { NOW_MAX_AGE_DAYS, FACTS_MAX_AGE_DAYS, utcAgeDays } from "../src/lib/freshness.mjs";
 import { validateDiagrams } from "./render-diagrams.mjs";
 
 const posts = listPostFiles();
@@ -22,10 +22,11 @@ const checks = [
       console.warn(`WARNING now.md: last updated ${updated} (${age} days ago); the homepage NOW link is hidden.`);
     }
   }],
-  ["src/data/upstream.ts", () => {
-    const age = utcAgeDays(upstreamCheckedAt);
-    if (age > UPSTREAM_MAX_AGE_DAYS) {
-      console.warn(`WARNING src/data/upstream.ts: last checked ${upstreamCheckedAt} (${age} days ago); review the upstream links.`);
+  ["src/data/github-facts.json", () => {
+    const { checkedAt } = JSON.parse(readFileSync(new URL("../src/data/github-facts.json", import.meta.url), "utf8"));
+    const age = checkedAt ? utcAgeDays(checkedAt) : Infinity;
+    if (age > FACTS_MAX_AGE_DAYS) {
+      console.warn(`WARNING src/data/github-facts.json: last checked ${checkedAt ?? "never"}; see the Upstream status check workflow.`);
     }
   }],
 ];

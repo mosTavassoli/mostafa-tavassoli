@@ -9,6 +9,7 @@ outcome: not-reproduced
 outcomeText: "No violation in 28 runnable answers"
 verdict: held
 limits: "Tested: two tasks, 28 runnable answers, fixed PostgreSQL workloads"
+shortName: "AI code + PostgreSQL"
 system: "PostgreSQL 17.9"
 links:
   - { label: "Stock results (Arm A)", url: "https://github.com/mosTavassoli/pgrace/tree/master/results/ai-code-race/RESULTS.md" }
