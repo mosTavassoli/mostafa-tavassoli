@@ -1,12 +1,5 @@
-.report-row + .report-row { margin-block-start: .45em; }
-.report-status, .report-links { color: var(--muted); }
-.report-links { font-size: .9em; }
-@media (min-width: 48rem) { .report-links { white-space: nowrap; } }
-.report-links a { text-decoration: none; }
-.report-links a:is(:hover, :focus-visible) { text-decoration: underline; }
-
 .report-group { max-inline-size: 70ch; margin-block-start: 1.6rem; }
 .report-group h3 { font-size: 1.12rem; }
 .report-count { color: var(--muted); font-weight: 400; }
-.report-group li { margin-block-start: .8rem; line-height: 1.5; }
+.report-list li { margin-block-start: .8rem; line-height: 1.5; }
 .report-detail { margin-block-start: .1rem; color: var(--muted); font-size: .9rem; overflow-wrap: anywhere; }

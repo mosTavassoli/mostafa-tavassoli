@@ -5,7 +5,9 @@
   --bg: #16181d;
   --panel: #1d2027;
   --line: #2c313b;
-  --text: #eef0f3;
+  /* Long text is softer than headings: near-white on near-black tires the eyes. */
+  --text: #c9ced6;
+  --heading: #e6e9ed;
   --muted: #9aa3ad;
   --teal: #4fb3a9;
   --red: #e5534b;
@@ -18,6 +20,7 @@ a { text-decoration: underline; text-underline-offset: .2em; }
 a:hover { color: var(--teal); }
 :focus-visible { outline: 2px solid var(--teal); outline-offset: 4px; border-radius: 2px; }
 h1, h2, h3 { font-weight: 650; line-height: 1.17; }
+h1, h2, h3, strong, .brand, .post-title, .project-title, .finding-question { color: var(--heading); }
 h1 { font-size: clamp(2.15rem, 6vw, 3.65rem); letter-spacing: -.045em; overflow-wrap: anywhere; }
 h2 { font-size: clamp(1.45rem, 4vw, 1.85rem); letter-spacing: -.025em; }
 h3 { font-size: 1.22rem; }

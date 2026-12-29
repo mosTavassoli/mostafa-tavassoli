@@ -164,6 +164,7 @@ Add a kebab-case Markdown file in `content/projects/` with `title`, `summary`,
 slug to a post’s `project` field to list it automatically on the project page.
 Optional Markdown below the front matter appears as a short intro above those posts.
 Until a project has an intro or a post, project lists link its name to the repository.
+The CV’s Personal projects section uses `cvProjects` in `src/data/site.ts`.
 The homepage and `/projects` feature active projects and group paused or archived
 projects under “Earlier experiments.” For a folded project, name the successor
 in the summary. Its detail URL stays live, but it does not appear in either list.
