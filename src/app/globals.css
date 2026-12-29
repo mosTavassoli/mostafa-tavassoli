@@ -11,8 +11,25 @@
   --muted: #9aa3ad;
   --teal: #4fb3a9;
   --red: #e5534b;
+  --failure-ink: #f06b63;
   --sans: "Segoe UI", Helvetica, Arial, sans-serif;
   --mono: "Cascadia Code", Consolas, monospace;
+}
+
+/* Follow the reader's own light or dark setting. Dark is the default. */
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --bg: #fafbfc;
+    --panel: #f3f5f7;
+    --line: #d3d8df;
+    --text: #333a44;
+    --heading: #171a1f;
+    --muted: #57606b;
+    --teal: #0f6f67;
+    --red: #c2362e;
+    --failure-ink: #b3302a;
+  }
 }
 
 body { background: var(--bg); color: var(--text); font: 1.0625rem/1.65 var(--sans); }
@@ -37,7 +54,7 @@ h3 { font-size: 1.22rem; }
 .hero { padding-block: clamp(2.75rem, 8vw, 5rem) 2.75rem; }
 .hero h1 { margin-block: .5rem .85rem; }
 .lede { margin-top: .75rem; }
-[data-verdict="failure-found"] { --verdict-color: var(--red); --verdict-ink: #f06b63; }
+[data-verdict="failure-found"] { --verdict-color: var(--red); --verdict-ink: var(--failure-ink); }
 [data-verdict="held"] { --verdict-color: var(--teal); }
 [data-verdict="inconclusive"] { --verdict-color: var(--muted); }
 
@@ -318,7 +335,7 @@ h1 a:hover, h2 a:hover, h3 a:hover, .post-title:hover, .site-nav a:hover, .meta-
 /* Laptop and desktop: a slim sticky header keeps navigation one click away on long pages.
    Phones keep it in the flow so the reading area stays as large as possible. */
 @media (min-width: 48rem) {
-  .site-header { position: sticky; top: 0; z-index: 50; background: rgba(22, 24, 29, .86); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .site-header { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 86%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
   .site-header .header-row { padding-block: .65rem; }
   html { scroll-padding-top: 4rem; }
 }
