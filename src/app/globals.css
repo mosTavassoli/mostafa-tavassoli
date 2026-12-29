@@ -63,6 +63,7 @@ h3 { font-size: 1.22rem; }
 .theme-toggle { display: grid; place-items: center; flex: none; width: 2.25rem; height: 2.25rem; margin-block: -.4rem; margin-inline-end: -.55rem; color: var(--muted); cursor: pointer; }
 .theme-toggle > span { display: block; }
 .theme-toggle:hover { color: var(--teal); }
+.theme-toggle:focus-visible { outline-offset: -4px; border-radius: 8px; }
 /* On phones the button sits beside the name, so the links keep one line. */
 @media (max-width: 40rem) {
   .header-row { position: relative; }
