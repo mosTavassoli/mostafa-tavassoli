@@ -18,6 +18,24 @@ failureLine: "The database committed. The Kafka event never arrived."
 limits: "Tested: Windows host and Ubuntu CI · Kafka 4.2.1 · PostgreSQL 17.11 · one partition · one active relay · deliberate crash points"
 replay:
   title: "Failure replay: lost versus duplicated events"
+  guess:
+    title: "Guess what survives the crash"
+    intro: "Three crashes I tested with real Kafka and PostgreSQL. Guess first, then watch."
+    question: "What does the consumer find?"
+    options: ["Nothing", "One event", "Two events"]
+    rounds:
+      - setup: "A service saves an order in PostgreSQL. It is killed before it sends the event to Kafka."
+        scenario: "Naive dual write"
+        steps: [1, 3]
+        answer: "Nothing"
+      - setup: "Now with an outbox: the order and its event are saved in one transaction. The service is killed at the same point."
+        scenario: "Outbox"
+        steps: [1, 5]
+        answer: "One event"
+      - setup: "The outbox relay sends the event and Kafka confirms it. The relay is killed before it marks the event as sent."
+        scenario: "Outbox"
+        steps: [6, 11]
+        answer: "Two events"
   components:
     - { id: service, label: "Service", icon: service, kind: process }
     - { id: postgres, label: "PostgreSQL", icon: postgresql, kind: database, tables: ["orders", "outbox"] }
