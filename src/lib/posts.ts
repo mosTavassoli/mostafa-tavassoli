@@ -31,6 +31,11 @@ export function getProjects() {
     .sort((a, b) => a.order - b.order || a.slug.localeCompare(b.slug));
 }
 
+/** A project page is worth visiting once it has its own text or posts; until then, link to the repository. */
+export function hasProjectPage({ slug, content }: ReturnType<typeof getProjects>[number]) {
+  return content.trim() !== "" || getAllPosts().some((post) => post.project === slug);
+}
+
 const languages = new Map(bundledLanguagesInfo.flatMap(({ id, name, aliases }) =>
   [id, ...(aliases ?? [])].map((tag) =>
     [tag, { id: id as BundledLanguage, name: tag === "bash" ? "Bash" : name }] as const)));
@@ -127,7 +132,8 @@ export async function renderMarkdown(content: string) {
       code: (_, node) => renderCode(node),
     },
   }).process(content)).toString();
+  // Code blocks can scroll sideways, so keyboard users need to be able to focus them.
   // Wrap sanitized tables without changing their native semantics.
-  return safeHtml.replace(/<table>[\s\S]*?<\/table>/g,
+  return safeHtml.replaceAll("<pre>", '<pre tabindex="0">').replace(/<table>[\s\S]*?<\/table>/g,
     (table) => `<div class="article-table-scroll" role="region" aria-label="Table" tabindex="0">${table}</div>`);
 }

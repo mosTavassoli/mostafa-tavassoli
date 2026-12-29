@@ -1,4 +1,4 @@
-import { ReportRow, UpstreamReportRows } from "@/components/upstream-reports";
+import { AcceptedReportRows, ReportRow } from "@/components/upstream-reports";
 import { certifications, education, experiences, languages, location, profiles, siteName, siteUrl, skills, teaching } from "@/data/site";
 import { getProjects } from "@/lib/posts";
 import { pageMetadata } from "@/lib/seo";
@@ -9,7 +9,14 @@ export const metadata = pageMetadata(
 );
 
 export default function CVPage() {
-  const streamjack = getProjects().find(({ slug }) => slug === "streamjack");
+  const projects = getProjects();
+  const ownProjects = [
+    { slug: "streamjack", purpose: "Kafka consumer crash testing" },
+    { slug: "pgrace", purpose: "PostgreSQL race-condition testing for Java" },
+  ].flatMap(({ slug, purpose }) => {
+    const project = projects.find((item) => item.slug === slug);
+    return project ? [{ ...project, purpose }] : [];
+  });
   return (
     <article className="cv">
       <header className="cv-header">
@@ -45,12 +52,12 @@ export default function CVPage() {
           <section>
             <h2>Selected open source</h2>
             <ul role="list">
-              {streamjack && (
-                <ReportRow project={streamjack.title} problem="Kafka consumer crash testing" status={streamjack.status}>
-                  <a href={streamjack.repo}>GitHub</a>
+              {ownProjects.map(({ slug, title, purpose, status, repo }) => (
+                <ReportRow key={slug} project={title} problem={purpose} status={status}>
+                  <a href={repo}>GitHub</a>
                 </ReportRow>
-              )}
-              <UpstreamReportRows />
+              ))}
+              <AcceptedReportRows />
             </ul>
           </section>
         </div>

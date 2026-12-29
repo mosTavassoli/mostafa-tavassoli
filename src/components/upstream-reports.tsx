@@ -27,12 +27,20 @@ function ReportLinks({ item: { url, issue, fixUrl, fixLabel } }: { item: Upstrea
   );
 }
 
-export function UpstreamReportRows() {
-  return upstream.map((item) => (
-    <ReportRow key={item.url} project={item.project} problem={item.problem} status={item.status}>
-      <ReportLinks item={item} />
-    </ReportRow>
-  ));
+// The CV lists only accepted work; the full list with open reports is on /findings.
+export function AcceptedReportRows() {
+  const accepted = upstream.filter(({ state }) => state !== "reported");
+  const reported = upstream.length - accepted.length;
+  return (
+    <>
+      {accepted.map((item) => (
+        <ReportRow key={item.url} project={item.project} problem={item.problem} status={item.status}>
+          <ReportLinks item={item} />
+        </ReportRow>
+      ))}
+      {reported > 0 && <li className="report-row"><a href="/findings#upstream">{reported} more reported {reported === 1 ? "issue" : "issues"}</a></li>}
+    </>
+  );
 }
 
 const reportGroups: { label: string; states: UpstreamItem["state"][] }[] = [

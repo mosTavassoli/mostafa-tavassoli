@@ -22,5 +22,5 @@ export async function generateMetadata({ params }: PageProps<"/writing/tag/[tag]
 
 export default async function TagPage({ params }: PageProps<"/writing/tag/[tag]">) {
   const tag = await getTag(params);
-  return <WritingIndex title={`Topic: ${tagLabels[tag]}`} posts={getAllPosts().filter((post) => post.tags.includes(tag))} />;
+  return <WritingIndex tag={tag} title={`Topic: ${tagLabels[tag]}`} posts={getAllPosts().filter((post) => post.tags.includes(tag))} />;
 }
