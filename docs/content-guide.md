@@ -187,7 +187,8 @@ for Planet PostgreSQL; `databases` covers a broader set of posts.
 
 Set `highlight: true` on a post to nominate it for NEW. The latest highlighted
 post appears up to 14 days after publication; optional `highlightText` replaces
-its title in the strip.
+its title in the strip. Without one, NEW shows the newest post, release or merge of
+the last 60 days by itself (`whatsNew` in `src/lib/recent-work.ts`).
 
 Edit `content/now.md` for NOW. Start with a plain-text sentence and include an
 `Updated: YYYY-MM-DD` line. The strip shows the first sentence up to 60 days
@@ -215,7 +216,9 @@ Facts and judgement are kept apart:
   maintainer confirmed it, whether a fix was released or verified, and who wrote it.
   A merge is not a release, and verification needs its own evidence. Set
   `releasedIn` once a version contains the fix; it completes the progress line on
-  `/findings` (`fixSteps` in `src/lib/upstream.ts`).
+  `/findings` (`fixSteps` in `src/lib/upstream.ts`). Set `relatedProject` when one of
+  my projects reproduced the problem or led to it; that project's page then lists it
+  beside the latest version and results.
 
 `src/lib/upstream.ts` combines the two. A merge moves an entry forward before anyone
 edits it; a closed issue is shown as closed, never as fixed. This feeds the homepage

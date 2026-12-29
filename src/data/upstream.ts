@@ -13,6 +13,8 @@ type UpstreamItem = {
   releasedIn?: string;
   /** At most 45 characters. Lets merged work without its own post appear in the homepage boxes. */
   boxText?: string;
+  /** The slug of my project that reproduced it or whose experiment led to it; its page then lists the report. */
+  relatedProject?: "pgrace" | "streamjack";
 };
 
 // Facts such as open, closed and merged come from github-facts.json (see src/lib/upstream.ts).
@@ -24,6 +26,7 @@ export const upstream: UpstreamItem[] = [
     project: "SmallRye Reactive Messaging",
     issue: "#3636",
     url: "https://github.com/smallrye/smallrye-reactive-messaging/issues/3636",
+    relatedProject: "streamjack",
     problem: "Share-group lock renewal",
     kind: "issue",
     state: "confirmed",
@@ -33,6 +36,7 @@ export const upstream: UpstreamItem[] = [
     project: "SmallRye Reactive Messaging",
     issue: "#3655",
     url: "https://github.com/smallrye/smallrye-reactive-messaging/issues/3655",
+    relatedProject: "streamjack",
     problem: "Delayed retry commit",
     kind: "issue",
     state: "reported",
@@ -58,6 +62,7 @@ export const upstream: UpstreamItem[] = [
     project: "Spring for Apache Kafka",
     issue: "#5027",
     url: "https://github.com/spring-projects/spring-kafka/issues/5027",
+    relatedProject: "streamjack",
     problem: "Async failure acked before retry",
     kind: "issue",
     state: "reported",
@@ -91,6 +96,7 @@ export const upstream: UpstreamItem[] = [
     project: "alf.io",
     issue: "#1561",
     url: "https://github.com/alfio-event/alf.io/issues/1561",
+    relatedProject: "pgrace",
     problem: "Promo code limit exceeded when two multi-ticket reservations are paid at once",
     kind: "issue",
     state: "reported",
@@ -100,6 +106,7 @@ export const upstream: UpstreamItem[] = [
     project: "OpenOLAT",
     issue: "#114",
     url: "https://github.com/OpenOLAT/OpenOLAT/issues/114",
+    relatedProject: "pgrace",
     problem: "Simultaneous bookings exceed the maximum number of participants of an appointment",
     kind: "issue",
     state: "reported",
@@ -109,6 +116,7 @@ export const upstream: UpstreamItem[] = [
     project: "Urlaubsverwaltung",
     issue: "#7258",
     url: "https://github.com/urlaubsverwaltung/urlaubsverwaltung/issues/7258",
+    relatedProject: "pgrace",
     problem: "Simultaneous leave requests overlap or exceed the remaining vacation days",
     kind: "issue",
     state: "reported",
@@ -118,6 +126,7 @@ export const upstream: UpstreamItem[] = [
     project: "YAS",
     issue: "#1614",
     url: "https://github.com/nashtech-garage/yas/issues/1614",
+    relatedProject: "pgrace",
     problem: "Concurrent service calls lose stock and coupon updates",
     kind: "issue",
     state: "reported",
@@ -127,6 +136,7 @@ export const upstream: UpstreamItem[] = [
     project: "Svix",
     issue: "#2926",
     url: "https://github.com/svix/svix-webhooks/issues/2926",
+    relatedProject: "streamjack",
     problem: "Retries blocked for up to 5 minutes after a dropped request; one message can be stored twice",
     kind: "issue",
     state: "reported",
