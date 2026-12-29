@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { CrashGuess } from "@/components/crash-guess";
 import { FindingsGlance } from "@/components/findings-glance";
 import { JsonLd } from "@/components/json-ld";
 import { CaseFile } from "@/components/lab-dashboard";
@@ -30,17 +29,6 @@ const websiteJsonLd = {
 export default function Home() {
   const posts = getAllPosts();
   const findings = posts.filter((post): post is Finding => post.format === "finding");
-  const guessPost = posts.find(({ replay }) => replay?.guess);
-  const guess = guessPost?.replay?.guess && {
-    ...guessPost.replay.guess,
-    href: `/writing/${guessPost.slug}`,
-    components: guessPost.replay.components,
-    rounds: guessPost.replay.guess.rounds.map(({ setup, answer, scenario, steps: [first, last] }) => ({
-      setup,
-      answer,
-      steps: guessPost.replay!.scenarios.find(({ name }) => name === scenario)!.steps.slice(first - 1, last),
-    })),
-  };
   const featured = findings.find((finding) => finding.featured);
   const buildDate = new Date();
   const highlighted = posts.find((post) => post.highlight);
@@ -78,8 +66,6 @@ export default function Home() {
           </ul>}
         </div>
       </section>
-
-      {guess && <CrashGuess {...guess} />}
 
       <FindingsGlance findings={findings} />
 

@@ -14,8 +14,7 @@ import { formats, tags, verdictLabels } from "../data/taxonomy.ts";
 /** @typedef {"ok" | "fail" | "neutral"} ReplayTone */
 /** @typedef {string | {text: string, tone?: ReplayTone}} ReplayStatus */
 /** @typedef {{from?: string, to: string, kind: "move" | "crash" | "result", caption: string, reset?: boolean, status?: Record<string, ReplayStatus>, effects?: ReplayEffect[], outcomes?: {label: string, ok?: boolean}[]}} ReplayStep */
-/** @typedef {{title: string, intro: string, question: string, options: string[], rounds: {setup: string, scenario: string, steps: [number, number], answer: string}[]}} ReplayGuess */
-/** @typedef {{title: string, guess?: ReplayGuess, components: ReplayComponent[], scenarios: {name: string, steps: ReplayStep[]}[]}} FailureReplayData */
+/** @typedef {{title: string, components: ReplayComponent[], scenarios: {name: string, steps: ReplayStep[]}[]}} FailureReplayData */
 /** @typedef {{title: string, date: string, summary: string, links: EvidenceLink[], tags: Tag[], series?: string, project?: string, featured?: boolean, highlight?: boolean, highlightText?: string, replay?: FailureReplayData}} Common */
 /** @typedef {{before: string, after: string, reproduce: string}} CaseFile */
 /** @typedef {Common & ({format: Exclude<Format, "finding">} | {format: "finding", outcome: Outcome, outcomeText: string, outcomeHeld?: string, verdict: Verdict, limits: string, failureLine?: string, shortName?: string, system?: string, caseFile?: CaseFile})} PostData */
@@ -62,27 +61,8 @@ function hasFields(value, required, optional = []) {
     && Object.keys(value).every((key) => required.includes(key) || optional.includes(key));
 }
 
-function validateGuess({ guess, scenarios }, fail) {
-  if (!hasFields(guess, ["title", "intro", "question", "options", "rounds"])
-    || ![guess.title, guess.intro, guess.question].every(isSingleLine)
-    || !Array.isArray(guess.options) || guess.options.length < 2 || !guess.options.every(isSingleLine)
-    || !Array.isArray(guess.rounds) || !guess.rounds.length) {
-    fail("replay.guess requires a title, intro, question, at least two options, and rounds");
-  }
-  for (const [i, round] of guess.rounds.entries()) {
-    const steps = scenarios.find(({ name }) => name === round?.scenario)?.steps;
-    const [first, last] = Array.isArray(round?.steps) ? round.steps : [];
-    if (!hasFields(round, ["setup", "scenario", "steps", "answer"]) || !isSingleLine(round.setup)
-      || !guess.options.includes(round.answer) || !steps || round.steps.length !== 2
-      || !Number.isInteger(first) || !Number.isInteger(last) || first < 1 || last < first || last > steps.length
-      || steps[last - 1].kind !== "result") {
-      fail(`replay.guess.rounds[${i}] requires a setup, an existing scenario, [first, last] steps ending in a result, and an answer from options`);
-    }
-  }
-}
-
 function validateReplay(replay, fail) {
-  if (!hasFields(replay, ["title", "components", "scenarios"], ["guess"]) || !isSingleLine(replay.title)) {
+  if (!hasFields(replay, ["title", "components", "scenarios"]) || !isSingleLine(replay.title)) {
     fail("replay must contain a nonempty single-line title, components, and scenarios");
   }
   const { components, scenarios } = replay;
@@ -205,7 +185,6 @@ export function readPostFile(file) {
   if ("replay" in data) {
     if (data.format !== "finding" && data.format !== "deep-dive") fail("replay is only for findings and deep dives");
     validateReplay(data.replay, fail);
-    if ("guess" in data.replay) validateGuess(data.replay, fail);
   }
   if (data.format === "finding") {
     if (!["reproduced", "not-reproduced", "inconclusive"].includes(data.outcome)) fail("finding requires a valid outcome");
