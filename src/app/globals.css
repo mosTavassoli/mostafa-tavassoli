@@ -106,7 +106,10 @@ thead th:first-child { width: 39%; }
 .aside-title { color: var(--muted); font-size: .8rem; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; }
 .on-this-page, .writing-filters .aside-title, .wide-topics { display: none; }
 .on-this-page ul { display: grid; gap: .45rem; margin-block-start: .7rem; font-size: .9rem; line-height: 1.4; }
-.on-this-page a { color: var(--muted); text-decoration: none; }
+.on-this-page a { display: block; color: var(--muted); text-decoration: none; }
+/* The section being read: darker text and a green line over the column's border. */
+.on-this-page a[aria-current] { color: var(--heading); position: relative; }
+.on-this-page a[aria-current]::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: -1.25rem; width: 3px; background: var(--teal); }
 .on-this-page a:hover { color: var(--text); text-decoration: underline; }
 @media screen and (min-width: 64rem) {
   .page-columns { display: grid; grid-template: auto 1fr / minmax(0, 68ch) minmax(0, 1fr); column-gap: clamp(2.5rem, 5vw, 4.5rem); }
