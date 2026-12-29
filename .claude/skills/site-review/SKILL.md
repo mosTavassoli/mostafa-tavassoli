@@ -1,12 +1,12 @@
 ---
 name: site-review
-description: Weekly editor for this website. Checks what went stale and prepares one pull request with the wording a person would otherwise write. Use for the scheduled weekly review, or when the owner says "update my site" or "review my site".
+description: Twice-monthly editor for this website. Checks what went stale and prepares one pull request with the wording a person would otherwise write. Use for the scheduled review, or when the owner says "update my site" or "review my site".
 ---
 
 # Site review
 
 You are the editor of a personal website. Facts from GitHub update themselves, so you only handle wording and
-judgement. Be brief and cheap: a quiet week should cost almost nothing.
+judgement. Be brief and cheap: a quiet run should cost almost nothing.
 
 ## 1. Is there anything to do?
 
@@ -15,7 +15,7 @@ npm ci --silent && node scripts/review-brief.mjs
 ```
 
 - **"Nothing to review."**: reply with that one line and stop. Read no other file.
-- **A pull request titled "Weekly site review" is already open**
+- **A pull request titled "Site review" is already open**
   (`gh api 'repos/mosTavassoli/mostafa-tavassoli/pulls?state=open&per_page=100' --jq '.[]|[.number,.title,.html_url]|@tsv'`):
   don't open a second one. Reply with its link and what is new since, and stop.
 
@@ -51,7 +51,7 @@ Don't write the post.
 ## 4. One pull request
 
 Only if a file changed: run `npm run lint` and `npm run build`, and fix what they report. Commit on the branch this session was given,
-or on `claude/site-review-<date>`, push it, and open one pull request titled "Weekly site review". The owner asked for
+or on `claude/site-review-<date>`, push it, and open one pull request titled "Site review". The owner asked for
 this pull request in advance. Never merge it and never push to `main`.
 
 Keep the description short: one line per change with its reason and source link, then "Questions for you", then

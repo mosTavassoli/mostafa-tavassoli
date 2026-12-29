@@ -230,13 +230,13 @@ issue. After handling it, set `upstreamCheckedAt` to that UTC date. Run
 GitHub. Keep `url` and `fixUrl` as plain quoted literals on their own lines.
 Validation warns when the facts are older than 10 days, which means the job stopped.
 
-## Weekly AI review
+## AI site review
 
 A scheduled Claude session runs the `site-review` skill (`.claude/skills/site-review`)
-once a week, the day after the Monday reminder. It first runs
+on the 8th and 22nd of each month, about every two weeks. It first runs
 `node scripts/review-brief.mjs`, which uses no AI. If that prints "Nothing to
 review.", it stops. Otherwise it edits only the wording the brief names and opens one
-pull request titled "Weekly site review". It never merges, and never changes facts,
+pull request titled "Site review". It never merges, and never changes facts,
 design or code. Say "update my site" in any Claude Code session here to run it early.
 Setting `upstreamCheckedAt` marks everything before that date as reviewed.
 
