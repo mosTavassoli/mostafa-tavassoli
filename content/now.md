@@ -2,7 +2,8 @@ With my library [pgrace](/projects/pgrace), AI sessions reproduced race conditio
 
 ## Working on
 
-- **[pgrace](/projects/pgrace)** is a small JUnit library that checks whether your code still saves correct data when many requests reach PostgreSQL at the same moment. It is on [Maven Central](https://central.sonatype.com/artifact/io.github.mostavassoli/pgrace).
+- **[pgrace](/projects/pgrace)** is a small JUnit library that checks whether your code still saves correct data when many requests reach PostgreSQL at the same moment. Version [0.3.0](https://github.com/mosTavassoli/pgrace/releases/tag/v0.3.0) can also race two different actions and try different start times, which helps it find some bugs it missed before. It is on [Maven Central](https://central.sonatype.com/artifact/io.github.mostavassoli/pgrace).
+- **alf.io:** this ticket reservation system accepted a [promo code bug](https://github.com/alfio-event/alf.io/issues/1561) I found with pgrace. [My fix](https://github.com/alfio-event/alf.io/pull/1563) is waiting for review.
 - **[streamjack](/projects/streamjack)** kills your Kafka consumer and checks what was lost. It can look for crash windows by itself. A clean run only covers the windows it tested.
 - **[Second Truck](https://github.com/mosTavassoli/second-truck)** is a simulated warehouse where a program tests each way to move workers before a person decides. There is no result yet.
 - **SmallRye:** my own pull request there is [#3657](https://github.com/smallrye/smallrye-reactive-messaging/pull/3657).
@@ -23,4 +24,4 @@ I'm looking for five Kafka developers to try [streamjack](/projects/streamjack) 
 
 - **Dec 23:** my Foojay article, [The JPA stock race your Spring test can hide](https://foojay.io/today/jpa-stock-race-spring-tests/).
 
-Updated: 2026-12-27
+Updated: 2026-12-30
