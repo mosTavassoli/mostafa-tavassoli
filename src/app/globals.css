@@ -81,8 +81,8 @@ h3 { font-size: var(--size-xl); }
   .site-nav a:focus-visible { outline-offset: -6px; }
 }
 @media (max-width: 22rem) {
-  .site-nav { margin-inline: -.35rem; }
-  .site-nav a { padding-inline: .35rem; }
+  .site-nav { margin-inline: -.2rem; }
+  .site-nav a { padding-inline: .2rem; }
 }
 .hero { padding-block: clamp(2.75rem, 8vw, 5rem) 2.75rem; }
 .hero h1 { margin-block: .5rem .85rem; }
