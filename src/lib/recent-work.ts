@@ -3,8 +3,6 @@ import { isFresh } from "@/lib/freshness.mjs";
 import { getRelease, upstream } from "@/lib/upstream";
 
 export const RECENT_DAYS = 60;
-const shortDate = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
-export const formatShortDate = (date: string) => shortDate.format(new Date(date));
 
 export const getReleases = () => getProjects().flatMap(({ title, slug, repo }) => {
   const release = getRelease(repo);

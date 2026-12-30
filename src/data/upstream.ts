@@ -99,8 +99,10 @@ export const upstream: UpstreamItem[] = [
     relatedProject: "pgrace",
     problem: "Promo code limit exceeded when two multi-ticket reservations are paid at once",
     kind: "issue",
-    state: "reported",
-    status: "Reported; reproduced with pgrace in service-level tests",
+    state: "confirmed",
+    status: "Accepted by the project; my proposed fix is waiting for review",
+    fixUrl: "https://github.com/alfio-event/alf.io/pull/1563",
+    fixLabel: "PR #1563",
   },
   {
     project: "OpenOLAT",

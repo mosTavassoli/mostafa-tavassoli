@@ -3,11 +3,11 @@
 .featured-projects > li { padding: .8rem; background: var(--panel); border: 1px solid var(--line); border-radius: .4rem; }
 .project-title { font-weight: 650; overflow-wrap: anywhere; }
 .project-groups li > p { margin-top: .25rem; }
-.project-groups .project-group-heading { margin-block: 1.6rem .4rem; font-size: 1.12rem; }
-.upstream-summary { max-inline-size: 70ch; font-size: .94rem; }
+.project-groups .project-group-heading { margin-block: 1.6rem .4rem; font-size: var(--size-lg); }
+.upstream-summary { max-inline-size: 70ch; font-size: var(--size-md); }
 @media (min-width: 58rem) {
   .featured-projects, .earlier-projects { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .earlier-projects { column-gap: 2rem; }
 }
-.earlier-projects { display: grid; gap: .5rem; font-size: .92rem; }
-.project-release { font-size: .88rem; }
+.earlier-projects { display: grid; gap: .5rem; font-size: var(--size-sm); }
+.project-release { font-size: var(--size-sm); }

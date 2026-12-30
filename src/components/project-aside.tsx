@@ -1,6 +1,7 @@
+import { formatDate } from "@/lib/dates";
 import { summarizeFindings } from "@/lib/findings";
 import type { Finding, PostSummary } from "@/lib/posts";
-import { fixSteps, formatDate, getRelease, upstream } from "@/lib/upstream";
+import { fixSteps, getRelease, upstream } from "@/lib/upstream";
 import "./project-aside.css";
 
 /** Latest version, results and related upstream reports; nothing when a project has none of them. */

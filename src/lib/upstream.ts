@@ -1,3 +1,4 @@
+import { formatDate } from "@/lib/dates";
 import facts from "@/data/github-facts.json";
 import { upstream as entries } from "@/data/upstream";
 
@@ -17,9 +18,6 @@ export function getThread(url: string) {
 }
 
 export const getRelease = (repo: string) => releases[repo.replace(/^https:\/\/github\.com\//, "").replace(/\/$/, "")];
-
-const longDate = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
-export const formatDate = (date: string) => longDate.format(new Date(date));
 
 const closedAs: Record<string, string> = { not_planned: "closed as not planned", duplicate: "closed as a duplicate" };
 

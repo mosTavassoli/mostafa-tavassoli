@@ -6,7 +6,7 @@
   .report-with-progress { display: grid; grid-template-columns: minmax(0, 70ch) minmax(0, 22rem); justify-content: space-between; column-gap: 2.5rem; }
   .report-with-progress .fix-progress { inline-size: 100%; margin-block-start: .3rem; }
 }
-.report-group h3 { font-size: 1.12rem; }
+.report-group h3 { font-size: var(--size-lg); }
 .report-count { color: var(--muted); font-weight: 400; }
 .report-list li { margin-block-start: .8rem; line-height: 1.5; }
-.report-detail { margin-block-start: .1rem; color: var(--muted); font-size: .9rem; overflow-wrap: anywhere; }
+.report-detail { margin-block-start: .1rem; color: var(--muted); font-size: var(--size-sm); overflow-wrap: anywhere; }

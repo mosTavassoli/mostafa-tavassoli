@@ -1,5 +1,6 @@
+import { formatDate } from "@/lib/dates";
 import { getProjects, hasProjectPage } from "@/lib/posts";
-import { factsCheckedAt, formatDate, getRelease, upstream } from "@/lib/upstream";
+import { factsCheckedAt, getRelease, upstream } from "@/lib/upstream";
 import { Icon } from "@/components/icons";
 import "./project-groups.css";
 
