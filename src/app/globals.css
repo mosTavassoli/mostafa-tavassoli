@@ -331,7 +331,7 @@ thead th:first-child { width: 39%; }
 .article-table-scroll { max-inline-size: 100%; margin-block: .75em; overflow-x: auto; }
 @media (max-width: 35rem) { .article-table-scroll table { min-inline-size: 29rem; } .article-table-scroll table:has(thead th:nth-child(3):last-child) { min-inline-size: 0; } }
 .now-page .article-body li + li { margin-block-start: .55em; }
-.project-intro img { inline-size: min(100%, 26rem); block-size: auto; border-radius: .6rem; }
+.project-intro img { inline-size: min(100%, 26rem); block-size: auto; aspect-ratio: auto 4 / 5; border-radius: .6rem; }
 .related-posts { padding-top: 1.2rem; }
 .read-next { margin-block-start: 2.2rem; padding-block-start: 1.4rem; border-top: 1px solid var(--line); }
 .read-next h2 { font-size: var(--size-xl); }

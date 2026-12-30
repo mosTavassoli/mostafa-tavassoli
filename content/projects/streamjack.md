@@ -12,3 +12,5 @@ Your consumer crashes halfway through a record. After the restart, is that recor
 It can also look for crash windows by itself, and check results stored outside Kafka, for example in a database. A clean run only covers the windows it tested.
 
 **[Try it on GitHub](https://github.com/mosTavassoli/streamjack)**
+
+![Ten numbered suitcases on two baggage belts, with an empty dashed outline where number 7 should be. Headline: "We landed without your bag." The numbers below say 10 sent, 9 arrived.](/projects/streamjack-lost-bag.png)

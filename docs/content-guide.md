@@ -167,6 +167,8 @@ Add a kebab-case Markdown file in `content/projects/` with `title`, `summary`,
 `tags`, and a positive integer `order` (lower numbers come first). Assign the
 slug to a post’s `project` field to list it automatically on the project page.
 Optional Markdown below the front matter appears as a short intro above those posts.
+Its image lives in `public/projects`; an editable source, such as
+`docs/images/streamjack-lost-bag.svg`, can be exported again at 1080 by 1350 pixels.
 Until a project has an intro or a post, project lists link its name to the repository.
 The CV’s Personal projects section uses `cvProjects` in `src/data/site.ts`.
 The homepage and `/projects` feature active projects and group paused or archived
