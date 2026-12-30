@@ -26,6 +26,8 @@ The website is a content-first Next.js application.
 - A daily GitHub Actions job is the only automated writer to `main`, and it changes
   only `src/data/github-facts.json`. Pages read it at build time through
   `src/lib/upstream.ts`; visitors' browsers never call GitHub.
+- Text sizes come from the `--size-*` tokens in `src/app/globals.css`, and dates from
+  `src/lib/dates.ts` ("Dec 20, 2026"), so pages stay even.
 - Format chips stay neutral so their color is not mistaken for a red or teal verdict.
 - Shiki highlights Markdown code at build time. The rendered code and language
   headers work without JavaScript; hydrated pages add copy buttons when the

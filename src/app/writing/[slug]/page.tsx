@@ -8,6 +8,7 @@ import { WithOnThisPage } from "@/components/on-this-page";
 import { PostList, TagLinks } from "@/components/post-list";
 import { siteName } from "@/data/site";
 import { formatLabels } from "@/data/taxonomy";
+import { formatDate } from "@/lib/dates";
 import { getAllPosts, getPost, getProjects, getRelatedPosts, renderMarkdown } from "@/lib/posts";
 import { authorUrl, pageMetadata, personId, siteHref } from "@/lib/seo";
 
@@ -45,7 +46,7 @@ export default async function PostPage({ params }: PageProps<"/writing/[slug]">)
         <p className="back-link"><a href="/writing">← Writing</a></p>
         <div className="entry-meta">
           <a className="metadata" href="/cv" rel="author">{siteName}</a>
-          <time className="metadata" dateTime={post.date}>{post.date}</time>
+          <time className="metadata" dateTime={post.date}>{formatDate(post.date)}</time>
           <a className="metadata" href={`/writing/format/${post.format}`}>{formatLabels[post.format]}</a>
           {post.format === "finding" && <><OutcomeBadge outcome={post.outcome} /><FindingOutcome finding={post} /></>}
         </div>

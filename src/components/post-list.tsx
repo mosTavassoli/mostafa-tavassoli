@@ -1,4 +1,5 @@
 import { formatLabels, tagLabels } from "@/data/taxonomy";
+import { formatDate } from "@/lib/dates";
 import { getPost, type PostSummary } from "@/lib/posts";
 import { FindingOutcome } from "./finding-card";
 
@@ -26,7 +27,7 @@ export function PostList({ posts, compact = false }: { posts: PostSummary[], com
           <p className={compact ? "post-hook" : undefined}>{post.summary}</p>
           <div className="entry-meta">
             <a className="format-chip" data-format={post.format} href={`/writing/format/${post.format}`}>{formatLabels[post.format]}</a>
-            <time className="metadata" dateTime={post.date}>{post.date}</time>
+            <time className="metadata" dateTime={post.date}>{formatDate(post.date)}</time>
             <span className="metadata">{readingMinutes(post.slug)} min read</span>
             {!compact && post.format === "finding" && <FindingOutcome finding={post} />}
           </div>

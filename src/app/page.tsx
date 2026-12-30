@@ -5,10 +5,11 @@ import { CaseFile } from "@/components/lab-dashboard";
 import { PostList } from "@/components/post-list";
 import { ProjectGroups } from "@/components/project-groups";
 import { experiences, siteDescription, siteName, siteTitle } from "@/data/site";
+import { formatShortDate } from "@/lib/dates";
 import { readNow } from "@/lib/content-source.mjs";
 import { HIGHLIGHT_MAX_AGE_DAYS, isFresh, NOW_MAX_AGE_DAYS } from "@/lib/freshness.mjs";
 import { getAllPosts, type Finding } from "@/lib/posts";
-import { formatShortDate, whatsNew } from "@/lib/recent-work";
+import { whatsNew } from "@/lib/recent-work";
 import { pageMetadata, personId, siteHref } from "@/lib/seo";
 import "./lab.css";
 

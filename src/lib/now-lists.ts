@@ -1,5 +1,6 @@
-import { formatShortDate, getReleases, RECENT_DAYS } from "@/lib/recent-work";
-import { factsCheckedAt, formatDate, getThread, upstream } from "@/lib/upstream";
+import { formatDate, formatShortDate } from "@/lib/dates";
+import { getReleases, RECENT_DAYS } from "@/lib/recent-work";
+import { factsCheckedAt, getThread, upstream } from "@/lib/upstream";
 import { isFresh } from "@/lib/freshness.mjs";
 
 const MAX_RECENT = 6;
